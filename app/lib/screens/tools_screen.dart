@@ -43,6 +43,11 @@ class ToolSpec {
 }
 
 const List<ToolSpec> allToolSpecs = [
+  ToolSpec('VAT', 'VAT Calculator', 'ضريبة القيمة المضافة', Icons.percent, [
+    ToolFieldSpec('amount', 'Amount', 'المبلغ'),
+    ToolFieldSpec('rate', 'VAT %', 'نسبة الضريبة %', defaultVal: '15'),
+    ToolFieldSpec('mode', 'Mode', 'الوضع', type: 'ch', options: ['Add VAT', 'Remove VAT']),
+  ]),
   ToolSpec('EQ', 'Accounting Equation', 'المعادلة المحاسبية', Icons.balance, [
     ToolFieldSpec('a', 'Assets', 'الأصول'),
     ToolFieldSpec('l', 'Liabilities', 'الالتزامات'),
@@ -76,11 +81,6 @@ const List<ToolSpec> allToolSpecs = [
     ToolFieldSpec('var', 'Variable cost / unit', 'التكلفة المتغيرة / وحدة'),
     ToolFieldSpec('target', 'Target profit (optional)', 'الربح المستهدف'),
     ToolFieldSpec('exp', 'Expected units (optional)', 'الوحدات المتوقعة'),
-  ]),
-  ToolSpec('VAT', 'VAT Calculator', 'ضريبة القيمة المضافة', Icons.percent, [
-    ToolFieldSpec('amount', 'Amount', 'المبلغ'),
-    ToolFieldSpec('rate', 'VAT %', 'نسبة الضريبة %', defaultVal: '15'),
-    ToolFieldSpec('mode', 'Mode', 'الوضع', type: 'ch', options: ['Add VAT', 'Remove VAT']),
   ]),
   ToolSpec('MARGIN', 'Margin & Markup', 'الهامش والربحية', Icons.attach_money, [
     ToolFieldSpec('cost', 'Cost', 'التكلفة'),
