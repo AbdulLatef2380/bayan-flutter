@@ -359,11 +359,13 @@ class _InvoiceScreenState extends ConsumerState<InvoiceScreen> {
                         if (tax > 0)
                           JournalLine(code: '2300', debit: Decimal.zero, credit: Decimal.parse(tax.toStringAsFixed(2))),
                       ];
-                      final err = await ref.read(booksProvider.notifier).postEntry(
-                            date: DateTime.now().toIso8601String().substring(0, 10),
-                            desc: 'Invoice: $cust (Sub ${sub.toStringAsFixed(2)})',
-                            lines: lines,
+                      final entry = books.validateEntry(
+                            DateTime.now().toIso8601String().substring(0, 10),
+                            'Invoice: $cust (Sub ${sub.toStringAsFixed(2)})',
+                            lines.map((l) => [l.code, l.debit.toDouble(), l.credit.toDouble()]).toList(),
                           );
+                      await ref.read(booksProvider.notifier).postEntry(entry);
+                      final err = null;
                       if (context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(

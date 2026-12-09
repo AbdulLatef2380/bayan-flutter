@@ -217,6 +217,8 @@ class BayanProImporter {
   }
 
   /// Exports the Drift database back into the `bayan_pro.json` format.
+  static Future<String> exportJson(AppDatabase db) async => jsonEncode(await exportJsonMap(db));
+
   static Future<Map<String, dynamic>> exportJsonMap(AppDatabase db) async {
     final settings = await db.loadAllSettings();
     final books = await db.loadAccountingBooks();

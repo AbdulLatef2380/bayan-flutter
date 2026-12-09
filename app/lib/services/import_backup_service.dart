@@ -142,9 +142,8 @@ class BayanImportBackupService {
       if (party.isEmpty || amt <= 0) continue;
       await db.addDebt(
         party: party,
-        direction: dir,
+        kind: dir,
         amount: amt,
-        dueDate: r.length > 3 ? r[3].trim() : '',
         note: r.length > 4 ? r[4].trim() : '',
       );
       count++;

@@ -3,7 +3,8 @@ import 'package:test/test.dart';
 import 'test_helper.dart';
 
 void main() {
-  final cases = (loadGolden('engine_calc.json') as List).cast<Map<String, dynamic>>();
+  final cases =
+      (loadGolden('engine_calc.json') as List).cast<Map<String, dynamic>>();
 
   group('CalculatorEngine.calculate (golden)', () {
     for (var i = 0; i < cases.length; i++) {
@@ -17,7 +18,8 @@ void main() {
         CalculatorEngine.prec = prec;
         try {
           if (c['ok'] == true) {
-            final actual = CalculatorEngine.calculate(expr, angle: angle, ans: ans);
+            final actual =
+                CalculatorEngine.calculate(expr, angle: angle, ans: ans);
             expect(actual, equals(c['out']));
           } else {
             final expectedCat = mapPythonError(c['error'] as String);

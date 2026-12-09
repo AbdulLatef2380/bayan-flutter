@@ -67,13 +67,10 @@ List<List<dynamic>> toolEq(Map<String, dynamic> v, {String cur = 'SAR'}) {
 }
 
 List<List<dynamic>> toolTb(Map<String, dynamic> v, {String cur = 'SAR'}) {
-  final raw = (v['lines'] as String? ?? '')
-      .replaceAll('،', ',')
-      .replaceAll('؛', ';');
-  final lines = raw
-      .split(RegExp(r'\r?\n'))
-      .where((x) => x.trim().isNotEmpty)
-      .toList();
+  final raw =
+      (v['lines'] as String? ?? '').replaceAll('،', ',').replaceAll('؛', ';');
+  final lines =
+      raw.split(RegExp(r'\r?\n')).where((x) => x.trim().isNotEmpty).toList();
   if (lines.isEmpty) {
     throw const CalcException(CalcError.invalid, 'Fill all required fields');
   }
@@ -84,8 +81,10 @@ List<List<dynamic>> toolTb(Map<String, dynamic> v, {String cur = 'SAR'}) {
     if (p.length < 3) {
       throw CalcException(CalcError.invalid, 'Invalid line ${i + 1}');
     }
-    dr += parseDecimal(p[p.length - 2], fallback: Decimal.zero);
-    cr += parseDecimal(p[p.length - 1], fallback: Decimal.zero);
+    dr += parseDecimal(p[p.length - 2], defaultValue: Decimal.zero) ??
+        Decimal.zero;
+    cr += parseDecimal(p[p.length - 1], defaultValue: Decimal.zero) ??
+        Decimal.zero;
   }
   final d = dr - cr;
   final tol = Decimal.parse('0.005');
@@ -629,19 +628,39 @@ List<List<dynamic>> toolAging(Map<String, dynamic> v, {String cur = 'SAR'}) {
     ],
     [
       'TABLE_ROW',
-      ['0-30', numf(b1), '${(b1 / tot * 100).toStringAsFixed(1)}%', numf(b1 * p1)],
+      [
+        '0-30',
+        numf(b1),
+        '${(b1 / tot * 100).toStringAsFixed(1)}%',
+        numf(b1 * p1)
+      ],
     ],
     [
       'TABLE_ROW',
-      ['31-60', numf(b2), '${(b2 / tot * 100).toStringAsFixed(1)}%', numf(b2 * p2)],
+      [
+        '31-60',
+        numf(b2),
+        '${(b2 / tot * 100).toStringAsFixed(1)}%',
+        numf(b2 * p2)
+      ],
     ],
     [
       'TABLE_ROW',
-      ['61-90', numf(b3), '${(b3 / tot * 100).toStringAsFixed(1)}%', numf(b3 * p3)],
+      [
+        '61-90',
+        numf(b3),
+        '${(b3 / tot * 100).toStringAsFixed(1)}%',
+        numf(b3 * p3)
+      ],
     ],
     [
       'TABLE_ROW',
-      ['90+', numf(b4), '${(b4 / tot * 100).toStringAsFixed(1)}%', numf(b4 * p4)],
+      [
+        '90+',
+        numf(b4),
+        '${(b4 / tot * 100).toStringAsFixed(1)}%',
+        numf(b4 * p4)
+      ],
     ],
   ];
 }
@@ -709,16 +728,15 @@ List<List<dynamic>> toolRound(Map<String, dynamic> v) {
   final r0 = roundHalfUpDecimal(x, 0).toBigInt().toInt();
   final r2 = roundHalfUpDecimal(x, 2);
   final r3 = roundHalfUpDecimal(x, 3);
-  final rHalf =
-      roundHalfUpDecimal(x * two, 0).toDouble() / 2.0;
-  final r5 =
-      (roundHalfUpDecimal((x / five).toDecimal(scaleOnInfinitePrecision: 16), 0) *
-              five)
-          .toDouble();
-  final r10 =
-      (roundHalfUpDecimal((x / ten).toDecimal(scaleOnInfinitePrecision: 16), 0) *
-              ten)
-          .toDouble();
+  final rHalf = roundHalfUpDecimal(x * two, 0).toDouble() / 2.0;
+  final r5 = (roundHalfUpDecimal(
+              (x / five).toDecimal(scaleOnInfinitePrecision: 16), 0) *
+          five)
+      .toDouble();
+  final r10 = (roundHalfUpDecimal(
+              (x / ten).toDecimal(scaleOnInfinitePrecision: 16), 0) *
+          ten)
+      .toDouble();
 
   return [
     ['Nearest integer', r0.toString(), true],

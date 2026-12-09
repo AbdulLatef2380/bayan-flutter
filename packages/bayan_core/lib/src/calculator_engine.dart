@@ -10,6 +10,8 @@ class _Tok {
 }
 
 class CalculatorEngine {
+  static int prec = 12;
+
   static const double maxVal = 1e100;
 
   static const Map<String, double> consts = {
@@ -171,13 +173,17 @@ class CalculatorEngine {
       case 'exp':
         return _chk(math.exp(x));
       case 'ln':
-        if (x <= 0) throw const CalcException(CalcError.domain, 'Invalid logarithm');
+        if (x <= 0)
+          throw const CalcException(CalcError.domain, 'Invalid logarithm');
         return math.log(x);
       case 'log':
-        if (x <= 0) throw const CalcException(CalcError.domain, 'Invalid logarithm');
+        if (x <= 0)
+          throw const CalcException(CalcError.domain, 'Invalid logarithm');
         return math.log(x) / math.ln10;
       case 'sqrt':
-        if (x < 0) throw const CalcException(CalcError.domain, 'Square root of negative');
+        if (x < 0)
+          throw const CalcException(
+              CalcError.domain, 'Square root of negative');
         return math.sqrt(x);
       case 'cbrt':
         final mag = math.pow(x.abs(), 1.0 / 3.0).toDouble();
@@ -212,8 +218,9 @@ class CalculatorEngine {
     return format(res, prec: prec);
   }
 
-  static int calculateProg(String expr, int base) {
-    var s = expr.replaceAll('÷', '//').replaceAll('×', '*').replaceAll('−', '-');
+  static int calculateProg(String expr, {required int base}) {
+    var s =
+        expr.replaceAll('÷', '//').replaceAll('×', '*').replaceAll('−', '-');
     s = s.replaceAllMapped(RegExp(r'[0-9A-F]+'), (m) {
       final token = m.group(0)!;
       final parsed = int.tryParse(token, radix: base);
@@ -256,7 +263,8 @@ class CalculatorEngine {
       final parts = s.toLowerCase().split('e');
       var mant = parts[0];
       if (mant.contains('.')) {
-        mant = mant.replaceAll(RegExp(r'0+$'), '').replaceAll(RegExp(r'\.$'), '');
+        mant =
+            mant.replaceAll(RegExp(r'0+$'), '').replaceAll(RegExp(r'\.$'), '');
       }
       final expVal = int.parse(parts[1]);
       final expStr = expVal >= 0
@@ -301,7 +309,8 @@ class _FloatParser {
 
   double _term() {
     var left = _unary();
-    while (cur.type == _TokType.op && (cur.text == '*' || cur.text == '/' || cur.text == '%')) {
+    while (cur.type == _TokType.op &&
+        (cur.text == '*' || cur.text == '/' || cur.text == '%')) {
       final op = cur.text;
       pos++;
       final right = _unary();
@@ -346,7 +355,8 @@ class _FloatParser {
   double _primary() {
     if (cur.type == _TokType.num) {
       final v = double.tryParse(cur.text);
-      if (v == null) throw const CalcException(CalcError.syntax, 'Invalid number');
+      if (v == null)
+        throw const CalcException(CalcError.syntax, 'Invalid number');
       pos++;
       return CalculatorEngine._chk(v);
     }
@@ -357,10 +367,12 @@ class _FloatParser {
         pos++;
         final arg = _expr();
         if (cur.type != _TokType.rparen) {
-          throw const CalcException(CalcError.syntax, 'Missing closing parenthesis');
+          throw const CalcException(
+              CalcError.syntax, 'Missing closing parenthesis');
         }
         pos++;
-        return CalculatorEngine._chk(CalculatorEngine._applyFunc(name, arg, deg));
+        return CalculatorEngine._chk(
+            CalculatorEngine._applyFunc(name, arg, deg));
       }
       if (CalculatorEngine.consts.containsKey(name)) {
         return CalculatorEngine.consts[name]!;
@@ -371,7 +383,8 @@ class _FloatParser {
       pos++;
       final v = _expr();
       if (cur.type != _TokType.rparen) {
-        throw const CalcException(CalcError.syntax, 'Missing closing parenthesis');
+        throw const CalcException(
+            CalcError.syntax, 'Missing closing parenthesis');
       }
       pos++;
       return v;
@@ -450,7 +463,8 @@ class _IntParser {
 
   int _mul() {
     var left = _unary();
-    while (cur.type == _TokType.op && (cur.text == '*' || cur.text == '//' || cur.text == '%')) {
+    while (cur.type == _TokType.op &&
+        (cur.text == '*' || cur.text == '//' || cur.text == '%')) {
       final op = cur.text;
       pos++;
       final right = _unary();
@@ -467,11 +481,16 @@ class _IntParser {
   }
 
   int _unary() {
-    if (cur.type == _TokType.op && (cur.text == '+' || cur.text == '-' || cur.text == '~')) {
+    if (cur.type == _TokType.op &&
+        (cur.text == '+' || cur.text == '-' || cur.text == '~')) {
       final op = cur.text;
       pos++;
       final v = _unary();
-      return op == '-' ? -v : op == '~' ? ~v : v;
+      return op == '-'
+          ? -v
+          : op == '~'
+              ? ~v
+              : v;
     }
     return _primary();
   }
@@ -482,7 +501,8 @@ class _IntParser {
         throw const CalcException(CalcError.domain, 'Integers only');
       }
       final v = int.tryParse(cur.text);
-      if (v == null) throw const CalcException(CalcError.syntax, 'Invalid integer');
+      if (v == null)
+        throw const CalcException(CalcError.syntax, 'Invalid integer');
       pos++;
       return v;
     }
@@ -493,7 +513,8 @@ class _IntParser {
       pos++;
       final v = _bitor();
       if (cur.type != _TokType.rparen) {
-        throw const CalcException(CalcError.syntax, 'Missing closing parenthesis');
+        throw const CalcException(
+            CalcError.syntax, 'Missing closing parenthesis');
       }
       pos++;
       return v;

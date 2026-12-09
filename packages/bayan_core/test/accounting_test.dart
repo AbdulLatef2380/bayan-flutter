@@ -60,8 +60,10 @@ void main() {
       for (final k in expTallyAll.keys) {
         final pair = tallyAll[k]!;
         final expPair = expTallyAll[k] as List;
-        expect(pair[0].toDouble(), closeTo((expPair[0] as num).toDouble(), 1e-9));
-        expect(pair[1].toDouble(), closeTo((expPair[1] as num).toDouble(), 1e-9));
+        expect(
+            pair[0].toDouble(), closeTo((expPair[0] as num).toDouble(), 1e-9));
+        expect(
+            pair[1].toDouble(), closeTo((expPair[1] as num).toDouble(), 1e-9));
       }
 
       final tallyFeb = books.tally(since: '2026-02-01');
@@ -116,8 +118,10 @@ void main() {
         which: 'Income statement',
         period: 'Current fiscal year',
       );
-      expect(fs.any((r) => r[0] == 'Fiscal year from' && r[1] == '2026-02-01'), isTrue);
-      expect(fs.any((r) => r[0] == 'Total revenue' && r[1] == '2,500.00 SAR'), isTrue);
+      expect(fs.any((r) => r[0] == 'Fiscal year from' && r[1] == '2026-02-01'),
+          isTrue);
+      expect(fs.any((r) => r[0] == 'Total revenue' && r[1] == '2,500.00 SAR'),
+          isTrue);
     });
   });
 }

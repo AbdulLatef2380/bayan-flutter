@@ -7,7 +7,8 @@ void main() {
   final misc = loadGolden('misc.json') as Map<String, dynamic>;
 
   group('misc (golden)', () {
-    final roundCases = (misc['round_half_up'] as List).cast<Map<String, dynamic>>();
+    final roundCases =
+        (misc['round_half_up'] as List).cast<Map<String, dynamic>>();
     for (var i = 0; i < roundCases.length; i++) {
       final c = roundCases[i];
       final x = (c['x'] as num).toDouble();
@@ -15,7 +16,8 @@ void main() {
       final isKnownIssue = c.containsKey('known_issue');
 
       test('round_half_up[$i]: x=$x, d=$d', () {
-        final actual = roundHalfUpDecimal(Decimal.parse(x.toString()), d).toDouble();
+        final actual =
+            roundHalfUpDecimal(Decimal.parse(x.toString()), d).toDouble();
         if (isKnownIssue) {
           // Corrected Decimal behavior rather than Python float artefact
           if (x == 1.005 && d == 2) {

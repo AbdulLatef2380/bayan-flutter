@@ -17,9 +17,8 @@ class TapeLineResult {
   final out = <TapeLineResult>[];
   for (final it in items) {
     final op = (it['op'] as String?) ?? '+';
-    final rawVal = a2e((it['val'] ?? '0').toString())
-        .replaceAll(',', '')
-        .trim();
+    final rawVal =
+        a2e((it['val'] ?? '0').toString()).replaceAll(',', '').trim();
     final v = rawVal.isEmpty ? 0.0 : (double.tryParse(rawVal) ?? 0.0);
     final rateNum = (it['rate'] as num?)?.toDouble() ?? defaultTaxRate;
     final rate = rateNum / 100.0;

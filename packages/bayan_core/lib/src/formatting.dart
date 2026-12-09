@@ -90,14 +90,20 @@ String numg(num x) {
   return groupDigits(s);
 }
 
-String money(num x, [String currency = 'SAR']) {
+String money(num x, {String currency = 'SAR', String? cur}) {
+  final selectedCurrency = cur ?? currency;
   final formatted = numf(x, 2);
-  return currency.trim().isEmpty ? formatted : '$formatted $currency';
+  return selectedCurrency.trim().isEmpty
+      ? formatted
+      : '$formatted $selectedCurrency';
 }
 
-String moneyDecimal(Decimal d, [String currency = 'SAR']) {
+String moneyDecimal(Decimal d, {String currency = 'SAR', String? cur}) {
+  final selectedCurrency = cur ?? currency;
   final formatted = numfDecimal(d, 2);
-  return currency.trim().isEmpty ? formatted : '$formatted $currency';
+  return selectedCurrency.trim().isEmpty
+      ? formatted
+      : '$formatted $selectedCurrency';
 }
 
 String pct(num x) => '${numf(x, 2)}%';

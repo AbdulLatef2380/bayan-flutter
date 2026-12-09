@@ -10,6 +10,8 @@ import 'package:share_plus/share_plus.dart';
 import '../data/bayan_pro_importer.dart';
 import '../providers/app_providers.dart';
 import '../screens/security_and_terms_screen.dart';
+import '../screens/command_palette_and_help.dart';
+import '../services/import_backup_service.dart';
 import '../services/app_icon_service.dart';
 import '../theme/bayan_theme.dart';
 
@@ -264,7 +266,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
           if (settings.pinEnabled)
             ListTile(
-              leading: const Icon(Icons.phonelock),
+              leading: const Icon(Icons.phone_locked),
               title: Text(isAr ? 'قفل التطبيق الآن' : 'Lock App Now'),
               onTap: () => notifier.lockApp(),
             ),

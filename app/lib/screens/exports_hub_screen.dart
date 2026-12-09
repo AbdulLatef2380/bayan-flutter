@@ -41,7 +41,7 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
       final s = ref.read(settingsProvider);
       final files = await BayanExportService.exportAllAccounting(
         books: books,
-        currency: s.currency,
+        currency: s.cur,
         isAr: isAr,
         companyName: s.companyName,
         companyTaxId: s.companyTaxId,
@@ -70,7 +70,7 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
       final jsonBackup = await BayanProImporter.exportJson(db);
       final zipFile = await BayanExportService.writeExportZip(
         books: books,
-        currency: s.currency,
+        currency: s.cur,
         isAr: isAr,
         jsonBackup: jsonBackup,
         companyName: s.companyName,

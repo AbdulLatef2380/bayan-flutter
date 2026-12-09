@@ -63,10 +63,10 @@ List<_InvEvent> _parseInvEvents(String txt) {
     }
     final q = parseNum(t[1]);
     final c = t.length > 2 ? parseNum(t[2]) : null;
-    if (q <= 0 || (c != null && c < 0)) {
+    if (q == null || q <= 0 || (c != null && c < 0)) {
       throw const CalcException(CalcError.invalid, 'Invalid number');
     }
-    ev.add(_InvEvent(k, q, c, lineNo));
+    ev.add(_InvEvent(k, q, c ?? 0.0, lineNo));
   }
   return ev;
 }
@@ -137,7 +137,8 @@ _InvResult _invPeriodic(List<_InvEvent> ev, String method) {
     if (e.kind == 'S') sold += e.qty;
   }
   if (sold > availQ + 1e-9) {
-    throw const CalcException(CalcError.invalid, 'Sales exceed goods available');
+    throw const CalcException(
+        CalcError.invalid, 'Sales exceed goods available');
   }
   final endQ = availQ - sold;
   var kept = <List<double>>[];

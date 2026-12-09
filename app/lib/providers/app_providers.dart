@@ -377,10 +377,7 @@ class CalculatorNotifier extends StateNotifier<CalculatorState> {
     CalculatorEngine.prec = settings.prec;
     try {
       if (state.mode == 'programmer') {
-        final v = CalculatorEngine.calculateProg(
-          state.expr,
-          base: state.progBase,
-        );
+        final v = CalculatorEngine.calculateProg(state.expr, base: state.progBase);
         final resStr = CalculatorEngine.toBase(v, state.progBase);
         await _db.addHistory(state.expr, resStr);
         final h = await _db.loadHistory();

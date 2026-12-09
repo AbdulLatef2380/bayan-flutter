@@ -31,13 +31,15 @@ void main() {
         final debts = (c['debts'] as List).cast<Map<String, dynamic>>();
         final actual = calcDebtsSummary(debts);
         final exp = c['out'] as List<dynamic>;
-        expect(actual.totalReceivable, closeTo((exp[0] as num).toDouble(), 1e-9));
+        expect(
+            actual.totalReceivable, closeTo((exp[0] as num).toDouble(), 1e-9));
         expect(actual.totalPayable, closeTo((exp[1] as num).toDouble(), 1e-9));
         expect(actual.net, closeTo((exp[2] as num).toDouble(), 1e-9));
         final expParties = exp[3] as Map<String, dynamic>;
         expect(actual.parties.keys.toSet(), equals(expParties.keys.toSet()));
         for (final k in expParties.keys) {
-          expect(actual.parties[k], closeTo((expParties[k] as num).toDouble(), 1e-9));
+          expect(actual.parties[k],
+              closeTo((expParties[k] as num).toDouble(), 1e-9));
         }
       });
     }

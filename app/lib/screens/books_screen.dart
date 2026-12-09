@@ -373,8 +373,8 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                   try {
                     final raw = _lines.map((l) {
                       final code = sorted.any((a) => a.code == l.$1) ? l.$1 : sorted.first.code;
-                      final dr = parseDecimal(l.$2.text, fallback: Decimal.zero).toDouble();
-                      final cr = parseDecimal(l.$3.text, fallback: Decimal.zero).toDouble();
+                      final dr = (parseDecimal(l.$2.text, defaultValue: Decimal.zero) ?? Decimal.zero).toDouble();
+                      final cr = (parseDecimal(l.$3.text, defaultValue: Decimal.zero) ?? Decimal.zero).toDouble();
                       return [code, dr, cr];
                     }).toList();
                     final entry = books.validateEntry(_dateCtrl.text, _descCtrl.text, raw);

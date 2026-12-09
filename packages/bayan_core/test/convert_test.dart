@@ -3,7 +3,8 @@ import 'package:test/test.dart';
 import 'test_helper.dart';
 
 void main() {
-  final cases = (loadGolden('convert.json') as List).cast<Map<String, dynamic>>();
+  final cases =
+      (loadGolden('convert.json') as List).cast<Map<String, dynamic>>();
 
   group('convertUnit (golden)', () {
     for (var i = 0; i < cases.length; i++) {
