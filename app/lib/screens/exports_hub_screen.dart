@@ -86,14 +86,14 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
   Future<void> _importTabular(bool isAr) async {
     setState(() => _busy = true);
     try {
-      final res = await FilePicker.platform.pickFiles(
+      final res = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['csv', 'xlsx', 'xls'],
-        withData: true,
       );
-      if (res == null || res.files.isEmpty) return;
-      final picked = res.files.first;
-      final bytes = picked.bytes ?? await File(picked.path!).readAsBytes();
+      if (res.isEmpty) return;
+      final picked = res.first;
+      final bytes = picked.bytes ?? (picked.path == null ? null : await File(picked.path!).readAsBytes());
+      if (bytes == null) return;
       final rows = BayanImportBackupService.readTabularBytes(picked.name, bytes);
       final db = ref.read(databaseProvider);
 

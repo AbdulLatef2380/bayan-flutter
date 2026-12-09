@@ -58,8 +58,8 @@ class _ReceiptScannerScreenState extends ConsumerState<ReceiptScannerScreen> {
         final picked = await _picker.pickImage(source: source, imageQuality: 85);
         srcPath = picked?.path;
       } else {
-        final res = await FilePicker.platform.pickFiles(type: FileType.image);
-        srcPath = res?.files.single.path;
+        final res = await FilePicker.pickFiles(type: FileType.image);
+        srcPath = res.isEmpty ? null : res.single.path;
       }
       if (srcPath == null) return;
       final dir = await _receiptsDir();

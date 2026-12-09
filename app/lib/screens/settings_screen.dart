@@ -438,12 +438,12 @@ class SettingsScreen extends ConsumerWidget {
     bool isAr,
   ) async {
     try {
-      final result = await FilePicker.platform.pickFiles(
+      final result = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: ['json'],
       );
-      if (result == null || result.files.single.path == null) return;
-      final content = await File(result.files.single.path!).readAsString();
+      if (result.isEmpty || result.single.path == null) return;
+      final content = await File(result.single.path!).readAsString();
       final db = ref.read(databaseProvider);
       final summary = await BayanProImporter.importJsonString(db, content);
       await _reloadAll(ref);
