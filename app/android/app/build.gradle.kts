@@ -21,7 +21,7 @@ extensions.configure<ApplicationExtension> {
     defaultConfig {
         applicationId = "com.bayanpro.app"
         minSdk = 21
-        targetSdk = 36
+        targetSdk = 35
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }

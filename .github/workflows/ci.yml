@@ -22,6 +22,7 @@ jobs:
 
   flutter_app_tests:
     needs: bayan_core_tests
+    if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
