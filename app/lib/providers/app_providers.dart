@@ -3,6 +3,7 @@ import 'package:bayan_core/bayan_core.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/app_database.dart';
 import '../services/app_icon_service.dart';
+import '../theme/bayan_theme.dart';
 
 final databaseProvider = Provider<AppDatabase>((ref) {
   final db = AppDatabase.openDefault();
@@ -139,13 +140,23 @@ class SettingsState {
 
 class SettingsNotifier extends StateNotifier<SettingsState> {
   final AppDatabase _db;
+  int _themeIdRevision = 0;
+  int _themeAutoRevision = 0;
+  int _iconRevision = 0;
+  Future<bool> _iconQueue = Future<bool>.value(true);
 
   SettingsNotifier(this._db) : super(const SettingsState()) {
     _load();
   }
 
   Future<void> _load() async {
+    final themeIdRevision = _themeIdRevision;
+    final themeAutoRevision = _themeAutoRevision;
+    final iconRevision = _iconRevision;
     final map = await _db.loadAllSettings();
+    final current = state;
+    final savedTheme = map['theme'] ?? 'carbon';
+    final savedIcon = map['app_icon'] ?? 'black';
     final prec = int.tryParse(map['prec'] ?? '12') ?? 12;
     CalculatorEngine.prec = prec;
     var compName = '';
@@ -169,13 +180,23 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
       angle: map['angle'] == 'RAD' ? 'RAD' : 'DEG',
       fiscalMonth: int.tryParse(map['fy'] ?? '1') ?? 1,
       taxRate: double.tryParse(map['tax_rate'] ?? '15.0') ?? 15.0,
-      themeId: map['theme'] ?? 'carbon',
-      themeAuto: map['theme_auto'] == 'true',
+      themeId: themeIdRevision == _themeIdRevision
+          ? (bayansThemes.any((preset) => preset.id == savedTheme)
+              ? savedTheme
+              : 'carbon')
+          : current.themeId,
+      themeAuto: themeAutoRevision == _themeAutoRevision
+          ? map['theme_auto'] == 'true'
+          : current.themeAuto,
       fontScale: map['fs'] ?? 'normal',
       dirMode: map['dir'] ?? 'auto',
       adigits: map['adigits'] == 'true',
       datefmt: map['datefmt'] ?? 'iso',
-      appIcon: map['app_icon'] ?? 'black',
+      appIcon: iconRevision == _iconRevision
+          ? (AppIconService.supportsIcon(savedIcon)
+              ? savedIcon
+              : 'black')
+          : current.appIcon,
       companyName: compName,
       companyTaxId: compTax,
       pinEnabled: pinEnabled && pinCode.isNotEmpty,
@@ -197,14 +218,35 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
     state = state.copyWith(lang: next);
   }
 
-  Future<void> setTheme(String themeId) async {
-    await _db.setSetting('theme', themeId);
+  Future<bool> setTheme(String themeId) async {
+    if (!bayansThemes.any((preset) => preset.id == themeId)) return false;
+    final revision = ++_themeIdRevision;
+    final previous = state.themeId;
     state = state.copyWith(themeId: themeId);
+    try {
+      await _db.setSetting('theme', themeId);
+      return true;
+    } catch (_) {
+      if (revision == _themeIdRevision) {
+        state = state.copyWith(themeId: previous);
+      }
+      return false;
+    }
   }
 
-  Future<void> setThemeAuto(bool v) async {
-    await _db.setSetting('theme_auto', v.toString());
+  Future<bool> setThemeAuto(bool v) async {
+    final revision = ++_themeAutoRevision;
+    final previous = state.themeAuto;
     state = state.copyWith(themeAuto: v);
+    try {
+      await _db.setSetting('theme_auto', v.toString());
+      return true;
+    } catch (_) {
+      if (revision == _themeAutoRevision) {
+        state = state.copyWith(themeAuto: previous);
+      }
+      return false;
+    }
   }
 
   Future<void> setFontScale(String fs) async {
@@ -227,10 +269,34 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
     state = state.copyWith(datefmt: fmt);
   }
 
-  Future<void> setAppIcon(String iconId) async {
-    await _db.setSetting('app_icon', iconId);
-    await AppIconService.setAppIcon(iconId);
+  Future<bool> setAppIcon(String iconId) {
+    if (!AppIconService.supportsIcon(iconId)) return Future<bool>.value(false);
+    final operation = _iconQueue.then((_) => _applyAppIcon(iconId));
+    _iconQueue = operation.catchError((Object _) => false);
+    return operation;
+  }
+
+  Future<bool> _applyAppIcon(String iconId) async {
+    final revision = ++_iconRevision;
+    final previous = state.appIcon;
     state = state.copyWith(appIcon: iconId);
+    try {
+      final applied = await AppIconService.setAppIcon(iconId);
+      if (!applied) {
+        if (revision == _iconRevision) {
+          state = state.copyWith(appIcon: previous);
+        }
+        return false;
+      }
+      await _db.setSetting('app_icon', iconId);
+      return true;
+    } catch (_) {
+      if (revision == _iconRevision) {
+        await AppIconService.setAppIcon(previous);
+        state = state.copyWith(appIcon: previous);
+      }
+      return false;
+    }
   }
 
   Future<void> setCompany(String name, String taxId) async {

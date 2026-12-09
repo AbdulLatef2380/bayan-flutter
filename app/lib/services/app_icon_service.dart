@@ -31,8 +31,11 @@ const List<AppIconOption> appIconOptions = [
 class AppIconService {
   static const MethodChannel _channel = MethodChannel('com.bayanpro.app/icon');
 
+  static bool supportsIcon(String iconId) =>
+      appIconOptions.any((option) => option.id == iconId);
+
   static Future<bool> setAppIcon(String iconId) async {
-    if (!Platform.isAndroid) return false;
+    if (!Platform.isAndroid || !supportsIcon(iconId)) return false;
     try {
       final res = await _channel.invokeMethod<bool>('setIcon', {'icon': iconId});
       return res ?? false;

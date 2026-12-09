@@ -29,15 +29,17 @@ class MainActivity : FlutterActivity() {
                     }
                     try {
                         val pm = applicationContext.packageManager
+                        val selectedClass = iconAliases.getValue(iconId)
+                        pm.setComponentEnabledSetting(
+                            ComponentName(applicationContext, selectedClass),
+                            PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                            PackageManager.DONT_KILL_APP,
+                        )
                         for ((id, className) in iconAliases) {
-                            val state = if (id == iconId) {
-                                PackageManager.COMPONENT_ENABLED_STATE_ENABLED
-                            } else {
-                                PackageManager.COMPONENT_ENABLED_STATE_DISABLED
-                            }
+                            if (id == iconId) continue
                             pm.setComponentEnabledSetting(
                                 ComponentName(applicationContext, className),
-                                state,
+                                PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
                                 PackageManager.DONT_KILL_APP,
                             )
                         }

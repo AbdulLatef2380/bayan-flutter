@@ -51,7 +51,14 @@ class SettingsScreen extends ConsumerWidget {
                   avatar: CircleAvatar(backgroundColor: t.primary, radius: 8),
                   label: Text(isAr ? t.nameAr : t.nameEn),
                   selected: selected,
-                  onSelected: (_) => notifier.setTheme(t.id),
+                  onSelected: (_) async {
+                    final saved = await notifier.setTheme(t.id);
+                    if (!saved && context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(isAr ? 'تعذّر حفظ المظهر' : 'Could not save theme')),
+                      );
+                    }
+                  },
                 );
               }).toList(),
             ),
@@ -59,7 +66,14 @@ class SettingsScreen extends ConsumerWidget {
           SwitchListTile(
             title: Text(isAr ? 'تتبع مظهر النظام تلقائياً' : 'Auto Light/Dark Theme'),
             value: settings.themeAuto,
-            onChanged: notifier.setThemeAuto,
+            onChanged: (value) async {
+              final saved = await notifier.setThemeAuto(value);
+              if (!saved && context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(isAr ? 'تعذّر حفظ إعداد المظهر التلقائي' : 'Could not save auto-theme setting')),
+                );
+              }
+            },
           ),
           ListTile(
             title: Text(isAr ? 'حجم الخط' : 'Font Size'),
@@ -89,7 +103,20 @@ class SettingsScreen extends ConsumerWidget {
                     final selected = settings.appIcon == opt.id;
                     return InkWell(
                       borderRadius: BorderRadius.circular(14),
-                      onTap: () => notifier.setAppIcon(opt.id),
+                      onTap: () async {
+                        final applied = await notifier.setAppIcon(opt.id);
+                        if (!applied && context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                isAr
+                                    ? 'تعذّر تغيير الأيقونة. تأكد من دعم الجهاز ثم أعد المحاولة.'
+                                    : 'Could not change app icon. Check device support and try again.',
+                              ),
+                            ),
+                          );
+                        }
+                      },
                       child: Container(
                         width: 76,
                         padding: const EdgeInsets.all(6),
