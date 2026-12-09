@@ -1,0 +1,5762 @@
+[
+ {
+  "n": 0,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "صفر فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero Only"
+  }
+ },
+ {
+  "n": 0,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "صفر ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 0,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "صفر جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 0,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "صفر جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 0,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "صفر دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero US Dollars Only"
+  }
+ },
+ {
+  "n": 0,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "صفر يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero Euros Only"
+  }
+ },
+ {
+  "n": 0,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "صفر درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 0,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "صفر دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 0,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "صفر ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 0,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "صفر جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero British Pounds Only"
+  }
+ },
+ {
+  "n": 1,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "واحد فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Only"
+  }
+ },
+ {
+  "n": 1,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Saudi Riyal Only"
+  }
+ },
+ {
+  "n": 1,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Sudanese Pound Only"
+  }
+ },
+ {
+  "n": 1,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Egyptian Pound Only"
+  }
+ },
+ {
+  "n": 1,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One US Dollar Only"
+  }
+ },
+ {
+  "n": 1,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Euro Only"
+  }
+ },
+ {
+  "n": 1,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One UAE Dirham Only"
+  }
+ },
+ {
+  "n": 1,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Kuwaiti Dinar Only"
+  }
+ },
+ {
+  "n": 1,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Qatari Riyal Only"
+  }
+ },
+ {
+  "n": 1,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One British Pound Only"
+  }
+ },
+ {
+  "n": 2,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "اثنان فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Only"
+  }
+ },
+ {
+  "n": 2,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "ريالان فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 2,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "جنيهان فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 2,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "جنيهان فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 2,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "دولاران فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two US Dollars Only"
+  }
+ },
+ {
+  "n": 2,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "يوروان فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Euros Only"
+  }
+ },
+ {
+  "n": 2,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "درهمان فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 2,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "ديناران فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 2,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "ريالان فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 2,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "جنيهان فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two British Pounds Only"
+  }
+ },
+ {
+  "n": 3,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Only"
+  }
+ },
+ {
+  "n": 3,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة ريالات فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 3,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة جنيهات فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 3,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة جنيهات فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 3,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة دولارات فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three US Dollars Only"
+  }
+ },
+ {
+  "n": 3,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Euros Only"
+  }
+ },
+ {
+  "n": 3,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة دراهم فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 3,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة دنانير فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 3,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة ريالات فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 3,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة جنيهات فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three British Pounds Only"
+  }
+ },
+ {
+  "n": 10,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "عشرة فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Only"
+  }
+ },
+ {
+  "n": 10,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "عشرة ريالات فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 10,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "عشرة جنيهات فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 10,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "عشرة جنيهات فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 10,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "عشرة دولارات فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten US Dollars Only"
+  }
+ },
+ {
+  "n": 10,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "عشرة يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Euros Only"
+  }
+ },
+ {
+  "n": 10,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "عشرة دراهم فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 10,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "عشرة دنانير فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 10,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "عشرة ريالات فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 10,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "عشرة جنيهات فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten British Pounds Only"
+  }
+ },
+ {
+  "n": 11,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "أحد عشر فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Eleven Only"
+  }
+ },
+ {
+  "n": 11,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "أحد عشر ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Eleven Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 11,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "أحد عشر جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Eleven Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 11,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "أحد عشر جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Eleven Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 11,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "أحد عشر دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Eleven US Dollars Only"
+  }
+ },
+ {
+  "n": 11,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "أحد عشر يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Eleven Euros Only"
+  }
+ },
+ {
+  "n": 11,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "أحد عشر درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Eleven UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 11,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "أحد عشر دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Eleven Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 11,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "أحد عشر ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Eleven Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 11,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "أحد عشر جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Eleven British Pounds Only"
+  }
+ },
+ {
+  "n": 12,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "اثنا عشر فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twelve Only"
+  }
+ },
+ {
+  "n": 12,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "اثنا عشر ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twelve Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 12,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "اثنا عشر جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twelve Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 12,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "اثنا عشر جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twelve Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 12,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "اثنا عشر دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twelve US Dollars Only"
+  }
+ },
+ {
+  "n": 12,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "اثنا عشر يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twelve Euros Only"
+  }
+ },
+ {
+  "n": 12,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "اثنا عشر درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twelve UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 12,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "اثنا عشر دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twelve Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 12,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "اثنا عشر ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twelve Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 12,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "اثنا عشر جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twelve British Pounds Only"
+  }
+ },
+ {
+  "n": 13,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة عشر فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Thirteen Only"
+  }
+ },
+ {
+  "n": 13,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة عشر ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Thirteen Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 13,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة عشر جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Thirteen Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 13,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة عشر جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Thirteen Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 13,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة عشر دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Thirteen US Dollars Only"
+  }
+ },
+ {
+  "n": 13,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة عشر يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Thirteen Euros Only"
+  }
+ },
+ {
+  "n": 13,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة عشر درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Thirteen UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 13,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة عشر دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Thirteen Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 13,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة عشر ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Thirteen Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 13,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة عشر جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Thirteen British Pounds Only"
+  }
+ },
+ {
+  "n": 19,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "تسعة عشر فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nineteen Only"
+  }
+ },
+ {
+  "n": 19,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "تسعة عشر ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nineteen Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 19,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "تسعة عشر جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nineteen Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 19,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "تسعة عشر جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nineteen Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 19,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "تسعة عشر دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nineteen US Dollars Only"
+  }
+ },
+ {
+  "n": 19,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "تسعة عشر يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nineteen Euros Only"
+  }
+ },
+ {
+  "n": 19,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "تسعة عشر درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nineteen UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 19,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "تسعة عشر دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nineteen Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 19,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "تسعة عشر ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nineteen Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 19,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "تسعة عشر جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nineteen British Pounds Only"
+  }
+ },
+ {
+  "n": 20,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "عشرون فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty Only"
+  }
+ },
+ {
+  "n": 20,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "عشرون ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 20,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "عشرون جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 20,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "عشرون جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 20,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "عشرون دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty US Dollars Only"
+  }
+ },
+ {
+  "n": 20,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "عشرون يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty Euros Only"
+  }
+ },
+ {
+  "n": 20,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "عشرون درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 20,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "عشرون دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 20,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "عشرون ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 20,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "عشرون جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty British Pounds Only"
+  }
+ },
+ {
+  "n": 21,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "واحد وعشرون فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty-One Only"
+  }
+ },
+ {
+  "n": 21,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "واحد وعشرون ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty-One Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 21,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "واحد وعشرون جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty-One Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 21,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "واحد وعشرون جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty-One Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 21,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "واحد وعشرون دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty-One US Dollars Only"
+  }
+ },
+ {
+  "n": 21,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "واحد وعشرون يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty-One Euros Only"
+  }
+ },
+ {
+  "n": 21,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "واحد وعشرون درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty-One UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 21,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "واحد وعشرون دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty-One Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 21,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "واحد وعشرون ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty-One Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 21,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "واحد وعشرون جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty-One British Pounds Only"
+  }
+ },
+ {
+  "n": 22,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "اثنان وعشرون فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty-Two Only"
+  }
+ },
+ {
+  "n": 22,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "اثنان وعشرون ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty-Two Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 22,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "اثنان وعشرون جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty-Two Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 22,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "اثنان وعشرون جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty-Two Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 22,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "اثنان وعشرون دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty-Two US Dollars Only"
+  }
+ },
+ {
+  "n": 22,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "اثنان وعشرون يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty-Two Euros Only"
+  }
+ },
+ {
+  "n": 22,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "اثنان وعشرون درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty-Two UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 22,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "اثنان وعشرون دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty-Two Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 22,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "اثنان وعشرون ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty-Two Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 22,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "اثنان وعشرون جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty-Two British Pounds Only"
+  }
+ },
+ {
+  "n": 30,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثون فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Thirty Only"
+  }
+ },
+ {
+  "n": 30,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثون ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Thirty Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 30,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثون جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Thirty Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 30,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثون جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Thirty Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 30,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثون دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Thirty US Dollars Only"
+  }
+ },
+ {
+  "n": 30,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثون يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Thirty Euros Only"
+  }
+ },
+ {
+  "n": 30,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثون درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Thirty UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 30,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثون دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Thirty Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 30,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثون ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Thirty Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 30,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثون جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Thirty British Pounds Only"
+  }
+ },
+ {
+  "n": 99,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "تسعة وتسعون فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ninety-Nine Only"
+  }
+ },
+ {
+  "n": 99,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "تسعة وتسعون ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ninety-Nine Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 99,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "تسعة وتسعون جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ninety-Nine Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 99,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "تسعة وتسعون جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ninety-Nine Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 99,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "تسعة وتسعون دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ninety-Nine US Dollars Only"
+  }
+ },
+ {
+  "n": 99,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "تسعة وتسعون يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ninety-Nine Euros Only"
+  }
+ },
+ {
+  "n": 99,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "تسعة وتسعون درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ninety-Nine UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 99,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "تسعة وتسعون دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ninety-Nine Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 99,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "تسعة وتسعون ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ninety-Nine Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 99,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "تسعة وتسعون جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ninety-Nine British Pounds Only"
+  }
+ },
+ {
+  "n": 100,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "مائة فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Only"
+  }
+ },
+ {
+  "n": 100,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "مائة ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 100,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "مائة جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 100,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "مائة جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 100,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "مائة دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred US Dollars Only"
+  }
+ },
+ {
+  "n": 100,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "مائة يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Euros Only"
+  }
+ },
+ {
+  "n": 100,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "مائة درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 100,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "مائة دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 100,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "مائة ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 100,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "مائة جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred British Pounds Only"
+  }
+ },
+ {
+  "n": 101,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "مائة وواحد فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred One Only"
+  }
+ },
+ {
+  "n": 101,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "مائة وواحد ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred One Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 101,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "مائة وواحد جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred One Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 101,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "مائة وواحد جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred One Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 101,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "مائة وواحد دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred One US Dollars Only"
+  }
+ },
+ {
+  "n": 101,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "مائة وواحد يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred One Euros Only"
+  }
+ },
+ {
+  "n": 101,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "مائة وواحد درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred One UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 101,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "مائة وواحد دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred One Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 101,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "مائة وواحد ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred One Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 101,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "مائة وواحد جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred One British Pounds Only"
+  }
+ },
+ {
+  "n": 111,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "مائة وأحد عشر فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Eleven Only"
+  }
+ },
+ {
+  "n": 111,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "مائة وأحد عشر ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Eleven Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 111,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "مائة وأحد عشر جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Eleven Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 111,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "مائة وأحد عشر جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Eleven Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 111,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "مائة وأحد عشر دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Eleven US Dollars Only"
+  }
+ },
+ {
+  "n": 111,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "مائة وأحد عشر يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Eleven Euros Only"
+  }
+ },
+ {
+  "n": 111,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "مائة وأحد عشر درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Eleven UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 111,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "مائة وأحد عشر دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Eleven Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 111,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "مائة وأحد عشر ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Eleven Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 111,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "مائة وأحد عشر جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Eleven British Pounds Only"
+  }
+ },
+ {
+  "n": 200,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "مائتان فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Only"
+  }
+ },
+ {
+  "n": 200,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "مائتان ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 200,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "مائتان جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 200,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "مائتان جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 200,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "مائتان دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred US Dollars Only"
+  }
+ },
+ {
+  "n": 200,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "مائتان يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Euros Only"
+  }
+ },
+ {
+  "n": 200,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "مائتان درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 200,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "مائتان دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 200,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "مائتان ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 200,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "مائتان جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred British Pounds Only"
+  }
+ },
+ {
+  "n": 201,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "مائتان وواحد فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred One Only"
+  }
+ },
+ {
+  "n": 201,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "مائتان وواحد ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred One Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 201,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "مائتان وواحد جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred One Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 201,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "مائتان وواحد جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred One Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 201,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "مائتان وواحد دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred One US Dollars Only"
+  }
+ },
+ {
+  "n": 201,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "مائتان وواحد يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred One Euros Only"
+  }
+ },
+ {
+  "n": 201,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "مائتان وواحد درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred One UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 201,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "مائتان وواحد دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred One Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 201,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "مائتان وواحد ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred One Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 201,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "مائتان وواحد جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred One British Pounds Only"
+  }
+ },
+ {
+  "n": 222,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "مائتان واثنان وعشرون فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Twenty-Two Only"
+  }
+ },
+ {
+  "n": 222,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "مائتان واثنان وعشرون ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Twenty-Two Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 222,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "مائتان واثنان وعشرون جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Twenty-Two Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 222,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "مائتان واثنان وعشرون جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Twenty-Two Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 222,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "مائتان واثنان وعشرون دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Twenty-Two US Dollars Only"
+  }
+ },
+ {
+  "n": 222,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "مائتان واثنان وعشرون يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Twenty-Two Euros Only"
+  }
+ },
+ {
+  "n": 222,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "مائتان واثنان وعشرون درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Twenty-Two UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 222,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "مائتان واثنان وعشرون دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Twenty-Two Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 222,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "مائتان واثنان وعشرون ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Twenty-Two Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 222,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "مائتان واثنان وعشرون جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Twenty-Two British Pounds Only"
+  }
+ },
+ {
+  "n": 300,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثمائة فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Hundred Only"
+  }
+ },
+ {
+  "n": 300,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثمائة ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Hundred Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 300,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثمائة جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Hundred Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 300,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثمائة جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Hundred Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 300,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثمائة دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Hundred US Dollars Only"
+  }
+ },
+ {
+  "n": 300,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثمائة يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Hundred Euros Only"
+  }
+ },
+ {
+  "n": 300,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثمائة درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Hundred UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 300,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثمائة دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Hundred Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 300,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثمائة ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Hundred Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 300,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثمائة جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Hundred British Pounds Only"
+  }
+ },
+ {
+  "n": 999,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "تسعمائة وتسعة وتسعون فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nine Hundred Ninety-Nine Only"
+  }
+ },
+ {
+  "n": 999,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "تسعمائة وتسعة وتسعون ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nine Hundred Ninety-Nine Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 999,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "تسعمائة وتسعة وتسعون جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nine Hundred Ninety-Nine Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 999,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "تسعمائة وتسعة وتسعون جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nine Hundred Ninety-Nine Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 999,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "تسعمائة وتسعة وتسعون دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nine Hundred Ninety-Nine US Dollars Only"
+  }
+ },
+ {
+  "n": 999,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "تسعمائة وتسعة وتسعون يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nine Hundred Ninety-Nine Euros Only"
+  }
+ },
+ {
+  "n": 999,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "تسعمائة وتسعة وتسعون درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nine Hundred Ninety-Nine UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 999,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "تسعمائة وتسعة وتسعون دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nine Hundred Ninety-Nine Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 999,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "تسعمائة وتسعة وتسعون ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nine Hundred Ninety-Nine Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 999,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "تسعمائة وتسعة وتسعون جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nine Hundred Ninety-Nine British Pounds Only"
+  }
+ },
+ {
+  "n": 1000,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "ألف فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand Only"
+  }
+ },
+ {
+  "n": 1000,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "ألف ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 1000,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "ألف جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 1000,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "ألف جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 1000,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "ألف دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand US Dollars Only"
+  }
+ },
+ {
+  "n": 1000,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "ألف يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand Euros Only"
+  }
+ },
+ {
+  "n": 1000,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "ألف درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 1000,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "ألف دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 1000,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "ألف ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 1000,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "ألف جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand British Pounds Only"
+  }
+ },
+ {
+  "n": 1001,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "ألف وواحد فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand One Only"
+  }
+ },
+ {
+  "n": 1001,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "ألف وواحد ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand One Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 1001,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "ألف وواحد جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand One Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 1001,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "ألف وواحد جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand One Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 1001,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "ألف وواحد دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand One US Dollars Only"
+  }
+ },
+ {
+  "n": 1001,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "ألف وواحد يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand One Euros Only"
+  }
+ },
+ {
+  "n": 1001,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "ألف وواحد درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand One UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 1001,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "ألف وواحد دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand One Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 1001,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "ألف وواحد ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand One Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 1001,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "ألف وواحد جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand One British Pounds Only"
+  }
+ },
+ {
+  "n": 1999,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "ألف وتسعمائة وتسعة وتسعون فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand Nine Hundred Ninety-Nine Only"
+  }
+ },
+ {
+  "n": 1999,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "ألف وتسعمائة وتسعة وتسعون ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand Nine Hundred Ninety-Nine Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 1999,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "ألف وتسعمائة وتسعة وتسعون جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand Nine Hundred Ninety-Nine Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 1999,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "ألف وتسعمائة وتسعة وتسعون جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand Nine Hundred Ninety-Nine Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 1999,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "ألف وتسعمائة وتسعة وتسعون دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand Nine Hundred Ninety-Nine US Dollars Only"
+  }
+ },
+ {
+  "n": 1999,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "ألف وتسعمائة وتسعة وتسعون يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand Nine Hundred Ninety-Nine Euros Only"
+  }
+ },
+ {
+  "n": 1999,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "ألف وتسعمائة وتسعة وتسعون درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand Nine Hundred Ninety-Nine UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 1999,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "ألف وتسعمائة وتسعة وتسعون دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand Nine Hundred Ninety-Nine Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 1999,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "ألف وتسعمائة وتسعة وتسعون ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand Nine Hundred Ninety-Nine Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 1999,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "ألف وتسعمائة وتسعة وتسعون جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Thousand Nine Hundred Ninety-Nine British Pounds Only"
+  }
+ },
+ {
+  "n": 2000,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "ألفان فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Thousand Only"
+  }
+ },
+ {
+  "n": 2000,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "ألفان ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Thousand Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 2000,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "ألفان جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Thousand Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 2000,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "ألفان جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Thousand Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 2000,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "ألفان دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Thousand US Dollars Only"
+  }
+ },
+ {
+  "n": 2000,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "ألفان يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Thousand Euros Only"
+  }
+ },
+ {
+  "n": 2000,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "ألفان درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Thousand UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 2000,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "ألفان دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Thousand Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 2000,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "ألفان ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Thousand Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 2000,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "ألفان جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Thousand British Pounds Only"
+  }
+ },
+ {
+  "n": 2001,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "ألفان وواحد فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Thousand One Only"
+  }
+ },
+ {
+  "n": 2001,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "ألفان وواحد ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Thousand One Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 2001,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "ألفان وواحد جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Thousand One Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 2001,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "ألفان وواحد جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Thousand One Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 2001,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "ألفان وواحد دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Thousand One US Dollars Only"
+  }
+ },
+ {
+  "n": 2001,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "ألفان وواحد يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Thousand One Euros Only"
+  }
+ },
+ {
+  "n": 2001,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "ألفان وواحد درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Thousand One UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 2001,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "ألفان وواحد دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Thousand One Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 2001,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "ألفان وواحد ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Thousand One Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 2001,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "ألفان وواحد جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Thousand One British Pounds Only"
+  }
+ },
+ {
+  "n": 3000,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة آلاف فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Thousand Only"
+  }
+ },
+ {
+  "n": 3000,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة آلاف ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Thousand Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 3000,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة آلاف جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Thousand Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 3000,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة آلاف جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Thousand Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 3000,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة آلاف دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Thousand US Dollars Only"
+  }
+ },
+ {
+  "n": 3000,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة آلاف يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Thousand Euros Only"
+  }
+ },
+ {
+  "n": 3000,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة آلاف درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Thousand UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 3000,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة آلاف دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Thousand Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 3000,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة آلاف ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Thousand Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 3000,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "ثلاثة آلاف جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Three Thousand British Pounds Only"
+  }
+ },
+ {
+  "n": 10000,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "عشرة آلاف فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Thousand Only"
+  }
+ },
+ {
+  "n": 10000,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "عشرة آلاف ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Thousand Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 10000,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "عشرة آلاف جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Thousand Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 10000,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "عشرة آلاف جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Thousand Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 10000,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "عشرة آلاف دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Thousand US Dollars Only"
+  }
+ },
+ {
+  "n": 10000,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "عشرة آلاف يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Thousand Euros Only"
+  }
+ },
+ {
+  "n": 10000,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "عشرة آلاف درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Thousand UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 10000,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "عشرة آلاف دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Thousand Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 10000,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "عشرة آلاف ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Thousand Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 10000,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "عشرة آلاف جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Thousand British Pounds Only"
+  }
+ },
+ {
+  "n": 10001,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "عشرة آلاف وواحد فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Thousand One Only"
+  }
+ },
+ {
+  "n": 10001,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "عشرة آلاف وواحد ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Thousand One Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 10001,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "عشرة آلاف وواحد جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Thousand One Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 10001,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "عشرة آلاف وواحد جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Thousand One Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 10001,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "عشرة آلاف وواحد دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Thousand One US Dollars Only"
+  }
+ },
+ {
+  "n": 10001,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "عشرة آلاف وواحد يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Thousand One Euros Only"
+  }
+ },
+ {
+  "n": 10001,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "عشرة آلاف وواحد درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Thousand One UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 10001,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "عشرة آلاف وواحد دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Thousand One Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 10001,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "عشرة آلاف وواحد ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Thousand One Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 10001,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "عشرة آلاف وواحد جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Ten Thousand One British Pounds Only"
+  }
+ },
+ {
+  "n": 11000,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "أحد عشر ألفاً فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Eleven Thousand Only"
+  }
+ },
+ {
+  "n": 11000,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "أحد عشر ألفاً ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Eleven Thousand Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 11000,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "أحد عشر ألفاً جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Eleven Thousand Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 11000,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "أحد عشر ألفاً جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Eleven Thousand Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 11000,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "أحد عشر ألفاً دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Eleven Thousand US Dollars Only"
+  }
+ },
+ {
+  "n": 11000,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "أحد عشر ألفاً يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Eleven Thousand Euros Only"
+  }
+ },
+ {
+  "n": 11000,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "أحد عشر ألفاً درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Eleven Thousand UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 11000,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "أحد عشر ألفاً دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Eleven Thousand Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 11000,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "أحد عشر ألفاً ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Eleven Thousand Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 11000,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "أحد عشر ألفاً جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Eleven Thousand British Pounds Only"
+  }
+ },
+ {
+  "n": 12000,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "اثنا عشر ألفاً فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twelve Thousand Only"
+  }
+ },
+ {
+  "n": 12000,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "اثنا عشر ألفاً ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twelve Thousand Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 12000,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "اثنا عشر ألفاً جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twelve Thousand Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 12000,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "اثنا عشر ألفاً جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twelve Thousand Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 12000,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "اثنا عشر ألفاً دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twelve Thousand US Dollars Only"
+  }
+ },
+ {
+  "n": 12000,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "اثنا عشر ألفاً يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twelve Thousand Euros Only"
+  }
+ },
+ {
+  "n": 12000,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "اثنا عشر ألفاً درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twelve Thousand UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 12000,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "اثنا عشر ألفاً دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twelve Thousand Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 12000,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "اثنا عشر ألفاً ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twelve Thousand Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 12000,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "اثنا عشر ألفاً جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twelve Thousand British Pounds Only"
+  }
+ },
+ {
+  "n": 19999,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "تسعة عشر ألفاً وتسعمائة وتسعة وتسعون فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nineteen Thousand Nine Hundred Ninety-Nine Only"
+  }
+ },
+ {
+  "n": 19999,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "تسعة عشر ألفاً وتسعمائة وتسعة وتسعون ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nineteen Thousand Nine Hundred Ninety-Nine Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 19999,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "تسعة عشر ألفاً وتسعمائة وتسعة وتسعون جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nineteen Thousand Nine Hundred Ninety-Nine Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 19999,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "تسعة عشر ألفاً وتسعمائة وتسعة وتسعون جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nineteen Thousand Nine Hundred Ninety-Nine Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 19999,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "تسعة عشر ألفاً وتسعمائة وتسعة وتسعون دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nineteen Thousand Nine Hundred Ninety-Nine US Dollars Only"
+  }
+ },
+ {
+  "n": 19999,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "تسعة عشر ألفاً وتسعمائة وتسعة وتسعون يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nineteen Thousand Nine Hundred Ninety-Nine Euros Only"
+  }
+ },
+ {
+  "n": 19999,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "تسعة عشر ألفاً وتسعمائة وتسعة وتسعون درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nineteen Thousand Nine Hundred Ninety-Nine UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 19999,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "تسعة عشر ألفاً وتسعمائة وتسعة وتسعون دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nineteen Thousand Nine Hundred Ninety-Nine Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 19999,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "تسعة عشر ألفاً وتسعمائة وتسعة وتسعون ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nineteen Thousand Nine Hundred Ninety-Nine Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 19999,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "تسعة عشر ألفاً وتسعمائة وتسعة وتسعون جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Nineteen Thousand Nine Hundred Ninety-Nine British Pounds Only"
+  }
+ },
+ {
+  "n": 20000,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "عشرون ألفاً فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty Thousand Only"
+  }
+ },
+ {
+  "n": 20000,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "عشرون ألفاً ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty Thousand Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 20000,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "عشرون ألفاً جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty Thousand Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 20000,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "عشرون ألفاً جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty Thousand Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 20000,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "عشرون ألفاً دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty Thousand US Dollars Only"
+  }
+ },
+ {
+  "n": 20000,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "عشرون ألفاً يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty Thousand Euros Only"
+  }
+ },
+ {
+  "n": 20000,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "عشرون ألفاً درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty Thousand UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 20000,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "عشرون ألفاً دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty Thousand Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 20000,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "عشرون ألفاً ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty Thousand Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 20000,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "عشرون ألفاً جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Twenty Thousand British Pounds Only"
+  }
+ },
+ {
+  "n": 100000,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "مائة ألفاً فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Thousand Only"
+  }
+ },
+ {
+  "n": 100000,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "مائة ألفاً ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Thousand Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 100000,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "مائة ألفاً جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Thousand Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 100000,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "مائة ألفاً جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Thousand Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 100000,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "مائة ألفاً دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Thousand US Dollars Only"
+  }
+ },
+ {
+  "n": 100000,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "مائة ألفاً يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Thousand Euros Only"
+  }
+ },
+ {
+  "n": 100000,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "مائة ألفاً درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Thousand UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 100000,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "مائة ألفاً دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Thousand Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 100000,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "مائة ألفاً ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Thousand Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 100000,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "مائة ألفاً جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Thousand British Pounds Only"
+  }
+ },
+ {
+  "n": 100001,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "مائة ألفاً وواحد فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Thousand One Only"
+  }
+ },
+ {
+  "n": 100001,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "مائة ألفاً وواحد ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Thousand One Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 100001,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "مائة ألفاً وواحد جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Thousand One Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 100001,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "مائة ألفاً وواحد جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Thousand One Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 100001,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "مائة ألفاً وواحد دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Thousand One US Dollars Only"
+  }
+ },
+ {
+  "n": 100001,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "مائة ألفاً وواحد يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Thousand One Euros Only"
+  }
+ },
+ {
+  "n": 100001,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "مائة ألفاً وواحد درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Thousand One UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 100001,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "مائة ألفاً وواحد دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Thousand One Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 100001,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "مائة ألفاً وواحد ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Thousand One Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 100001,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "مائة ألفاً وواحد جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Thousand One British Pounds Only"
+  }
+ },
+ {
+  "n": 200000,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "مائتان ألفاً فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Thousand Only"
+  }
+ },
+ {
+  "n": 200000,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "مائتان ألفاً ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Thousand Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 200000,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "مائتان ألفاً جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Thousand Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 200000,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "مائتان ألفاً جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Thousand Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 200000,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "مائتان ألفاً دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Thousand US Dollars Only"
+  }
+ },
+ {
+  "n": 200000,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "مائتان ألفاً يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Thousand Euros Only"
+  }
+ },
+ {
+  "n": 200000,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "مائتان ألفاً درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Thousand UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 200000,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "مائتان ألفاً دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Thousand Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 200000,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "مائتان ألفاً ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Thousand Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 200000,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "مائتان ألفاً جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Hundred Thousand British Pounds Only"
+  }
+ },
+ {
+  "n": 1000000,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "مليون فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Million Only"
+  }
+ },
+ {
+  "n": 1000000,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "مليون ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Million Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 1000000,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "مليون جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Million Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 1000000,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "مليون جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Million Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 1000000,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "مليون دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Million US Dollars Only"
+  }
+ },
+ {
+  "n": 1000000,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "مليون يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Million Euros Only"
+  }
+ },
+ {
+  "n": 1000000,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "مليون درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Million UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 1000000,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "مليون دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Million Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 1000000,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "مليون ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Million Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 1000000,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "مليون جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Million British Pounds Only"
+  }
+ },
+ {
+  "n": 2000000,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "مليونان فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Million Only"
+  }
+ },
+ {
+  "n": 2000000,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "مليونان ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Million Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 2000000,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "مليونان جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Million Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 2000000,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "مليونان جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Million Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 2000000,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "مليونان دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Million US Dollars Only"
+  }
+ },
+ {
+  "n": 2000000,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "مليونان يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Million Euros Only"
+  }
+ },
+ {
+  "n": 2000000,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "مليونان درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Million UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 2000000,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "مليونان دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Million Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 2000000,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "مليونان ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Million Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 2000000,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "مليونان جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Million British Pounds Only"
+  }
+ },
+ {
+  "n": 1000000000,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "مليار فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Billion Only"
+  }
+ },
+ {
+  "n": 1000000000,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "مليار ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Billion Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 1000000000,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "مليار جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Billion Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 1000000000,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "مليار جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Billion Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 1000000000,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "مليار دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Billion US Dollars Only"
+  }
+ },
+ {
+  "n": 1000000000,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "مليار يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Billion Euros Only"
+  }
+ },
+ {
+  "n": 1000000000,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "مليار درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Billion UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 1000000000,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "مليار دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Billion Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 1000000000,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "مليار ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Billion Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 1000000000,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "مليار جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Billion British Pounds Only"
+  }
+ },
+ {
+  "n": 2000000000,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "ملياران فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Billion Only"
+  }
+ },
+ {
+  "n": 2000000000,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "ملياران ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Billion Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 2000000000,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "ملياران جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Billion Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 2000000000,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "ملياران جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Billion Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 2000000000,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "ملياران دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Billion US Dollars Only"
+  }
+ },
+ {
+  "n": 2000000000,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "ملياران يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Billion Euros Only"
+  }
+ },
+ {
+  "n": 2000000000,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "ملياران درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Billion UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 2000000000,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "ملياران دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Billion Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 2000000000,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "ملياران ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Billion Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 2000000000,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "ملياران جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Billion British Pounds Only"
+  }
+ },
+ {
+  "n": 123456789,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "مائة وثلاثة وعشرون مليوناً وأربعمائة وستة وخمسون ألفاً وسبعمائة وتسعة وثمانون فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Twenty-Three Million Four Hundred Fifty-Six Thousand Seven Hundred Eighty-Nine Only"
+  }
+ },
+ {
+  "n": 123456789,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "مائة وثلاثة وعشرون مليوناً وأربعمائة وستة وخمسون ألفاً وسبعمائة وتسعة وثمانون ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Twenty-Three Million Four Hundred Fifty-Six Thousand Seven Hundred Eighty-Nine Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 123456789,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "مائة وثلاثة وعشرون مليوناً وأربعمائة وستة وخمسون ألفاً وسبعمائة وتسعة وثمانون جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Twenty-Three Million Four Hundred Fifty-Six Thousand Seven Hundred Eighty-Nine Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 123456789,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "مائة وثلاثة وعشرون مليوناً وأربعمائة وستة وخمسون ألفاً وسبعمائة وتسعة وثمانون جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Twenty-Three Million Four Hundred Fifty-Six Thousand Seven Hundred Eighty-Nine Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 123456789,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "مائة وثلاثة وعشرون مليوناً وأربعمائة وستة وخمسون ألفاً وسبعمائة وتسعة وثمانون دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Twenty-Three Million Four Hundred Fifty-Six Thousand Seven Hundred Eighty-Nine US Dollars Only"
+  }
+ },
+ {
+  "n": 123456789,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "مائة وثلاثة وعشرون مليوناً وأربعمائة وستة وخمسون ألفاً وسبعمائة وتسعة وثمانون يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Twenty-Three Million Four Hundred Fifty-Six Thousand Seven Hundred Eighty-Nine Euros Only"
+  }
+ },
+ {
+  "n": 123456789,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "مائة وثلاثة وعشرون مليوناً وأربعمائة وستة وخمسون ألفاً وسبعمائة وتسعة وثمانون درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Twenty-Three Million Four Hundred Fifty-Six Thousand Seven Hundred Eighty-Nine UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 123456789,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "مائة وثلاثة وعشرون مليوناً وأربعمائة وستة وخمسون ألفاً وسبعمائة وتسعة وثمانون دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Twenty-Three Million Four Hundred Fifty-Six Thousand Seven Hundred Eighty-Nine Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 123456789,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "مائة وثلاثة وعشرون مليوناً وأربعمائة وستة وخمسون ألفاً وسبعمائة وتسعة وثمانون ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Twenty-Three Million Four Hundred Fifty-Six Thousand Seven Hundred Eighty-Nine Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 123456789,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "مائة وثلاثة وعشرون مليوناً وأربعمائة وستة وخمسون ألفاً وسبعمائة وتسعة وثمانون جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Twenty-Three Million Four Hundred Fifty-Six Thousand Seven Hundred Eighty-Nine British Pounds Only"
+  }
+ },
+ {
+  "n": 1234567890123,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "تريليون ومائتان وأربعة وثلاثون ملياراً وخمسمائة وسبعة وستون مليوناً وثمانمائة وتسعون ألفاً ومائة وثلاثة وعشرون فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Trillion Two Hundred Thirty-Four Billion Five Hundred Sixty-Seven Million Eight Hundred Ninety Thousand One Hundred Twenty-Three Only"
+  }
+ },
+ {
+  "n": 1234567890123,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "تريليون ومائتان وأربعة وثلاثون ملياراً وخمسمائة وسبعة وستون مليوناً وثمانمائة وتسعون ألفاً ومائة وثلاثة وعشرون ريال سعودي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Trillion Two Hundred Thirty-Four Billion Five Hundred Sixty-Seven Million Eight Hundred Ninety Thousand One Hundred Twenty-Three Saudi Riyals Only"
+  }
+ },
+ {
+  "n": 1234567890123,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "تريليون ومائتان وأربعة وثلاثون ملياراً وخمسمائة وسبعة وستون مليوناً وثمانمائة وتسعون ألفاً ومائة وثلاثة وعشرون جنيه سوداني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Trillion Two Hundred Thirty-Four Billion Five Hundred Sixty-Seven Million Eight Hundred Ninety Thousand One Hundred Twenty-Three Sudanese Pounds Only"
+  }
+ },
+ {
+  "n": 1234567890123,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "تريليون ومائتان وأربعة وثلاثون ملياراً وخمسمائة وسبعة وستون مليوناً وثمانمائة وتسعون ألفاً ومائة وثلاثة وعشرون جنيه مصري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Trillion Two Hundred Thirty-Four Billion Five Hundred Sixty-Seven Million Eight Hundred Ninety Thousand One Hundred Twenty-Three Egyptian Pounds Only"
+  }
+ },
+ {
+  "n": 1234567890123,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "تريليون ومائتان وأربعة وثلاثون ملياراً وخمسمائة وسبعة وستون مليوناً وثمانمائة وتسعون ألفاً ومائة وثلاثة وعشرون دولار أمريكي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Trillion Two Hundred Thirty-Four Billion Five Hundred Sixty-Seven Million Eight Hundred Ninety Thousand One Hundred Twenty-Three US Dollars Only"
+  }
+ },
+ {
+  "n": 1234567890123,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "تريليون ومائتان وأربعة وثلاثون ملياراً وخمسمائة وسبعة وستون مليوناً وثمانمائة وتسعون ألفاً ومائة وثلاثة وعشرون يورو فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Trillion Two Hundred Thirty-Four Billion Five Hundred Sixty-Seven Million Eight Hundred Ninety Thousand One Hundred Twenty-Three Euros Only"
+  }
+ },
+ {
+  "n": 1234567890123,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "تريليون ومائتان وأربعة وثلاثون ملياراً وخمسمائة وسبعة وستون مليوناً وثمانمائة وتسعون ألفاً ومائة وثلاثة وعشرون درهم إماراتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Trillion Two Hundred Thirty-Four Billion Five Hundred Sixty-Seven Million Eight Hundred Ninety Thousand One Hundred Twenty-Three UAE Dirhams Only"
+  }
+ },
+ {
+  "n": 1234567890123,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "تريليون ومائتان وأربعة وثلاثون ملياراً وخمسمائة وسبعة وستون مليوناً وثمانمائة وتسعون ألفاً ومائة وثلاثة وعشرون دينار كويتي فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Trillion Two Hundred Thirty-Four Billion Five Hundred Sixty-Seven Million Eight Hundred Ninety Thousand One Hundred Twenty-Three Kuwaiti Dinars Only"
+  }
+ },
+ {
+  "n": 1234567890123,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "تريليون ومائتان وأربعة وثلاثون ملياراً وخمسمائة وسبعة وستون مليوناً وثمانمائة وتسعون ألفاً ومائة وثلاثة وعشرون ريال قطري فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Trillion Two Hundred Thirty-Four Billion Five Hundred Sixty-Seven Million Eight Hundred Ninety Thousand One Hundred Twenty-Three Qatari Riyals Only"
+  }
+ },
+ {
+  "n": 1234567890123,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "تريليون ومائتان وأربعة وثلاثون ملياراً وخمسمائة وسبعة وستون مليوناً وثمانمائة وتسعون ألفاً ومائة وثلاثة وعشرون جنيه إسترليني فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Trillion Two Hundred Thirty-Four Billion Five Hundred Sixty-Seven Million Eight Hundred Ninety Thousand One Hundred Twenty-Three British Pounds Only"
+  }
+ },
+ {
+  "n": 0.5,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "صفر فاصلة خمسون فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero point Fifty Only"
+  }
+ },
+ {
+  "n": 0.5,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "صفر ريال سعودي وخمسون هللة فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero Saudi Riyals and Fifty Halalas Only"
+  }
+ },
+ {
+  "n": 0.5,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "صفر جنيه سوداني وخمسون قرش فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero Sudanese Pounds and Fifty Piastres Only"
+  }
+ },
+ {
+  "n": 0.5,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "صفر جنيه مصري وخمسون قرش فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero Egyptian Pounds and Fifty Piastres Only"
+  }
+ },
+ {
+  "n": 0.5,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "صفر دولار أمريكي وخمسون سنت فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero US Dollars and Fifty Cents Only"
+  }
+ },
+ {
+  "n": 0.5,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "صفر يورو وخمسون سنت فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero Euros and Fifty Cents Only"
+  }
+ },
+ {
+  "n": 0.5,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "صفر درهم إماراتي وخمسون فلس فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero UAE Dirhams and Fifty Fils Only"
+  }
+ },
+ {
+  "n": 0.5,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "صفر دينار كويتي وخمسون فلس فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero Kuwaiti Dinars and Fifty Fils Only"
+  }
+ },
+ {
+  "n": 0.5,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "صفر ريال قطري وخمسون درهم فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero Qatari Riyals and Fifty Dirhams Only"
+  }
+ },
+ {
+  "n": 0.5,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "صفر جنيه إسترليني وخمسون بنس فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero British Pounds and Fifty Pence Only"
+  }
+ },
+ {
+  "n": 0.99,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "صفر فاصلة تسعة وتسعون فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero point Ninety-Nine Only"
+  }
+ },
+ {
+  "n": 0.99,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "صفر ريال سعودي وتسعة وتسعون هللة فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero Saudi Riyals and Ninety-Nine Halalas Only"
+  }
+ },
+ {
+  "n": 0.99,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "صفر جنيه سوداني وتسعة وتسعون قرش فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero Sudanese Pounds and Ninety-Nine Piastres Only"
+  }
+ },
+ {
+  "n": 0.99,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "صفر جنيه مصري وتسعة وتسعون قرش فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero Egyptian Pounds and Ninety-Nine Piastres Only"
+  }
+ },
+ {
+  "n": 0.99,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "صفر دولار أمريكي وتسعة وتسعون سنت فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero US Dollars and Ninety-Nine Cents Only"
+  }
+ },
+ {
+  "n": 0.99,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "صفر يورو وتسعة وتسعون سنت فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero Euros and Ninety-Nine Cents Only"
+  }
+ },
+ {
+  "n": 0.99,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "صفر درهم إماراتي وتسعة وتسعون فلس فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero UAE Dirhams and Ninety-Nine Fils Only"
+  }
+ },
+ {
+  "n": 0.99,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "صفر دينار كويتي وتسعة وتسعون فلس فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero Kuwaiti Dinars and Ninety-Nine Fils Only"
+  }
+ },
+ {
+  "n": 0.99,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "صفر ريال قطري وتسعة وتسعون درهم فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero Qatari Riyals and Ninety-Nine Dirhams Only"
+  }
+ },
+ {
+  "n": 0.99,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "صفر جنيه إسترليني وتسعة وتسعون بنس فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Zero British Pounds and Ninety-Nine Pence Only"
+  }
+ },
+ {
+  "n": 1.5,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "واحد فاصلة خمسون فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One point Fifty Only"
+  }
+ },
+ {
+  "n": 1.5,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "ريال سعودي وخمسون هللة فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Saudi Riyal and Fifty Halalas Only"
+  }
+ },
+ {
+  "n": 1.5,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "جنيه سوداني وخمسون قرش فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Sudanese Pound and Fifty Piastres Only"
+  }
+ },
+ {
+  "n": 1.5,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "جنيه مصري وخمسون قرش فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Egyptian Pound and Fifty Piastres Only"
+  }
+ },
+ {
+  "n": 1.5,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "دولار أمريكي وخمسون سنت فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One US Dollar and Fifty Cents Only"
+  }
+ },
+ {
+  "n": 1.5,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "يورو وخمسون سنت فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Euro and Fifty Cents Only"
+  }
+ },
+ {
+  "n": 1.5,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "درهم إماراتي وخمسون فلس فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One UAE Dirham and Fifty Fils Only"
+  }
+ },
+ {
+  "n": 1.5,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "دينار كويتي وخمسون فلس فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Kuwaiti Dinar and Fifty Fils Only"
+  }
+ },
+ {
+  "n": 1.5,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "ريال قطري وخمسون درهم فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Qatari Riyal and Fifty Dirhams Only"
+  }
+ },
+ {
+  "n": 1.5,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "جنيه إسترليني وخمسون بنس فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One British Pound and Fifty Pence Only"
+  }
+ },
+ {
+  "n": 2.25,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "اثنان فاصلة خمسة وعشرون فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two point Twenty-Five Only"
+  }
+ },
+ {
+  "n": 2.25,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "ريالان وخمسة وعشرون هللة فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Saudi Riyals and Twenty-Five Halalas Only"
+  }
+ },
+ {
+  "n": 2.25,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "جنيهان وخمسة وعشرون قرش فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Sudanese Pounds and Twenty-Five Piastres Only"
+  }
+ },
+ {
+  "n": 2.25,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "جنيهان وخمسة وعشرون قرش فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Egyptian Pounds and Twenty-Five Piastres Only"
+  }
+ },
+ {
+  "n": 2.25,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "دولاران وخمسة وعشرون سنت فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two US Dollars and Twenty-Five Cents Only"
+  }
+ },
+ {
+  "n": 2.25,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "يوروان وخمسة وعشرون سنت فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Euros and Twenty-Five Cents Only"
+  }
+ },
+ {
+  "n": 2.25,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "درهمان وخمسة وعشرون فلس فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two UAE Dirhams and Twenty-Five Fils Only"
+  }
+ },
+ {
+  "n": 2.25,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "ديناران وخمسة وعشرون فلس فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Kuwaiti Dinars and Twenty-Five Fils Only"
+  }
+ },
+ {
+  "n": 2.25,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "ريالان وخمسة وعشرون درهم فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two Qatari Riyals and Twenty-Five Dirhams Only"
+  }
+ },
+ {
+  "n": 2.25,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "جنيهان وخمسة وعشرون بنس فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "Two British Pounds and Twenty-Five Pence Only"
+  }
+ },
+ {
+  "n": 100.1,
+  "cur": "NONE",
+  "ar": {
+   "ok": true,
+   "out": "مائة فاصلة عشرة فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred point Ten Only"
+  }
+ },
+ {
+  "n": 100.1,
+  "cur": "SAR",
+  "ar": {
+   "ok": true,
+   "out": "مائة ريال سعودي وعشرة هللة فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Saudi Riyals and Ten Halalas Only"
+  }
+ },
+ {
+  "n": 100.1,
+  "cur": "SDG",
+  "ar": {
+   "ok": true,
+   "out": "مائة جنيه سوداني وعشرة قرش فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Sudanese Pounds and Ten Piastres Only"
+  }
+ },
+ {
+  "n": 100.1,
+  "cur": "EGP",
+  "ar": {
+   "ok": true,
+   "out": "مائة جنيه مصري وعشرة قرش فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Egyptian Pounds and Ten Piastres Only"
+  }
+ },
+ {
+  "n": 100.1,
+  "cur": "USD",
+  "ar": {
+   "ok": true,
+   "out": "مائة دولار أمريكي وعشرة سنت فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred US Dollars and Ten Cents Only"
+  }
+ },
+ {
+  "n": 100.1,
+  "cur": "EUR",
+  "ar": {
+   "ok": true,
+   "out": "مائة يورو وعشرة سنت فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Euros and Ten Cents Only"
+  }
+ },
+ {
+  "n": 100.1,
+  "cur": "AED",
+  "ar": {
+   "ok": true,
+   "out": "مائة درهم إماراتي وعشرة فلس فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred UAE Dirhams and Ten Fils Only"
+  }
+ },
+ {
+  "n": 100.1,
+  "cur": "KWD",
+  "ar": {
+   "ok": true,
+   "out": "مائة دينار كويتي وعشرة فلس فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Kuwaiti Dinars and Ten Fils Only"
+  }
+ },
+ {
+  "n": 100.1,
+  "cur": "QAR",
+  "ar": {
+   "ok": true,
+   "out": "مائة ريال قطري وعشرة درهم فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred Qatari Riyals and Ten Dirhams Only"
+  }
+ },
+ {
+  "n": 100.1,
+  "cur": "GBP",
+  "ar": {
+   "ok": true,
+   "out": "مائة جنيه إسترليني وعشرة بنس فقط لا غير"
+  },
+  "en": {
+   "ok": true,
+   "out": "One Hundred British Pounds and Ten Pence Only"
+  }
+ }
+]

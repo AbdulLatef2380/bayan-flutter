@@ -1,0 +1,410 @@
+{
+ "round_half_up": [
+  {
+   "x": 2.5,
+   "d": 0,
+   "ok": true,
+   "out": 3.0
+  },
+  {
+   "x": 2.5,
+   "d": 1,
+   "ok": true,
+   "out": 2.5
+  },
+  {
+   "x": 2.5,
+   "d": 2,
+   "ok": true,
+   "out": 2.5
+  },
+  {
+   "x": 2.5,
+   "d": 3,
+   "ok": true,
+   "out": 2.5
+  },
+  {
+   "x": -2.5,
+   "d": 0,
+   "ok": true,
+   "out": -3.0
+  },
+  {
+   "x": -2.5,
+   "d": 1,
+   "ok": true,
+   "out": -2.5
+  },
+  {
+   "x": -2.5,
+   "d": 2,
+   "ok": true,
+   "out": -2.5
+  },
+  {
+   "x": -2.5,
+   "d": 3,
+   "ok": true,
+   "out": -2.5
+  },
+  {
+   "x": 1.005,
+   "d": 0,
+   "ok": true,
+   "out": 1.0
+  },
+  {
+   "x": 1.005,
+   "d": 1,
+   "ok": true,
+   "out": 1.0
+  },
+  {
+   "x": 1.005,
+   "d": 2,
+   "ok": true,
+   "out": 1.0,
+   "known_issue": "binary-float artefact; Decimal result differs"
+  },
+  {
+   "x": 1.005,
+   "d": 3,
+   "ok": true,
+   "out": 1.005
+  },
+  {
+   "x": 2.675,
+   "d": 0,
+   "ok": true,
+   "out": 3.0
+  },
+  {
+   "x": 2.675,
+   "d": 1,
+   "ok": true,
+   "out": 2.7
+  },
+  {
+   "x": 2.675,
+   "d": 2,
+   "ok": true,
+   "out": 2.68
+  },
+  {
+   "x": 2.675,
+   "d": 3,
+   "ok": true,
+   "out": 2.675
+  },
+  {
+   "x": 0.125,
+   "d": 0,
+   "ok": true,
+   "out": 0.0
+  },
+  {
+   "x": 0.125,
+   "d": 1,
+   "ok": true,
+   "out": 0.1
+  },
+  {
+   "x": 0.125,
+   "d": 2,
+   "ok": true,
+   "out": 0.13
+  },
+  {
+   "x": 0.125,
+   "d": 3,
+   "ok": true,
+   "out": 0.125
+  },
+  {
+   "x": 1000000000000000.5,
+   "d": 0,
+   "ok": true,
+   "out": 1000000000000001.0
+  },
+  {
+   "x": 1000000000000000.5,
+   "d": 1,
+   "ok": true,
+   "out": 1000000000000000.4
+  },
+  {
+   "x": 1000000000000000.5,
+   "d": 2,
+   "ok": true,
+   "out": 1000000000000000.5
+  },
+  {
+   "x": 1000000000000000.5,
+   "d": 3,
+   "ok": true,
+   "out": 1000000000000000.5
+  },
+  {
+   "x": 0.285,
+   "d": 0,
+   "ok": true,
+   "out": 0.0
+  },
+  {
+   "x": 0.285,
+   "d": 1,
+   "ok": true,
+   "out": 0.3
+  },
+  {
+   "x": 0.285,
+   "d": 2,
+   "ok": true,
+   "out": 0.28,
+   "known_issue": "binary-float artefact; Decimal result differs"
+  },
+  {
+   "x": 0.285,
+   "d": 3,
+   "ok": true,
+   "out": 0.285
+  },
+  {
+   "x": 1.45,
+   "d": 0,
+   "ok": true,
+   "out": 1.0
+  },
+  {
+   "x": 1.45,
+   "d": 1,
+   "ok": true,
+   "out": 1.5
+  },
+  {
+   "x": 1.45,
+   "d": 2,
+   "ok": true,
+   "out": 1.45
+  },
+  {
+   "x": 1.45,
+   "d": 3,
+   "ok": true,
+   "out": 1.45
+  }
+ ],
+ "parse": [
+  {
+   "s": "12",
+   "ok": true,
+   "out": 12.0
+  },
+  {
+   "s": "1,234.5",
+   "ok": true,
+   "out": 1234.5
+  },
+  {
+   "s": "١٢٣٫٥",
+   "ok": true,
+   "out": 123.5
+  },
+  {
+   "s": "",
+   "ok": true,
+   "out": null
+  },
+  {
+   "s": " ",
+   "ok": true,
+   "out": null
+  },
+  {
+   "s": "abc",
+   "ok": false,
+   "error": "ValueError: Invalid number"
+  },
+  {
+   "s": "1e3",
+   "ok": true,
+   "out": 1000.0
+  },
+  {
+   "s": "−5",
+   "ok": false,
+   "error": "ValueError: Invalid number"
+  },
+  {
+   "s": "-5",
+   "ok": true,
+   "out": -5.0
+  },
+  {
+   "s": "5-",
+   "ok": false,
+   "error": "ValueError: Invalid number"
+  },
+  {
+   "s": ".5",
+   "ok": true,
+   "out": 0.5
+  },
+  {
+   "s": "5.",
+   "ok": true,
+   "out": 5.0
+  },
+  {
+   "s": "١٬٢٣٤",
+   "ok": false,
+   "error": "ValueError: Invalid number"
+  },
+  {
+   "s": "0x10",
+   "ok": false,
+   "error": "ValueError: Invalid number"
+  }
+ ],
+ "numg": [
+  {
+   "x": 0,
+   "out": "0"
+  },
+  {
+   "x": 1,
+   "out": "1"
+  },
+  {
+   "x": 1.5,
+   "out": "1.5"
+  },
+  {
+   "x": 1234.5678,
+   "out": "1,234.5678"
+  },
+  {
+   "x": 1e-05,
+   "out": "0"
+  },
+  {
+   "x": 1000000.0,
+   "out": "1,000,000"
+  },
+  {
+   "x": 99.99999,
+   "out": "100"
+  },
+  {
+   "x": 0.3333333333333333,
+   "out": "0.3333"
+  }
+ ],
+ "parse_date": [
+  {
+   "s": "2026-01-05",
+   "ok": true,
+   "out": "2026-01-05"
+  },
+  {
+   "s": "2026/1/5",
+   "ok": false,
+   "error": "ValueError: Invalid date"
+  },
+  {
+   "s": "05/01/2026",
+   "ok": true,
+   "out": "2026-01-05"
+  },
+  {
+   "s": "5-1-2026",
+   "ok": true,
+   "out": "2026-01-05"
+  },
+  {
+   "s": "2026-02-30",
+   "ok": false,
+   "error": "ValueError: Invalid date"
+  },
+  {
+   "s": "",
+   "ok": false,
+   "error": "ValueError: Invalid date"
+  },
+  {
+   "s": "abc",
+   "ok": false,
+   "error": "ValueError: Invalid date"
+  },
+  {
+   "s": "٢٠٢٦-٠١-٠٥",
+   "ok": true,
+   "out": "2026-01-05"
+  },
+  {
+   "s": "2026-1-5",
+   "ok": false,
+   "error": "ValueError: Invalid date"
+  },
+  {
+   "s": "31/12/2025",
+   "ok": true,
+   "out": "2025-12-31"
+  }
+ ],
+ "fdate": [
+  {
+   "s": "2026-01-05",
+   "out": "2026-01-05"
+  },
+  {
+   "s": "2026-12-31",
+   "out": "2026-12-31"
+  }
+ ],
+ "group_digits": [
+  {
+   "s": "1234567",
+   "out": {
+    "ok": true,
+    "out": "1234567"
+   }
+  },
+  {
+   "s": "1234.5678",
+   "out": {
+    "ok": true,
+    "out": "1234.5678"
+   }
+  },
+  {
+   "s": "-1234567",
+   "out": {
+    "ok": true,
+    "out": "-1234567"
+   }
+  },
+  {
+   "s": "12",
+   "out": {
+    "ok": true,
+    "out": "12"
+   }
+  },
+  {
+   "s": "0.00123",
+   "out": {
+    "ok": true,
+    "out": "0.00123"
+   }
+  },
+  {
+   "s": "1234567.891",
+   "out": {
+    "ok": true,
+    "out": "1234567.891"
+   }
+  }
+ ]
+}

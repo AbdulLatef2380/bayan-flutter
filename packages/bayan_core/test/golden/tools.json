@@ -1,0 +1,10126 @@
+{
+ "EQ": [
+  {
+   "input": {
+    "a": 100.0,
+    "l": 40.0,
+    "e": 60.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Difference",
+     "0.00 SAR",
+     true
+    ],
+    [
+     "Status",
+     [
+      "Balanced"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "a": 100.0,
+    "l": 40.0,
+    "e": 50.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Difference",
+     "10.00 SAR",
+     true
+    ],
+    [
+     "Status",
+     [
+      "Not balanced"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "a": null,
+    "l": 40.0,
+    "e": 60.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Assets",
+     "100.00 SAR",
+     true
+    ],
+    [
+     "Status",
+     [
+      "Balanced"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "a": 100.0,
+    "l": null,
+    "e": 60.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Liabilities",
+     "40.00 SAR",
+     true
+    ],
+    [
+     "Status",
+     [
+      "Balanced"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "a": 100.0,
+    "l": 40.0,
+    "e": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Equity",
+     "60.00 SAR",
+     true
+    ],
+    [
+     "Status",
+     [
+      "Balanced"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "a": null,
+    "l": null,
+    "e": null
+   },
+   "ok": false,
+   "error": "ValueError: Leave exactly one field blank"
+  },
+  {
+   "input": {
+    "a": 1.0,
+    "l": null,
+    "e": null
+   },
+   "ok": false,
+   "error": "ValueError: Leave exactly one field blank"
+  },
+  {
+   "input": {
+    "a": 0.30000000000000004,
+    "l": 0.1,
+    "e": 0.2
+   },
+   "ok": true,
+   "out": [
+    [
+     "Difference",
+     "0.00 SAR",
+     true
+    ],
+    [
+     "Status",
+     [
+      "Balanced"
+     ]
+    ]
+   ]
+  }
+ ],
+ "TB": [
+  {
+   "input": {
+    "lines": "Cash, 5000, 0\nCapital, 0, 5000"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Accounts",
+     "2"
+    ],
+    [
+     "Total debits",
+     "5,000.00 SAR"
+    ],
+    [
+     "Total credits",
+     "5,000.00 SAR"
+    ],
+    [
+     "Difference",
+     "0.00 SAR",
+     true
+    ],
+    [
+     "Status",
+     [
+      "Balanced"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "lines": "Cash, 5000, 0\nCapital, 0, 4999.99"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Accounts",
+     "2"
+    ],
+    [
+     "Total debits",
+     "5,000.00 SAR"
+    ],
+    [
+     "Total credits",
+     "4,999.99 SAR"
+    ],
+    [
+     "Difference",
+     "0.01 SAR",
+     true
+    ],
+    [
+     "Status",
+     [
+      "Not balanced"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "lines": "Cash; 100; 0\nX; 0; 100.004"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Accounts",
+     "2"
+    ],
+    [
+     "Total debits",
+     "100.00 SAR"
+    ],
+    [
+     "Total credits",
+     "100.00 SAR"
+    ],
+    [
+     "Difference",
+     "-0.00 SAR",
+     true
+    ],
+    [
+     "Status",
+     [
+      "Balanced"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "lines": ""
+   },
+   "ok": false,
+   "error": "ValueError: Fill all required fields"
+  },
+  {
+   "input": {
+    "lines": "bad line"
+   },
+   "ok": false,
+   "error": "ValueError: Invalid line {}|1"
+  },
+  {
+   "input": {
+    "lines": "A, x, 5"
+   },
+   "ok": false,
+   "error": "ValueError: Invalid number"
+  },
+  {
+   "input": {
+    "lines": "Cash,١٠٠,٠\nCap,٠,١٠٠"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Accounts",
+     "2"
+    ],
+    [
+     "Total debits",
+     "100.00 SAR"
+    ],
+    [
+     "Total credits",
+     "100.00 SAR"
+    ],
+    [
+     "Difference",
+     "0.00 SAR",
+     true
+    ],
+    [
+     "Status",
+     [
+      "Balanced"
+     ]
+    ]
+   ]
+  }
+ ],
+ "RATIO": [
+  {
+   "input": {
+    "ca": 500.0,
+    "cl": 250.0,
+    "inv": 100.0,
+    "tl": 300.0,
+    "eq": 700.0,
+    "rev": 1000.0,
+    "cogs": 600.0,
+    "ni": 150.0,
+    "ta": 1000.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Current ratio",
+     "2.00",
+     true
+    ],
+    [
+     "Quick ratio",
+     "1.60",
+     false
+    ],
+    [
+     "Debt-to-equity",
+     "0.43",
+     false
+    ],
+    [
+     "Debt ratio",
+     "30.00%",
+     false
+    ],
+    [
+     "Gross profit margin",
+     "40.00%",
+     false
+    ],
+    [
+     "Net profit margin",
+     "15.00%",
+     false
+    ],
+    [
+     "Return on assets",
+     "15.00%",
+     false
+    ],
+    [
+     "Return on equity",
+     "21.43%",
+     false
+    ],
+    [
+     "Asset turnover",
+     "1.00",
+     false
+    ],
+    [
+     "Inventory turnover",
+     "6.00",
+     false
+    ],
+    [
+     "Days in inventory",
+     "60.83",
+     false
+    ]
+   ]
+  },
+  {
+   "input": {
+    "ca": 500.0,
+    "cl": 0.0,
+    "inv": null,
+    "tl": null,
+    "eq": null,
+    "rev": null,
+    "cogs": null,
+    "ni": null,
+    "ta": null
+   },
+   "ok": false,
+   "error": "ValueError: Fill all required fields"
+  },
+  {
+   "input": {
+    "ca": null,
+    "cl": null,
+    "inv": null,
+    "tl": null,
+    "eq": null,
+    "rev": null,
+    "cogs": null,
+    "ni": null,
+    "ta": null
+   },
+   "ok": false,
+   "error": "ValueError: Fill all required fields"
+  },
+  {
+   "input": {
+    "ca": null,
+    "cl": null,
+    "inv": null,
+    "tl": null,
+    "eq": null,
+    "rev": 1000.0,
+    "cogs": 400.0,
+    "ni": null,
+    "ta": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Gross profit margin",
+     "60.00%",
+     true
+    ]
+   ]
+  },
+  {
+   "input": {
+    "ca": null,
+    "cl": null,
+    "inv": 0.0,
+    "tl": null,
+    "eq": null,
+    "rev": null,
+    "cogs": 500.0,
+    "ni": null,
+    "ta": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Days in inventory",
+     "0.00",
+     true
+    ]
+   ]
+  },
+  {
+   "input": {
+    "ca": 100.0,
+    "cl": 50.0,
+    "inv": null,
+    "tl": null,
+    "eq": null,
+    "rev": null,
+    "cogs": null,
+    "ni": null,
+    "ta": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Current ratio",
+     "2.00",
+     true
+    ],
+    [
+     "Quick ratio",
+     "2.00",
+     false
+    ]
+   ]
+  }
+ ],
+ "DEP": [
+  {
+   "input": {
+    "cost": 10000.0,
+    "salv": 1000.0,
+    "life": 5.0,
+    "m": "Straight-line",
+    "units": "",
+    "total": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Depreciable base",
+     "9,000.00 SAR"
+    ],
+    [
+     "Year 1 expense",
+     "1,800.00 SAR",
+     true
+    ],
+    [
+     "Monthly expense (Year 1)",
+     "150.00 SAR"
+    ],
+    [
+     "Total depreciation",
+     "9,000.00 SAR"
+    ],
+    [
+     "TABLE_HEADER",
+     [
+      "Year",
+      "Expense",
+      "Accum.",
+      "Book value"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "1",
+      "1,800.00",
+      "1,800.00",
+      "8,200.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "2",
+      "1,800.00",
+      "3,600.00",
+      "6,400.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "3",
+      "1,800.00",
+      "5,400.00",
+      "4,600.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "4",
+      "1,800.00",
+      "7,200.00",
+      "2,800.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "5",
+      "1,800.00",
+      "9,000.00",
+      "1,000.00"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "cost": 10000.0,
+    "salv": 1000.0,
+    "life": 5.0,
+    "m": "Declining balance (2x)",
+    "units": "",
+    "total": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Depreciable base",
+     "9,000.00 SAR"
+    ],
+    [
+     "Year 1 expense",
+     "4,000.00 SAR",
+     true
+    ],
+    [
+     "Monthly expense (Year 1)",
+     "333.33 SAR"
+    ],
+    [
+     "Total depreciation",
+     "9,000.00 SAR"
+    ],
+    [
+     "TABLE_HEADER",
+     [
+      "Year",
+      "Expense",
+      "Accum.",
+      "Book value"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "1",
+      "4,000.00",
+      "4,000.00",
+      "6,000.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "2",
+      "2,400.00",
+      "6,400.00",
+      "3,600.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "3",
+      "1,440.00",
+      "7,840.00",
+      "2,160.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "4",
+      "864.00",
+      "8,704.00",
+      "1,296.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "5",
+      "296.00",
+      "9,000.00",
+      "1,000.00"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "cost": 10000.0,
+    "salv": 1000.0,
+    "life": 5.0,
+    "m": "Sum-of-years-digits",
+    "units": "",
+    "total": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Depreciable base",
+     "9,000.00 SAR"
+    ],
+    [
+     "Year 1 expense",
+     "3,000.00 SAR",
+     true
+    ],
+    [
+     "Monthly expense (Year 1)",
+     "250.00 SAR"
+    ],
+    [
+     "Total depreciation",
+     "9,000.00 SAR"
+    ],
+    [
+     "TABLE_HEADER",
+     [
+      "Year",
+      "Expense",
+      "Accum.",
+      "Book value"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "1",
+      "3,000.00",
+      "3,000.00",
+      "7,000.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "2",
+      "2,400.00",
+      "5,400.00",
+      "4,600.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "3",
+      "1,800.00",
+      "7,200.00",
+      "2,800.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "4",
+      "1,200.00",
+      "8,400.00",
+      "1,600.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "5",
+      "600.00",
+      "9,000.00",
+      "1,000.00"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "cost": 10000.0,
+    "salv": 1000.0,
+    "life": 5.0,
+    "m": "Units of production",
+    "units": "1000, 2000, 1500",
+    "total": 4500.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Depreciable base",
+     "9,000.00 SAR"
+    ],
+    [
+     "Year 1 expense",
+     "2,000.00 SAR",
+     true
+    ],
+    [
+     "Monthly expense (Year 1)",
+     "166.67 SAR"
+    ],
+    [
+     "Total depreciation",
+     "9,000.00 SAR"
+    ],
+    [
+     "TABLE_HEADER",
+     [
+      "Year",
+      "Expense",
+      "Accum.",
+      "Book value"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "1",
+      "2,000.00",
+      "2,000.00",
+      "8,000.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "2",
+      "4,000.00",
+      "6,000.00",
+      "4,000.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "3",
+      "3,000.00",
+      "9,000.00",
+      "1,000.00"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "cost": 10000.0,
+    "salv": 1000.0,
+    "life": 5.0,
+    "m": "Units of production",
+    "units": "1000,2000",
+    "total": 0.0
+   },
+   "ok": false,
+   "error": "ValueError: Fill all required fields"
+  },
+  {
+   "input": {
+    "cost": 1000.0,
+    "salv": 2000.0,
+    "life": 5.0,
+    "m": "Straight-line",
+    "units": "",
+    "total": null
+   },
+   "ok": false,
+   "error": "ValueError: Invalid number"
+  },
+  {
+   "input": {
+    "cost": 10000.0,
+    "salv": 0.0,
+    "life": 0.0,
+    "m": "Straight-line",
+    "units": "",
+    "total": null
+   },
+   "ok": false,
+   "error": "ValueError: Invalid number"
+  },
+  {
+   "input": {
+    "cost": 10000.0,
+    "salv": 0.0,
+    "life": 61.0,
+    "m": "Straight-line",
+    "units": "",
+    "total": null
+   },
+   "ok": false,
+   "error": "ValueError: Invalid number"
+  },
+  {
+   "input": {
+    "cost": 12345.67,
+    "salv": 345.67,
+    "life": 7.0,
+    "m": "Declining balance (2x)",
+    "units": "",
+    "total": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Depreciable base",
+     "12,000.00 SAR"
+    ],
+    [
+     "Year 1 expense",
+     "3,527.33 SAR",
+     true
+    ],
+    [
+     "Monthly expense (Year 1)",
+     "293.94 SAR"
+    ],
+    [
+     "Total depreciation",
+     "11,174.50 SAR"
+    ],
+    [
+     "TABLE_HEADER",
+     [
+      "Year",
+      "Expense",
+      "Accum.",
+      "Book value"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "1",
+      "3,527.33",
+      "3,527.33",
+      "8,818.34"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "2",
+      "2,519.52",
+      "6,046.86",
+      "6,298.81"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "3",
+      "1,799.66",
+      "7,846.52",
+      "4,499.15"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "4",
+      "1,285.47",
+      "9,131.99",
+      "3,213.68"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "5",
+      "918.19",
+      "10,050.18",
+      "2,295.49"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "6",
+      "655.85",
+      "10,706.04",
+      "1,639.63"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "7",
+      "468.47",
+      "11,174.50",
+      "1,171.17"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "cost": null,
+    "salv": null,
+    "life": null,
+    "m": "Straight-line",
+    "units": "",
+    "total": null
+   },
+   "ok": false,
+   "error": "ValueError: Fill all required fields"
+  },
+  {
+   "input": {
+    "cost": 10000.0,
+    "salv": 0.0,
+    "life": 3.7,
+    "m": "Straight-line",
+    "units": "",
+    "total": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Depreciable base",
+     "10,000.00 SAR"
+    ],
+    [
+     "Year 1 expense",
+     "3,333.33 SAR",
+     true
+    ],
+    [
+     "Monthly expense (Year 1)",
+     "277.78 SAR"
+    ],
+    [
+     "Total depreciation",
+     "10,000.00 SAR"
+    ],
+    [
+     "TABLE_HEADER",
+     [
+      "Year",
+      "Expense",
+      "Accum.",
+      "Book value"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "1",
+      "3,333.33",
+      "3,333.33",
+      "6,666.67"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "2",
+      "3,333.33",
+      "6,666.67",
+      "3,333.33"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "3",
+      "3,333.33",
+      "10,000.00",
+      "0.00"
+     ]
+    ]
+   ]
+  }
+ ],
+ "BEP": [
+  {
+   "input": {
+    "fixed": 10000.0,
+    "price": 50.0,
+    "var": 30.0,
+    "target": null,
+    "exp": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Contribution margin / unit",
+     "20.00 SAR"
+    ],
+    [
+     "Contribution margin ratio",
+     "40.00%"
+    ],
+    [
+     "Break-even units",
+     "500",
+     true
+    ],
+    [
+     "Break-even sales",
+     "25,000.00 SAR"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "fixed": 10000.0,
+    "price": 50.0,
+    "var": 30.0,
+    "target": 5000.0,
+    "exp": 800.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Contribution margin / unit",
+     "20.00 SAR"
+    ],
+    [
+     "Contribution margin ratio",
+     "40.00%"
+    ],
+    [
+     "Break-even units",
+     "500",
+     true
+    ],
+    [
+     "Break-even sales",
+     "25,000.00 SAR"
+    ],
+    [
+     "Units for target profit",
+     "750"
+    ],
+    [
+     "Sales for target profit",
+     "37,500.00 SAR"
+    ],
+    [
+     "Margin of safety",
+     "37.50%"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "fixed": 10000.0,
+    "price": 30.0,
+    "var": 30.0,
+    "target": null,
+    "exp": null
+   },
+   "ok": false,
+   "error": "ValueError: Contribution margin must be positive"
+  },
+  {
+   "input": {
+    "fixed": 10000.0,
+    "price": 20.0,
+    "var": 30.0,
+    "target": null,
+    "exp": null
+   },
+   "ok": false,
+   "error": "ValueError: Contribution margin must be positive"
+  },
+  {
+   "input": {
+    "fixed": 1000.0,
+    "price": 33.0,
+    "var": 10.0,
+    "target": null,
+    "exp": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Contribution margin / unit",
+     "23.00 SAR"
+    ],
+    [
+     "Contribution margin ratio",
+     "69.70%"
+    ],
+    [
+     "Break-even units",
+     "44",
+     true
+    ],
+    [
+     "Break-even sales",
+     "1,434.78 SAR"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "fixed": 0.0,
+    "price": 50.0,
+    "var": 30.0,
+    "target": null,
+    "exp": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Contribution margin / unit",
+     "20.00 SAR"
+    ],
+    [
+     "Contribution margin ratio",
+     "40.00%"
+    ],
+    [
+     "Break-even units",
+     "0",
+     true
+    ],
+    [
+     "Break-even sales",
+     "0.00 SAR"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "fixed": 10000.0,
+    "price": 50.0,
+    "var": 30.0,
+    "target": null,
+    "exp": 100.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Contribution margin / unit",
+     "20.00 SAR"
+    ],
+    [
+     "Contribution margin ratio",
+     "40.00%"
+    ],
+    [
+     "Break-even units",
+     "500",
+     true
+    ],
+    [
+     "Break-even sales",
+     "25,000.00 SAR"
+    ],
+    [
+     "Margin of safety",
+     "-400.00%"
+    ]
+   ]
+  }
+ ],
+ "VAT": [
+  {
+   "input": {
+    "amount": 100.0,
+    "rate": 15.0,
+    "mode": "Add VAT"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Net amount",
+     "100.00 SAR"
+    ],
+    [
+     "VAT amount",
+     "15.00 SAR"
+    ],
+    [
+     "Gross amount",
+     "115.00 SAR",
+     true
+    ]
+   ]
+  },
+  {
+   "input": {
+    "amount": 115.0,
+    "rate": 15.0,
+    "mode": "Remove VAT"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Net amount",
+     "100.00 SAR"
+    ],
+    [
+     "VAT amount",
+     "15.00 SAR"
+    ],
+    [
+     "Gross amount",
+     "115.00 SAR",
+     true
+    ]
+   ]
+  },
+  {
+   "input": {
+    "amount": 99.99,
+    "rate": 5.0,
+    "mode": "Add VAT"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Net amount",
+     "99.99 SAR"
+    ],
+    [
+     "VAT amount",
+     "5.00 SAR"
+    ],
+    [
+     "Gross amount",
+     "104.99 SAR",
+     true
+    ]
+   ]
+  },
+  {
+   "input": {
+    "amount": 100.0,
+    "rate": 0.0,
+    "mode": "Remove VAT"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Net amount",
+     "100.00 SAR"
+    ],
+    [
+     "VAT amount",
+     "0.00 SAR"
+    ],
+    [
+     "Gross amount",
+     "100.00 SAR",
+     true
+    ]
+   ]
+  },
+  {
+   "input": {
+    "amount": 1234.56,
+    "rate": 17.5,
+    "mode": "Remove VAT"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Net amount",
+     "1,050.69 SAR"
+    ],
+    [
+     "VAT amount",
+     "183.87 SAR"
+    ],
+    [
+     "Gross amount",
+     "1,234.56 SAR",
+     true
+    ]
+   ]
+  },
+  {
+   "input": {
+    "amount": null,
+    "rate": null,
+    "mode": "Add VAT"
+   },
+   "ok": false,
+   "error": "ValueError: Fill all required fields"
+  }
+ ],
+ "MARGIN": [
+  {
+   "input": {
+    "cost": 80.0,
+    "price": 100.0,
+    "target": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Profit",
+     "20.00 SAR",
+     true
+    ],
+    [
+     "Markup on cost",
+     "25.00%"
+    ],
+    [
+     "Gross margin",
+     "20.00%"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "cost": 80.0,
+    "price": 100.0,
+    "target": 30.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Profit",
+     "20.00 SAR",
+     true
+    ],
+    [
+     "Markup on cost",
+     "25.00%"
+    ],
+    [
+     "Gross margin",
+     "20.00%"
+    ],
+    [
+     "Price for target margin",
+     "114.29 SAR"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "cost": 0.0,
+    "price": 100.0,
+    "target": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Profit",
+     "100.00 SAR",
+     true
+    ],
+    [
+     "Markup on cost",
+     "—"
+    ],
+    [
+     "Gross margin",
+     "100.00%"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "cost": 80.0,
+    "price": 0.0,
+    "target": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Profit",
+     "-80.00 SAR",
+     true
+    ],
+    [
+     "Markup on cost",
+     "-100.00%"
+    ],
+    [
+     "Gross margin",
+     "—"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "cost": 80.0,
+    "price": 100.0,
+    "target": 100.0
+   },
+   "ok": false,
+   "error": "ValueError: Invalid number"
+  },
+  {
+   "input": {
+    "cost": 100.0,
+    "price": 80.0,
+    "target": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Profit",
+     "-20.00 SAR",
+     true
+    ],
+    [
+     "Markup on cost",
+     "-20.00%"
+    ],
+    [
+     "Gross margin",
+     "-25.00%"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "cost": 33.33,
+    "price": 49.99,
+    "target": 45.5
+   },
+   "ok": true,
+   "out": [
+    [
+     "Profit",
+     "16.66 SAR",
+     true
+    ],
+    [
+     "Markup on cost",
+     "49.98%"
+    ],
+    [
+     "Gross margin",
+     "33.33%"
+    ],
+    [
+     "Price for target margin",
+     "61.16 SAR"
+    ]
+   ]
+  }
+ ],
+ "DISC": [
+  {
+   "input": {
+    "price": 200.0,
+    "d1": 10.0,
+    "d2": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Final price",
+     "180.00 SAR",
+     true
+    ],
+    [
+     "You save",
+     "20.00 SAR"
+    ],
+    [
+     "Effective discount",
+     "10.00%"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "price": 200.0,
+    "d1": 10.0,
+    "d2": 5.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Final price",
+     "171.00 SAR",
+     true
+    ],
+    [
+     "You save",
+     "29.00 SAR"
+    ],
+    [
+     "Effective discount",
+     "14.50%"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "price": 0.0,
+    "d1": 10.0,
+    "d2": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Final price",
+     "0.00 SAR",
+     true
+    ],
+    [
+     "You save",
+     "0.00 SAR"
+    ],
+    [
+     "Effective discount",
+     "0.00%"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "price": 99.99,
+    "d1": 33.3,
+    "d2": 12.5
+   },
+   "ok": true,
+   "out": [
+    [
+     "Final price",
+     "58.36 SAR",
+     true
+    ],
+    [
+     "You save",
+     "41.63 SAR"
+    ],
+    [
+     "Effective discount",
+     "41.64%"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "price": 200.0,
+    "d1": 100.0,
+    "d2": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Final price",
+     "0.00 SAR",
+     true
+    ],
+    [
+     "You save",
+     "200.00 SAR"
+    ],
+    [
+     "Effective discount",
+     "100.00%"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "price": 200.0,
+    "d1": 0.0,
+    "d2": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Final price",
+     "200.00 SAR",
+     true
+    ],
+    [
+     "You save",
+     "0.00 SAR"
+    ],
+    [
+     "Effective discount",
+     "0.00%"
+    ]
+   ]
+  }
+ ],
+ "PCT": [
+  {
+   "input": {
+    "old": 100.0,
+    "new": 150.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Change",
+     "50.00"
+    ],
+    [
+     "Percent change",
+     "50.00%",
+     true
+    ]
+   ]
+  },
+  {
+   "input": {
+    "old": 150.0,
+    "new": 100.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Change",
+     "-50.00"
+    ],
+    [
+     "Percent change",
+     "-33.33%",
+     true
+    ]
+   ]
+  },
+  {
+   "input": {
+    "old": 0.0,
+    "new": 5.0
+   },
+   "ok": false,
+   "error": "ZeroDivisionError: float division by zero"
+  },
+  {
+   "input": {
+    "old": -50.0,
+    "new": 50.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Change",
+     "100.00"
+    ],
+    [
+     "Percent change",
+     "200.00%",
+     true
+    ]
+   ]
+  },
+  {
+   "input": {
+    "old": 3.0,
+    "new": 3.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Change",
+     "0.00"
+    ],
+    [
+     "Percent change",
+     "0.00%",
+     true
+    ]
+   ]
+  }
+ ],
+ "SI": [
+  {
+   "input": {
+    "p": 1000.0,
+    "rate": 5.0,
+    "y": 3.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Interest",
+     "150.00 SAR",
+     true
+    ],
+    [
+     "Total amount",
+     "1,150.00 SAR"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "p": 1000.0,
+    "rate": 0.0,
+    "y": 3.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Interest",
+     "0.00 SAR",
+     true
+    ],
+    [
+     "Total amount",
+     "1,000.00 SAR"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "p": 1234.5,
+    "rate": 7.25,
+    "y": 2.5
+   },
+   "ok": true,
+   "out": [
+    [
+     "Interest",
+     "223.75 SAR",
+     true
+    ],
+    [
+     "Total amount",
+     "1,458.25 SAR"
+    ]
+   ]
+  }
+ ],
+ "CI": [
+  {
+   "input": {
+    "p": 1000.0,
+    "rate": 5.0,
+    "y": 10.0,
+    "n": 12.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Future value",
+     "1,647.01 SAR",
+     true
+    ],
+    [
+     "Interest earned",
+     "647.01 SAR"
+    ],
+    [
+     "Effective annual rate",
+     "5.12%"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "p": 1000.0,
+    "rate": 5.0,
+    "y": 10.0,
+    "n": 1.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Future value",
+     "1,628.89 SAR",
+     true
+    ],
+    [
+     "Interest earned",
+     "628.89 SAR"
+    ],
+    [
+     "Effective annual rate",
+     "5.00%"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "p": 1000.0,
+    "rate": 5.0,
+    "y": 10.0,
+    "n": 365.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Future value",
+     "1,648.66 SAR",
+     true
+    ],
+    [
+     "Interest earned",
+     "648.66 SAR"
+    ],
+    [
+     "Effective annual rate",
+     "5.13%"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "p": 1000.0,
+    "rate": 5.0,
+    "y": 10.0,
+    "n": 0.0
+   },
+   "ok": false,
+   "error": "ValueError: Invalid number"
+  },
+  {
+   "input": {
+    "p": 1000.0,
+    "rate": 0.0,
+    "y": 10.0,
+    "n": 12.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Future value",
+     "1,000.00 SAR",
+     true
+    ],
+    [
+     "Interest earned",
+     "0.00 SAR"
+    ],
+    [
+     "Effective annual rate",
+     "0.00%"
+    ]
+   ]
+  }
+ ],
+ "LOAN": [
+  {
+   "input": {
+    "a": 100000.0,
+    "rate": 6.0,
+    "y": 10.0,
+    "sched": "Yearly"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Monthly payment",
+     "1,110.21 SAR",
+     true
+    ],
+    [
+     "Total payments",
+     "133,224.60 SAR"
+    ],
+    [
+     "Total interest",
+     "33,224.60 SAR"
+    ],
+    [
+     "First month interest",
+     "500.00 SAR"
+    ],
+    [
+     "First month principal",
+     "610.21 SAR"
+    ],
+    [
+     "TABLE_HEADER",
+     [
+      "Year",
+      "Principal",
+      "Interest",
+      "Balance"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "1",
+      "7,527.22",
+      "5,795.24",
+      "92,472.78"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "2",
+      "7,991.48",
+      "5,330.98",
+      "84,481.29"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "3",
+      "8,484.38",
+      "4,838.08",
+      "75,996.91"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "4",
+      "9,007.68",
+      "4,314.78",
+      "66,989.23"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "5",
+      "9,563.25",
+      "3,759.21",
+      "57,425.98"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "6",
+      "10,153.09",
+      "3,169.37",
+      "47,272.88"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "7",
+      "10,779.32",
+      "2,543.14",
+      "36,493.57"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "8",
+      "11,444.16",
+      "1,878.30",
+      "25,049.41"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "9",
+      "12,150.01",
+      "1,172.45",
+      "12,899.40"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "10",
+      "12,899.40",
+      "423.06",
+      "0.00"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "a": 100000.0,
+    "rate": 6.0,
+    "y": 1.0,
+    "sched": "Monthly"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Monthly payment",
+     "8,606.64 SAR",
+     true
+    ],
+    [
+     "Total payments",
+     "103,279.72 SAR"
+    ],
+    [
+     "Total interest",
+     "3,279.72 SAR"
+    ],
+    [
+     "First month interest",
+     "500.00 SAR"
+    ],
+    [
+     "First month principal",
+     "8,106.64 SAR"
+    ],
+    [
+     "TABLE_HEADER",
+     [
+      "Month",
+      "Principal",
+      "Interest",
+      "Balance"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "1",
+      "8,106.64",
+      "500.00",
+      "91,893.36"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "2",
+      "8,147.18",
+      "459.47",
+      "83,746.18"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "3",
+      "8,187.91",
+      "418.73",
+      "75,558.27"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "4",
+      "8,228.85",
+      "377.79",
+      "67,329.42"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "5",
+      "8,270.00",
+      "336.65",
+      "59,059.42"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "6",
+      "8,311.35",
+      "295.30",
+      "50,748.08"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "7",
+      "8,352.90",
+      "253.74",
+      "42,395.17"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "8",
+      "8,394.67",
+      "211.98",
+      "34,000.51"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "9",
+      "8,436.64",
+      "170.00",
+      "25,563.87"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "10",
+      "8,478.82",
+      "127.82",
+      "17,085.04"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "11",
+      "8,521.22",
+      "85.43",
+      "8,563.82"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "12",
+      "8,563.82",
+      "42.82",
+      "0.00"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "a": 100000.0,
+    "rate": 0.0,
+    "y": 2.0,
+    "sched": "Monthly"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Monthly payment",
+     "4,166.67 SAR",
+     true
+    ],
+    [
+     "Total payments",
+     "100,000.00 SAR"
+    ],
+    [
+     "Total interest",
+     "0.00 SAR"
+    ],
+    [
+     "First month interest",
+     "0.00 SAR"
+    ],
+    [
+     "First month principal",
+     "4,166.67 SAR"
+    ],
+    [
+     "TABLE_HEADER",
+     [
+      "Month",
+      "Principal",
+      "Interest",
+      "Balance"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "1",
+      "4,166.67",
+      "0.00",
+      "95,833.33"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "2",
+      "4,166.67",
+      "0.00",
+      "91,666.67"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "3",
+      "4,166.67",
+      "0.00",
+      "87,500.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "4",
+      "4,166.67",
+      "0.00",
+      "83,333.33"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "5",
+      "4,166.67",
+      "0.00",
+      "79,166.67"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "6",
+      "4,166.67",
+      "0.00",
+      "75,000.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "7",
+      "4,166.67",
+      "0.00",
+      "70,833.33"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "8",
+      "4,166.67",
+      "0.00",
+      "66,666.67"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "9",
+      "4,166.67",
+      "0.00",
+      "62,500.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "10",
+      "4,166.67",
+      "0.00",
+      "58,333.33"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "11",
+      "4,166.67",
+      "0.00",
+      "54,166.67"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "12",
+      "4,166.67",
+      "0.00",
+      "50,000.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "13",
+      "4,166.67",
+      "0.00",
+      "45,833.33"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "14",
+      "4,166.67",
+      "0.00",
+      "41,666.67"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "15",
+      "4,166.67",
+      "0.00",
+      "37,500.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "16",
+      "4,166.67",
+      "0.00",
+      "33,333.33"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "17",
+      "4,166.67",
+      "0.00",
+      "29,166.67"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "18",
+      "4,166.67",
+      "0.00",
+      "25,000.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "19",
+      "4,166.67",
+      "0.00",
+      "20,833.33"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "20",
+      "4,166.67",
+      "0.00",
+      "16,666.67"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "21",
+      "4,166.67",
+      "0.00",
+      "12,500.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "22",
+      "4,166.67",
+      "0.00",
+      "8,333.33"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "23",
+      "4,166.67",
+      "0.00",
+      "4,166.67"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "24",
+      "4,166.67",
+      "0.00",
+      "0.00"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "a": 5000.0,
+    "rate": 12.0,
+    "y": 0.5,
+    "sched": "Yearly"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Monthly payment",
+     "862.74 SAR",
+     true
+    ],
+    [
+     "Total payments",
+     "5,176.45 SAR"
+    ],
+    [
+     "Total interest",
+     "176.45 SAR"
+    ],
+    [
+     "First month interest",
+     "50.00 SAR"
+    ],
+    [
+     "First month principal",
+     "812.74 SAR"
+    ],
+    [
+     "TABLE_HEADER",
+     [
+      "Year",
+      "Principal",
+      "Interest",
+      "Balance"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "1",
+      "5,000.00",
+      "176.45",
+      "0.00"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "a": 100000.0,
+    "rate": 6.0,
+    "y": 51.0,
+    "sched": "Yearly"
+   },
+   "ok": false,
+   "error": "ValueError: Invalid number"
+  },
+  {
+   "input": {
+    "a": 100000.0,
+    "rate": 6.0,
+    "y": 0.0,
+    "sched": "Yearly"
+   },
+   "ok": false,
+   "error": "ValueError: Invalid number"
+  },
+  {
+   "input": {
+    "a": 100000.0,
+    "rate": 6.0,
+    "y": 35.0,
+    "sched": "Monthly"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Monthly payment",
+     "570.19 SAR",
+     true
+    ],
+    [
+     "Total payments",
+     "239,479.68 SAR"
+    ],
+    [
+     "Total interest",
+     "139,479.68 SAR"
+    ],
+    [
+     "First month interest",
+     "500.00 SAR"
+    ],
+    [
+     "First month principal",
+     "70.19 SAR"
+    ],
+    [
+     "TABLE_HEADER",
+     [
+      "Month",
+      "Principal",
+      "Interest",
+      "Balance"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "1",
+      "70.19",
+      "500.00",
+      "99,929.81"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "2",
+      "70.54",
+      "499.65",
+      "99,859.27"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "3",
+      "70.89",
+      "499.30",
+      "99,788.38"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "4",
+      "71.25",
+      "498.94",
+      "99,717.13"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "5",
+      "71.60",
+      "498.59",
+      "99,645.52"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "6",
+      "71.96",
+      "498.23",
+      "99,573.56"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "7",
+      "72.32",
+      "497.87",
+      "99,501.24"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "8",
+      "72.68",
+      "497.51",
+      "99,428.56"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "9",
+      "73.05",
+      "497.14",
+      "99,355.51"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "10",
+      "73.41",
+      "496.78",
+      "99,282.10"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "11",
+      "73.78",
+      "496.41",
+      "99,208.32"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "12",
+      "74.15",
+      "496.04",
+      "99,134.17"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "13",
+      "74.52",
+      "495.67",
+      "99,059.65"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "14",
+      "74.89",
+      "495.30",
+      "98,984.76"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "15",
+      "75.27",
+      "494.92",
+      "98,909.49"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "16",
+      "75.64",
+      "494.55",
+      "98,833.85"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "17",
+      "76.02",
+      "494.17",
+      "98,757.83"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "18",
+      "76.40",
+      "493.79",
+      "98,681.43"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "19",
+      "76.78",
+      "493.41",
+      "98,604.65"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "20",
+      "77.17",
+      "493.02",
+      "98,527.48"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "21",
+      "77.55",
+      "492.64",
+      "98,449.93"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "22",
+      "77.94",
+      "492.25",
+      "98,371.99"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "23",
+      "78.33",
+      "491.86",
+      "98,293.66"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "24",
+      "78.72",
+      "491.47",
+      "98,214.94"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "25",
+      "79.12",
+      "491.07",
+      "98,135.82"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "26",
+      "79.51",
+      "490.68",
+      "98,056.31"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "27",
+      "79.91",
+      "490.28",
+      "97,976.40"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "28",
+      "80.31",
+      "489.88",
+      "97,896.10"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "29",
+      "80.71",
+      "489.48",
+      "97,815.39"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "30",
+      "81.11",
+      "489.08",
+      "97,734.28"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "31",
+      "81.52",
+      "488.67",
+      "97,652.76"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "32",
+      "81.93",
+      "488.26",
+      "97,570.83"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "33",
+      "82.34",
+      "487.85",
+      "97,488.50"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "34",
+      "82.75",
+      "487.44",
+      "97,405.75"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "35",
+      "83.16",
+      "487.03",
+      "97,322.59"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "36",
+      "83.58",
+      "486.61",
+      "97,239.01"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "37",
+      "83.99",
+      "486.20",
+      "97,155.02"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "38",
+      "84.41",
+      "485.78",
+      "97,070.60"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "39",
+      "84.84",
+      "485.35",
+      "96,985.76"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "40",
+      "85.26",
+      "484.93",
+      "96,900.50"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "41",
+      "85.69",
+      "484.50",
+      "96,814.82"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "42",
+      "86.12",
+      "484.07",
+      "96,728.70"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "43",
+      "86.55",
+      "483.64",
+      "96,642.15"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "44",
+      "86.98",
+      "483.21",
+      "96,555.18"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "45",
+      "87.41",
+      "482.78",
+      "96,467.76"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "46",
+      "87.85",
+      "482.34",
+      "96,379.91"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "47",
+      "88.29",
+      "481.90",
+      "96,291.62"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "48",
+      "88.73",
+      "481.46",
+      "96,202.89"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "49",
+      "89.18",
+      "481.01",
+      "96,113.71"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "50",
+      "89.62",
+      "480.57",
+      "96,024.09"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "51",
+      "90.07",
+      "480.12",
+      "95,934.02"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "52",
+      "90.52",
+      "479.67",
+      "95,843.50"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "53",
+      "90.97",
+      "479.22",
+      "95,752.53"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "54",
+      "91.43",
+      "478.76",
+      "95,661.10"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "55",
+      "91.88",
+      "478.31",
+      "95,569.22"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "56",
+      "92.34",
+      "477.85",
+      "95,476.88"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "57",
+      "92.81",
+      "477.38",
+      "95,384.07"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "58",
+      "93.27",
+      "476.92",
+      "95,290.80"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "59",
+      "93.74",
+      "476.45",
+      "95,197.07"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "60",
+      "94.20",
+      "475.99",
+      "95,102.86"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "61",
+      "94.68",
+      "475.51",
+      "95,008.19"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "62",
+      "95.15",
+      "475.04",
+      "94,913.04"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "63",
+      "95.62",
+      "474.57",
+      "94,817.41"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "64",
+      "96.10",
+      "474.09",
+      "94,721.31"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "65",
+      "96.58",
+      "473.61",
+      "94,624.73"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "66",
+      "97.07",
+      "473.12",
+      "94,527.66"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "67",
+      "97.55",
+      "472.64",
+      "94,430.11"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "68",
+      "98.04",
+      "472.15",
+      "94,332.07"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "69",
+      "98.53",
+      "471.66",
+      "94,233.54"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "70",
+      "99.02",
+      "471.17",
+      "94,134.52"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "71",
+      "99.52",
+      "470.67",
+      "94,035.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "72",
+      "100.01",
+      "470.18",
+      "93,934.99"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "73",
+      "100.51",
+      "469.67",
+      "93,834.47"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "74",
+      "101.02",
+      "469.17",
+      "93,733.46"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "75",
+      "101.52",
+      "468.67",
+      "93,631.93"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "76",
+      "102.03",
+      "468.16",
+      "93,529.90"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "77",
+      "102.54",
+      "467.65",
+      "93,427.36"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "78",
+      "103.05",
+      "467.14",
+      "93,324.31"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "79",
+      "103.57",
+      "466.62",
+      "93,220.74"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "80",
+      "104.09",
+      "466.10",
+      "93,116.66"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "81",
+      "104.61",
+      "465.58",
+      "93,012.05"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "82",
+      "105.13",
+      "465.06",
+      "92,906.92"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "83",
+      "105.66",
+      "464.53",
+      "92,801.26"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "84",
+      "106.18",
+      "464.01",
+      "92,695.08"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "85",
+      "106.71",
+      "463.48",
+      "92,588.37"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "86",
+      "107.25",
+      "462.94",
+      "92,481.12"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "87",
+      "107.78",
+      "462.41",
+      "92,373.34"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "88",
+      "108.32",
+      "461.87",
+      "92,265.01"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "89",
+      "108.86",
+      "461.33",
+      "92,156.15"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "90",
+      "109.41",
+      "460.78",
+      "92,046.74"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "91",
+      "109.96",
+      "460.23",
+      "91,936.78"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "92",
+      "110.51",
+      "459.68",
+      "91,826.28"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "93",
+      "111.06",
+      "459.13",
+      "91,715.22"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "94",
+      "111.61",
+      "458.58",
+      "91,603.60"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "95",
+      "112.17",
+      "458.02",
+      "91,491.43"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "96",
+      "112.73",
+      "457.46",
+      "91,378.70"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "97",
+      "113.30",
+      "456.89",
+      "91,265.40"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "98",
+      "113.86",
+      "456.33",
+      "91,151.54"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "99",
+      "114.43",
+      "455.76",
+      "91,037.11"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "100",
+      "115.00",
+      "455.19",
+      "90,922.11"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "101",
+      "115.58",
+      "454.61",
+      "90,806.53"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "102",
+      "116.16",
+      "454.03",
+      "90,690.37"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "103",
+      "116.74",
+      "453.45",
+      "90,573.63"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "104",
+      "117.32",
+      "452.87",
+      "90,456.31"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "105",
+      "117.91",
+      "452.28",
+      "90,338.40"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "106",
+      "118.50",
+      "451.69",
+      "90,219.90"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "107",
+      "119.09",
+      "451.10",
+      "90,100.81"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "108",
+      "119.69",
+      "450.50",
+      "89,981.13"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "109",
+      "120.28",
+      "449.91",
+      "89,860.84"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "110",
+      "120.89",
+      "449.30",
+      "89,739.96"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "111",
+      "121.49",
+      "448.70",
+      "89,618.47"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "112",
+      "122.10",
+      "448.09",
+      "89,496.37"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "113",
+      "122.71",
+      "447.48",
+      "89,373.66"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "114",
+      "123.32",
+      "446.87",
+      "89,250.34"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "115",
+      "123.94",
+      "446.25",
+      "89,126.40"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "116",
+      "124.56",
+      "445.63",
+      "89,001.85"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "117",
+      "125.18",
+      "445.01",
+      "88,876.67"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "118",
+      "125.81",
+      "444.38",
+      "88,750.86"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "119",
+      "126.44",
+      "443.75",
+      "88,624.42"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "120",
+      "127.07",
+      "443.12",
+      "88,497.36"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "121",
+      "127.70",
+      "442.49",
+      "88,369.65"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "122",
+      "128.34",
+      "441.85",
+      "88,241.31"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "123",
+      "128.98",
+      "441.21",
+      "88,112.33"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "124",
+      "129.63",
+      "440.56",
+      "87,982.70"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "125",
+      "130.28",
+      "439.91",
+      "87,852.42"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "126",
+      "130.93",
+      "439.26",
+      "87,721.50"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "127",
+      "131.58",
+      "438.61",
+      "87,589.91"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "128",
+      "132.24",
+      "437.95",
+      "87,457.67"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "129",
+      "132.90",
+      "437.29",
+      "87,324.77"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "130",
+      "133.57",
+      "436.62",
+      "87,191.21"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "131",
+      "134.23",
+      "435.96",
+      "87,056.97"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "132",
+      "134.90",
+      "435.28",
+      "86,922.07"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "133",
+      "135.58",
+      "434.61",
+      "86,786.49"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "134",
+      "136.26",
+      "433.93",
+      "86,650.23"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "135",
+      "136.94",
+      "433.25",
+      "86,513.29"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "136",
+      "137.62",
+      "432.57",
+      "86,375.67"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "137",
+      "138.31",
+      "431.88",
+      "86,237.36"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "138",
+      "139.00",
+      "431.19",
+      "86,098.36"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "139",
+      "139.70",
+      "430.49",
+      "85,958.66"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "140",
+      "140.40",
+      "429.79",
+      "85,818.26"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "141",
+      "141.10",
+      "429.09",
+      "85,677.16"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "142",
+      "141.80",
+      "428.39",
+      "85,535.36"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "143",
+      "142.51",
+      "427.68",
+      "85,392.85"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "144",
+      "143.23",
+      "426.96",
+      "85,249.62"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "145",
+      "143.94",
+      "426.25",
+      "85,105.68"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "146",
+      "144.66",
+      "425.53",
+      "84,961.02"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "147",
+      "145.38",
+      "424.81",
+      "84,815.63"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "148",
+      "146.11",
+      "424.08",
+      "84,669.52"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "149",
+      "146.84",
+      "423.35",
+      "84,522.68"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "150",
+      "147.58",
+      "422.61",
+      "84,375.10"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "151",
+      "148.31",
+      "421.88",
+      "84,226.79"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "152",
+      "149.06",
+      "421.13",
+      "84,077.73"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "153",
+      "149.80",
+      "420.39",
+      "83,927.93"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "154",
+      "150.55",
+      "419.64",
+      "83,777.38"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "155",
+      "151.30",
+      "418.89",
+      "83,626.08"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "156",
+      "152.06",
+      "418.13",
+      "83,474.02"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "157",
+      "152.82",
+      "417.37",
+      "83,321.20"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "158",
+      "153.58",
+      "416.61",
+      "83,167.62"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "159",
+      "154.35",
+      "415.84",
+      "83,013.27"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "160",
+      "155.12",
+      "415.07",
+      "82,858.14"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "161",
+      "155.90",
+      "414.29",
+      "82,702.24"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "162",
+      "156.68",
+      "413.51",
+      "82,545.57"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "163",
+      "157.46",
+      "412.73",
+      "82,388.10"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "164",
+      "158.25",
+      "411.94",
+      "82,229.85"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "165",
+      "159.04",
+      "411.15",
+      "82,070.81"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "166",
+      "159.84",
+      "410.35",
+      "81,910.98"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "167",
+      "160.63",
+      "409.55",
+      "81,750.34"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "168",
+      "161.44",
+      "408.75",
+      "81,588.91"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "169",
+      "162.25",
+      "407.94",
+      "81,426.66"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "170",
+      "163.06",
+      "407.13",
+      "81,263.60"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "171",
+      "163.87",
+      "406.32",
+      "81,099.73"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "172",
+      "164.69",
+      "405.50",
+      "80,935.04"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "173",
+      "165.51",
+      "404.68",
+      "80,769.53"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "174",
+      "166.34",
+      "403.85",
+      "80,603.18"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "175",
+      "167.17",
+      "403.02",
+      "80,436.01"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "176",
+      "168.01",
+      "402.18",
+      "80,268.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "177",
+      "168.85",
+      "401.34",
+      "80,099.15"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "178",
+      "169.69",
+      "400.50",
+      "79,929.46"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "179",
+      "170.54",
+      "399.65",
+      "79,758.91"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "180",
+      "171.40",
+      "398.79",
+      "79,587.52"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "181",
+      "172.25",
+      "397.94",
+      "79,415.27"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "182",
+      "173.11",
+      "397.08",
+      "79,242.15"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "183",
+      "173.98",
+      "396.21",
+      "79,068.18"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "184",
+      "174.85",
+      "395.34",
+      "78,893.33"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "185",
+      "175.72",
+      "394.47",
+      "78,717.60"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "186",
+      "176.60",
+      "393.59",
+      "78,541.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "187",
+      "177.48",
+      "392.71",
+      "78,363.52"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "188",
+      "178.37",
+      "391.82",
+      "78,185.14"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "189",
+      "179.26",
+      "390.93",
+      "78,005.88"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "190",
+      "180.16",
+      "390.03",
+      "77,825.72"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "191",
+      "181.06",
+      "389.13",
+      "77,644.66"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "192",
+      "181.97",
+      "388.22",
+      "77,462.69"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "193",
+      "182.88",
+      "387.31",
+      "77,279.82"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "194",
+      "183.79",
+      "386.40",
+      "77,096.03"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "195",
+      "184.71",
+      "385.48",
+      "76,911.32"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "196",
+      "185.63",
+      "384.56",
+      "76,725.68"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "197",
+      "186.56",
+      "383.63",
+      "76,539.12"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "198",
+      "187.49",
+      "382.70",
+      "76,351.63"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "199",
+      "188.43",
+      "381.76",
+      "76,163.20"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "200",
+      "189.37",
+      "380.82",
+      "75,973.82"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "201",
+      "190.32",
+      "379.87",
+      "75,783.50"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "202",
+      "191.27",
+      "378.92",
+      "75,592.23"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "203",
+      "192.23",
+      "377.96",
+      "75,400.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "204",
+      "193.19",
+      "377.00",
+      "75,206.81"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "205",
+      "194.16",
+      "376.03",
+      "75,012.66"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "206",
+      "195.13",
+      "375.06",
+      "74,817.53"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "207",
+      "196.10",
+      "374.09",
+      "74,621.43"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "208",
+      "197.08",
+      "373.11",
+      "74,424.34"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "209",
+      "198.07",
+      "372.12",
+      "74,226.28"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "210",
+      "199.06",
+      "371.13",
+      "74,027.22"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "211",
+      "200.05",
+      "370.14",
+      "73,827.16"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "212",
+      "201.05",
+      "369.14",
+      "73,626.11"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "213",
+      "202.06",
+      "368.13",
+      "73,424.05"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "214",
+      "203.07",
+      "367.12",
+      "73,220.98"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "215",
+      "204.08",
+      "366.10",
+      "73,016.90"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "216",
+      "205.11",
+      "365.08",
+      "72,811.79"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "217",
+      "206.13",
+      "364.06",
+      "72,605.66"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "218",
+      "207.16",
+      "363.03",
+      "72,398.50"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "219",
+      "208.20",
+      "361.99",
+      "72,190.30"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "220",
+      "209.24",
+      "360.95",
+      "71,981.06"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "221",
+      "210.28",
+      "359.91",
+      "71,770.78"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "222",
+      "211.34",
+      "358.85",
+      "71,559.44"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "223",
+      "212.39",
+      "357.80",
+      "71,347.05"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "224",
+      "213.45",
+      "356.74",
+      "71,133.60"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "225",
+      "214.52",
+      "355.67",
+      "70,919.08"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "226",
+      "215.59",
+      "354.60",
+      "70,703.48"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "227",
+      "216.67",
+      "353.52",
+      "70,486.81"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "228",
+      "217.76",
+      "352.43",
+      "70,269.05"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "229",
+      "218.84",
+      "351.35",
+      "70,050.21"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "230",
+      "219.94",
+      "350.25",
+      "69,830.27"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "231",
+      "221.04",
+      "349.15",
+      "69,609.23"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "232",
+      "222.14",
+      "348.05",
+      "69,387.09"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "233",
+      "223.25",
+      "346.94",
+      "69,163.83"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "234",
+      "224.37",
+      "345.82",
+      "68,939.46"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "235",
+      "225.49",
+      "344.70",
+      "68,713.97"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "236",
+      "226.62",
+      "343.57",
+      "68,487.35"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "237",
+      "227.75",
+      "342.44",
+      "68,259.60"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "238",
+      "228.89",
+      "341.30",
+      "68,030.71"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "239",
+      "230.04",
+      "340.15",
+      "67,800.67"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "240",
+      "231.19",
+      "339.00",
+      "67,569.48"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "241",
+      "232.34",
+      "337.85",
+      "67,337.14"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "242",
+      "233.50",
+      "336.69",
+      "67,103.64"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "243",
+      "234.67",
+      "335.52",
+      "66,868.97"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "244",
+      "235.84",
+      "334.34",
+      "66,633.12"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "245",
+      "237.02",
+      "333.17",
+      "66,396.10"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "246",
+      "238.21",
+      "331.98",
+      "66,157.89"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "247",
+      "239.40",
+      "330.79",
+      "65,918.49"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "248",
+      "240.60",
+      "329.59",
+      "65,677.89"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "249",
+      "241.80",
+      "328.39",
+      "65,436.09"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "250",
+      "243.01",
+      "327.18",
+      "65,193.08"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "251",
+      "244.22",
+      "325.97",
+      "64,948.86"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "252",
+      "245.45",
+      "324.74",
+      "64,703.41"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "253",
+      "246.67",
+      "323.52",
+      "64,456.74"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "254",
+      "247.91",
+      "322.28",
+      "64,208.83"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "255",
+      "249.15",
+      "321.04",
+      "63,959.69"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "256",
+      "250.39",
+      "319.80",
+      "63,709.30"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "257",
+      "251.64",
+      "318.55",
+      "63,457.65"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "258",
+      "252.90",
+      "317.29",
+      "63,204.75"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "259",
+      "254.17",
+      "316.02",
+      "62,950.59"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "260",
+      "255.44",
+      "314.75",
+      "62,695.15"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "261",
+      "256.71",
+      "313.48",
+      "62,438.43"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "262",
+      "258.00",
+      "312.19",
+      "62,180.44"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "263",
+      "259.29",
+      "310.90",
+      "61,921.15"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "264",
+      "260.58",
+      "309.61",
+      "61,660.57"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "265",
+      "261.89",
+      "308.30",
+      "61,398.68"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "266",
+      "263.20",
+      "306.99",
+      "61,135.48"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "267",
+      "264.51",
+      "305.68",
+      "60,870.97"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "268",
+      "265.83",
+      "304.35",
+      "60,605.14"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "269",
+      "267.16",
+      "303.03",
+      "60,337.97"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "270",
+      "268.50",
+      "301.69",
+      "60,069.47"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "271",
+      "269.84",
+      "300.35",
+      "59,799.63"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "272",
+      "271.19",
+      "299.00",
+      "59,528.44"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "273",
+      "272.55",
+      "297.64",
+      "59,255.89"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "274",
+      "273.91",
+      "296.28",
+      "58,981.98"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "275",
+      "275.28",
+      "294.91",
+      "58,706.70"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "276",
+      "276.66",
+      "293.53",
+      "58,430.04"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "277",
+      "278.04",
+      "292.15",
+      "58,152.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "278",
+      "279.43",
+      "290.76",
+      "57,872.57"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "279",
+      "280.83",
+      "289.36",
+      "57,591.75"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "280",
+      "282.23",
+      "287.96",
+      "57,309.52"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "281",
+      "283.64",
+      "286.55",
+      "57,025.87"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "282",
+      "285.06",
+      "285.13",
+      "56,740.81"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "283",
+      "286.49",
+      "283.70",
+      "56,454.33"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "284",
+      "287.92",
+      "282.27",
+      "56,166.41"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "285",
+      "289.36",
+      "280.83",
+      "55,877.05"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "286",
+      "290.80",
+      "279.39",
+      "55,586.25"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "287",
+      "292.26",
+      "277.93",
+      "55,293.99"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "288",
+      "293.72",
+      "276.47",
+      "55,000.27"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "289",
+      "295.19",
+      "275.00",
+      "54,705.08"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "290",
+      "296.66",
+      "273.53",
+      "54,408.42"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "291",
+      "298.15",
+      "272.04",
+      "54,110.27"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "292",
+      "299.64",
+      "270.55",
+      "53,810.63"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "293",
+      "301.14",
+      "269.05",
+      "53,509.50"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "294",
+      "302.64",
+      "267.55",
+      "53,206.85"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "295",
+      "304.16",
+      "266.03",
+      "52,902.70"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "296",
+      "305.68",
+      "264.51",
+      "52,597.02"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "297",
+      "307.20",
+      "262.99",
+      "52,289.82"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "298",
+      "308.74",
+      "261.45",
+      "51,981.08"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "299",
+      "310.28",
+      "259.91",
+      "51,670.79"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "300",
+      "311.84",
+      "258.35",
+      "51,358.96"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "301",
+      "313.39",
+      "256.79",
+      "51,045.56"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "302",
+      "314.96",
+      "255.23",
+      "50,730.60"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "303",
+      "316.54",
+      "253.65",
+      "50,414.06"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "304",
+      "318.12",
+      "252.07",
+      "50,095.94"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "305",
+      "319.71",
+      "250.48",
+      "49,776.23"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "306",
+      "321.31",
+      "248.88",
+      "49,454.92"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "307",
+      "322.92",
+      "247.27",
+      "49,132.01"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "308",
+      "324.53",
+      "245.66",
+      "48,807.48"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "309",
+      "326.15",
+      "244.04",
+      "48,481.33"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "310",
+      "327.78",
+      "242.41",
+      "48,153.54"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "311",
+      "329.42",
+      "240.77",
+      "47,824.12"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "312",
+      "331.07",
+      "239.12",
+      "47,493.05"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "313",
+      "332.72",
+      "237.47",
+      "47,160.33"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "314",
+      "334.39",
+      "235.80",
+      "46,825.94"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "315",
+      "336.06",
+      "234.13",
+      "46,489.88"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "316",
+      "337.74",
+      "232.45",
+      "46,152.14"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "317",
+      "339.43",
+      "230.76",
+      "45,812.71"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "318",
+      "341.13",
+      "229.06",
+      "45,471.59"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "319",
+      "342.83",
+      "227.36",
+      "45,128.75"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "320",
+      "344.55",
+      "225.64",
+      "44,784.21"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "321",
+      "346.27",
+      "223.92",
+      "44,437.94"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "322",
+      "348.00",
+      "222.19",
+      "44,089.94"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "323",
+      "349.74",
+      "220.45",
+      "43,740.20"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "324",
+      "351.49",
+      "218.70",
+      "43,388.71"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "325",
+      "353.25",
+      "216.94",
+      "43,035.46"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "326",
+      "355.01",
+      "215.18",
+      "42,680.45"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "327",
+      "356.79",
+      "213.40",
+      "42,323.66"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "328",
+      "358.57",
+      "211.62",
+      "41,965.09"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "329",
+      "360.36",
+      "209.83",
+      "41,604.73"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "330",
+      "362.17",
+      "208.02",
+      "41,242.56"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "331",
+      "363.98",
+      "206.21",
+      "40,878.59"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "332",
+      "365.80",
+      "204.39",
+      "40,512.79"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "333",
+      "367.63",
+      "202.56",
+      "40,145.16"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "334",
+      "369.46",
+      "200.73",
+      "39,775.70"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "335",
+      "371.31",
+      "198.88",
+      "39,404.39"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "336",
+      "373.17",
+      "197.02",
+      "39,031.22"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "337",
+      "375.03",
+      "195.16",
+      "38,656.19"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "338",
+      "376.91",
+      "193.28",
+      "38,279.28"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "339",
+      "378.79",
+      "191.40",
+      "37,900.48"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "340",
+      "380.69",
+      "189.50",
+      "37,519.80"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "341",
+      "382.59",
+      "187.60",
+      "37,137.21"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "342",
+      "384.50",
+      "185.69",
+      "36,752.70"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "343",
+      "386.43",
+      "183.76",
+      "36,366.28"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "344",
+      "388.36",
+      "181.83",
+      "35,977.92"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "345",
+      "390.30",
+      "179.89",
+      "35,587.62"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "346",
+      "392.25",
+      "177.94",
+      "35,195.37"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "347",
+      "394.21",
+      "175.98",
+      "34,801.15"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "348",
+      "396.18",
+      "174.01",
+      "34,404.97"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "349",
+      "398.16",
+      "172.02",
+      "34,006.80"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "350",
+      "400.16",
+      "170.03",
+      "33,606.65"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "351",
+      "402.16",
+      "168.03",
+      "33,204.49"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "352",
+      "404.17",
+      "166.02",
+      "32,800.33"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "353",
+      "406.19",
+      "164.00",
+      "32,394.14"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "354",
+      "408.22",
+      "161.97",
+      "31,985.92"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "355",
+      "410.26",
+      "159.93",
+      "31,575.66"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "356",
+      "412.31",
+      "157.88",
+      "31,163.35"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "357",
+      "414.37",
+      "155.82",
+      "30,748.97"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "358",
+      "416.44",
+      "153.74",
+      "30,332.53"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "359",
+      "418.53",
+      "151.66",
+      "29,914.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "360",
+      "420.62",
+      "149.57",
+      "29,493.38"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "a": 250000.0,
+    "rate": 4.75,
+    "y": 15.0,
+    "sched": "Yearly"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Monthly payment",
+     "1,944.58 SAR",
+     true
+    ],
+    [
+     "Total payments",
+     "350,024.36 SAR"
+    ],
+    [
+     "Total interest",
+     "100,024.36 SAR"
+    ],
+    [
+     "First month interest",
+     "989.58 SAR"
+    ],
+    [
+     "First month principal",
+     "955.00 SAR"
+    ],
+    [
+     "TABLE_HEADER",
+     [
+      "Year",
+      "Principal",
+      "Interest",
+      "Balance"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "1",
+      "11,712.77",
+      "11,622.19",
+      "238,287.23"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "2",
+      "12,281.40",
+      "11,053.56",
+      "226,005.83"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "3",
+      "12,877.64",
+      "10,457.32",
+      "213,128.19"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "4",
+      "13,502.82",
+      "9,832.14",
+      "199,625.37"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "5",
+      "14,158.35",
+      "9,176.60",
+      "185,467.01"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "6",
+      "14,845.71",
+      "8,489.25",
+      "170,621.30"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "7",
+      "15,566.44",
+      "7,768.52",
+      "155,054.86"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "8",
+      "16,322.16",
+      "7,012.80",
+      "138,732.71"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "9",
+      "17,114.56",
+      "6,220.39",
+      "121,618.14"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "10",
+      "17,945.44",
+      "5,389.52",
+      "103,672.70"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "11",
+      "18,816.65",
+      "4,518.31",
+      "84,856.05"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "12",
+      "19,730.16",
+      "3,604.80",
+      "65,125.89"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "13",
+      "20,688.02",
+      "2,646.94",
+      "44,437.87"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "14",
+      "21,692.38",
+      "1,642.58",
+      "22,745.50"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "15",
+      "22,745.50",
+      "589.46",
+      "0.00"
+     ]
+    ]
+   ]
+  }
+ ],
+ "TVM": [
+  {
+   "input": {
+    "a": 1000.0,
+    "rate": 5.0,
+    "n": 10.0,
+    "pmt": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Future value of lump sum",
+     "1,628.89 SAR",
+     true
+    ],
+    [
+     "Present value of lump sum",
+     "613.91 SAR"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "a": 1000.0,
+    "rate": 5.0,
+    "n": 10.0,
+    "pmt": 100.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Future value of lump sum",
+     "1,628.89 SAR",
+     true
+    ],
+    [
+     "Present value of lump sum",
+     "613.91 SAR"
+    ],
+    [
+     "FV of ordinary annuity",
+     "1,257.79 SAR"
+    ],
+    [
+     "PV of ordinary annuity",
+     "772.17 SAR"
+    ],
+    [
+     "FV of annuity due",
+     "1,320.68 SAR"
+    ],
+    [
+     "PV of annuity due",
+     "810.78 SAR"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "a": 1000.0,
+    "rate": 0.0,
+    "n": 10.0,
+    "pmt": 100.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Future value of lump sum",
+     "1,000.00 SAR",
+     true
+    ],
+    [
+     "Present value of lump sum",
+     "1,000.00 SAR"
+    ],
+    [
+     "FV of ordinary annuity",
+     "1,000.00 SAR"
+    ],
+    [
+     "PV of ordinary annuity",
+     "1,000.00 SAR"
+    ],
+    [
+     "FV of annuity due",
+     "1,000.00 SAR"
+    ],
+    [
+     "PV of annuity due",
+     "1,000.00 SAR"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "a": 0.0,
+    "rate": 8.0,
+    "n": 5.0,
+    "pmt": 250.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Future value of lump sum",
+     "0.00 SAR",
+     true
+    ],
+    [
+     "Present value of lump sum",
+     "0.00 SAR"
+    ],
+    [
+     "FV of ordinary annuity",
+     "1,466.65 SAR"
+    ],
+    [
+     "PV of ordinary annuity",
+     "998.18 SAR"
+    ],
+    [
+     "FV of annuity due",
+     "1,583.98 SAR"
+    ],
+    [
+     "PV of annuity due",
+     "1,078.03 SAR"
+    ]
+   ]
+  }
+ ],
+ "NPV": [
+  {
+   "input": {
+    "rate": 10.0,
+    "flows": "-10000, 3000, 4000, 5000"
+   },
+   "ok": true,
+   "out": [
+    [
+     "NPV",
+     "-210.37 SAR",
+     true
+    ],
+    [
+     "IRR",
+     "8.90%"
+    ],
+    [
+     "Payback period",
+     [
+      [
+       "{} years",
+       "2.60"
+      ]
+     ]
+    ],
+    [
+     "Profitability index",
+     "0.979"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "rate": 10.0,
+    "flows": "-10000, 3000, 4000, 5000, 6000"
+   },
+   "ok": true,
+   "out": [
+    [
+     "NPV",
+     "3,887.71 SAR",
+     true
+    ],
+    [
+     "IRR",
+     "24.89%"
+    ],
+    [
+     "Payback period",
+     [
+      [
+       "{} years",
+       "2.60"
+      ]
+     ]
+    ],
+    [
+     "Profitability index",
+     "1.389"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "rate": 10.0,
+    "flows": "1000, 2000"
+   },
+   "ok": true,
+   "out": [
+    [
+     "NPV",
+     "2,818.18 SAR",
+     true
+    ],
+    [
+     "IRR",
+     "—"
+    ],
+    [
+     "Payback period",
+     "—"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "rate": 10.0,
+    "flows": "-100"
+   },
+   "ok": false,
+   "error": "ValueError: Enter at least 2 cash flows"
+  },
+  {
+   "input": {
+    "rate": -100.0,
+    "flows": "-100,200"
+   },
+   "ok": false,
+   "error": "ValueError: Invalid number"
+  },
+  {
+   "input": {
+    "rate": 0.0,
+    "flows": "-1000;500;500;500"
+   },
+   "ok": true,
+   "out": [
+    [
+     "NPV",
+     "500.00 SAR",
+     true
+    ],
+    [
+     "IRR",
+     "23.38%"
+    ],
+    [
+     "Payback period",
+     [
+      [
+       "{} years",
+       "2.00"
+      ]
+     ]
+    ],
+    [
+     "Profitability index",
+     "1.500"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "rate": 10.0,
+    "flows": "-1000, abc"
+   },
+   "ok": false,
+   "error": "ValueError: Invalid number"
+  },
+  {
+   "input": {
+    "rate": 8.0,
+    "flows": "-50000, -10000, 20000, 30000, 40000"
+   },
+   "ok": true,
+   "out": [
+    [
+     "NPV",
+     "11,103.68 SAR",
+     true
+    ],
+    [
+     "IRR",
+     "14.36%"
+    ],
+    [
+     "Payback period",
+     [
+      [
+       "{} years",
+       "3.25"
+      ]
+     ]
+    ],
+    [
+     "Profitability index",
+     "1.222"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "rate": 12.0,
+    "flows": "-1000, 100, 100, 100"
+   },
+   "ok": true,
+   "out": [
+    [
+     "NPV",
+     "-759.82 SAR",
+     true
+    ],
+    [
+     "IRR",
+     "-42.44%"
+    ],
+    [
+     "Payback period",
+     "—"
+    ],
+    [
+     "Profitability index",
+     "0.240"
+    ]
+   ]
+  }
+ ],
+ "ZAKAT": [
+  {
+   "input": {
+    "cash": 10000.0,
+    "goods": 5000.0,
+    "rec": 2000.0,
+    "debt": 1000.0,
+    "gold": null,
+    "rate": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Zakat base",
+     "16,000.00 SAR"
+    ],
+    [
+     "Zakat due",
+     "400.00 SAR",
+     true
+    ]
+   ]
+  },
+  {
+   "input": {
+    "cash": 10000.0,
+    "goods": 5000.0,
+    "rec": 2000.0,
+    "debt": 1000.0,
+    "gold": 60.0,
+    "rate": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Zakat base",
+     "16,000.00 SAR"
+    ],
+    [
+     "Zakat due",
+     "400.00 SAR",
+     true
+    ],
+    [
+     "Nisab (85 g gold)",
+     "5,100.00 SAR"
+    ],
+    [
+     "Status",
+     [
+      "Nisab reached"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "cash": 10000.0,
+    "goods": null,
+    "rec": null,
+    "debt": null,
+    "gold": 60.0,
+    "rate": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Zakat base",
+     "10,000.00 SAR"
+    ],
+    [
+     "Zakat due",
+     "250.00 SAR",
+     true
+    ],
+    [
+     "Nisab (85 g gold)",
+     "5,100.00 SAR"
+    ],
+    [
+     "Status",
+     [
+      "Nisab reached"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "cash": 10000.0,
+    "goods": null,
+    "rec": null,
+    "debt": null,
+    "gold": 200.0,
+    "rate": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Zakat base",
+     "10,000.00 SAR"
+    ],
+    [
+     "Zakat due",
+     "0.00 SAR",
+     true
+    ],
+    [
+     "Nisab (85 g gold)",
+     "17,000.00 SAR"
+    ],
+    [
+     "Status",
+     [
+      "Below nisab"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "cash": null,
+    "goods": null,
+    "rec": null,
+    "debt": null,
+    "gold": null,
+    "rate": null
+   },
+   "ok": false,
+   "error": "ValueError: Fill all required fields"
+  },
+  {
+   "input": {
+    "cash": 1000.0,
+    "goods": null,
+    "rec": null,
+    "debt": 5000.0,
+    "gold": null,
+    "rate": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Zakat base",
+     "-4,000.00 SAR"
+    ],
+    [
+     "Zakat due",
+     "0.00 SAR",
+     true
+    ]
+   ]
+  },
+  {
+   "input": {
+    "cash": 10000.0,
+    "goods": null,
+    "rec": null,
+    "debt": null,
+    "gold": null,
+    "rate": 5.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Zakat base",
+     "10,000.00 SAR"
+    ],
+    [
+     "Zakat due",
+     "500.00 SAR",
+     true
+    ]
+   ]
+  },
+  {
+   "input": {
+    "cash": 100000.0,
+    "goods": 40000.0,
+    "rec": null,
+    "debt": null,
+    "gold": 250.55,
+    "rate": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Zakat base",
+     "140,000.00 SAR"
+    ],
+    [
+     "Zakat due",
+     "3,500.00 SAR",
+     true
+    ],
+    [
+     "Nisab (85 g gold)",
+     "21,296.75 SAR"
+    ],
+    [
+     "Status",
+     [
+      "Nisab reached"
+     ]
+    ]
+   ]
+  }
+ ],
+ "INC": [
+  {
+   "input": {
+    "rev": 1000.0,
+    "cogs": 600.0,
+    "opex": 200.0,
+    "oinc": 50.0,
+    "oexp": 30.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Revenue",
+     "1,000.00 SAR"
+    ],
+    [
+     "Cost of goods sold",
+     "600.00 SAR"
+    ],
+    [
+     "Gross profit",
+     "400.00 SAR",
+     true
+    ],
+    [
+     "Gross profit margin",
+     "40.00%"
+    ],
+    [
+     "Operating expenses",
+     "200.00 SAR"
+    ],
+    [
+     "Operating profit",
+     "200.00 SAR"
+    ],
+    [
+     "Other revenue",
+     "50.00 SAR"
+    ],
+    [
+     "Other / tax expenses",
+     "30.00 SAR"
+    ],
+    [
+     "Net profit",
+     "220.00 SAR",
+     true
+    ],
+    [
+     "Net profit margin",
+     "22.00%"
+    ],
+    [
+     "Status",
+     [
+      "Profit"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "rev": 1000.0,
+    "cogs": null,
+    "opex": null,
+    "oinc": null,
+    "oexp": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Revenue",
+     "1,000.00 SAR"
+    ],
+    [
+     "Cost of goods sold",
+     "0.00 SAR"
+    ],
+    [
+     "Gross profit",
+     "1,000.00 SAR",
+     true
+    ],
+    [
+     "Gross profit margin",
+     "100.00%"
+    ],
+    [
+     "Operating expenses",
+     "0.00 SAR"
+    ],
+    [
+     "Operating profit",
+     "1,000.00 SAR"
+    ],
+    [
+     "Net profit",
+     "1,000.00 SAR",
+     true
+    ],
+    [
+     "Net profit margin",
+     "100.00%"
+    ],
+    [
+     "Status",
+     [
+      "Profit"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "rev": 0.0,
+    "cogs": 10.0,
+    "opex": null,
+    "oinc": null,
+    "oexp": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Revenue",
+     "0.00 SAR"
+    ],
+    [
+     "Cost of goods sold",
+     "10.00 SAR"
+    ],
+    [
+     "Gross profit",
+     "-10.00 SAR",
+     true
+    ],
+    [
+     "Gross profit margin",
+     "—"
+    ],
+    [
+     "Operating expenses",
+     "0.00 SAR"
+    ],
+    [
+     "Operating profit",
+     "-10.00 SAR"
+    ],
+    [
+     "Net profit",
+     "-10.00 SAR",
+     true
+    ],
+    [
+     "Net profit margin",
+     "—"
+    ],
+    [
+     "Status",
+     [
+      "Loss"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "rev": 500.0,
+    "cogs": 600.0,
+    "opex": null,
+    "oinc": null,
+    "oexp": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Revenue",
+     "500.00 SAR"
+    ],
+    [
+     "Cost of goods sold",
+     "600.00 SAR"
+    ],
+    [
+     "Gross profit",
+     "-100.00 SAR",
+     true
+    ],
+    [
+     "Gross profit margin",
+     "-20.00%"
+    ],
+    [
+     "Operating expenses",
+     "0.00 SAR"
+    ],
+    [
+     "Operating profit",
+     "-100.00 SAR"
+    ],
+    [
+     "Net profit",
+     "-100.00 SAR",
+     true
+    ],
+    [
+     "Net profit margin",
+     "-20.00%"
+    ],
+    [
+     "Status",
+     [
+      "Loss"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "rev": 1000.0,
+    "cogs": null,
+    "opex": 1200.0,
+    "oinc": null,
+    "oexp": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Revenue",
+     "1,000.00 SAR"
+    ],
+    [
+     "Cost of goods sold",
+     "0.00 SAR"
+    ],
+    [
+     "Gross profit",
+     "1,000.00 SAR",
+     true
+    ],
+    [
+     "Gross profit margin",
+     "100.00%"
+    ],
+    [
+     "Operating expenses",
+     "1,200.00 SAR"
+    ],
+    [
+     "Operating profit",
+     "-200.00 SAR"
+    ],
+    [
+     "Net profit",
+     "-200.00 SAR",
+     true
+    ],
+    [
+     "Net profit margin",
+     "-20.00%"
+    ],
+    [
+     "Status",
+     [
+      "Loss"
+     ]
+    ]
+   ]
+  }
+ ],
+ "PAY": [
+  {
+   "input": {
+    "basic": 5000.0,
+    "allow": 500.0,
+    "ot": 200.0,
+    "ded": 10.0,
+    "oded": 100.0,
+    "yrs": 3.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Gross salary",
+     "5,700.00 SAR"
+    ],
+    [
+     "Social insurance / % ded",
+     "500.00 SAR"
+    ],
+    [
+     "Other deductions",
+     "100.00 SAR"
+    ],
+    [
+     "Net monthly salary",
+     "5,100.00 SAR",
+     true
+    ],
+    [
+     "Annual net salary",
+     "61,200.00 SAR"
+    ],
+    [
+     "End of service gratuity",
+     "8,550.00 SAR"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "basic": 5000.0,
+    "allow": null,
+    "ot": null,
+    "ded": null,
+    "oded": null,
+    "yrs": 5.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Gross salary",
+     "5,000.00 SAR"
+    ],
+    [
+     "Social insurance / % ded",
+     "0.00 SAR"
+    ],
+    [
+     "Other deductions",
+     "0.00 SAR"
+    ],
+    [
+     "Net monthly salary",
+     "5,000.00 SAR",
+     true
+    ],
+    [
+     "Annual net salary",
+     "60,000.00 SAR"
+    ],
+    [
+     "End of service gratuity",
+     "12,500.00 SAR"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "basic": 5000.0,
+    "allow": 0.0,
+    "ot": 0.0,
+    "ded": 0.0,
+    "oded": 0.0,
+    "yrs": 8.5
+   },
+   "ok": true,
+   "out": [
+    [
+     "Gross salary",
+     "5,000.00 SAR"
+    ],
+    [
+     "Social insurance / % ded",
+     "0.00 SAR"
+    ],
+    [
+     "Other deductions",
+     "0.00 SAR"
+    ],
+    [
+     "Net monthly salary",
+     "5,000.00 SAR",
+     true
+    ],
+    [
+     "Annual net salary",
+     "60,000.00 SAR"
+    ],
+    [
+     "End of service gratuity",
+     "30,000.00 SAR"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "basic": 5000.0,
+    "allow": 0.0,
+    "ot": 0.0,
+    "ded": 0.0,
+    "oded": 0.0,
+    "yrs": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Gross salary",
+     "5,000.00 SAR"
+    ],
+    [
+     "Social insurance / % ded",
+     "0.00 SAR"
+    ],
+    [
+     "Other deductions",
+     "0.00 SAR"
+    ],
+    [
+     "Net monthly salary",
+     "5,000.00 SAR",
+     true
+    ],
+    [
+     "Annual net salary",
+     "60,000.00 SAR"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "basic": null,
+    "allow": null,
+    "ot": null,
+    "ded": null,
+    "oded": null,
+    "yrs": null
+   },
+   "ok": false,
+   "error": "ValueError: Fill all required fields"
+  }
+ ],
+ "AGING": [
+  {
+   "input": {
+    "b1": 1000.0,
+    "b2": 500.0,
+    "b3": 300.0,
+    "b4": 200.0,
+    "p1": null,
+    "p2": null,
+    "p3": null,
+    "p4": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Total receivables",
+     "2,000.00 SAR"
+    ],
+    [
+     "Doubtful accounts allowance",
+     "180.00 SAR",
+     true
+    ],
+    [
+     "Net realizable receivables",
+     "1,820.00 SAR"
+    ],
+    [
+     "TABLE_HEADER",
+     [
+      "Bucket",
+      "Amount",
+      "Share",
+      "Provision"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "0-30",
+      "1,000.00",
+      "50.0%",
+      "10.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "31-60",
+      "500.00",
+      "25.0%",
+      "25.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "61-90",
+      "300.00",
+      "15.0%",
+      "45.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "90+",
+      "200.00",
+      "10.0%",
+      "100.00"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "b1": 1000.0,
+    "b2": 500.0,
+    "b3": 300.0,
+    "b4": 200.0,
+    "p1": 2.0,
+    "p2": 0.0,
+    "p3": 10.0,
+    "p4": 100.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Total receivables",
+     "2,000.00 SAR"
+    ],
+    [
+     "Doubtful accounts allowance",
+     "250.00 SAR",
+     true
+    ],
+    [
+     "Net realizable receivables",
+     "1,750.00 SAR"
+    ],
+    [
+     "TABLE_HEADER",
+     [
+      "Bucket",
+      "Amount",
+      "Share",
+      "Provision"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "0-30",
+      "1,000.00",
+      "50.0%",
+      "20.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "31-60",
+      "500.00",
+      "25.0%",
+      "0.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "61-90",
+      "300.00",
+      "15.0%",
+      "30.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "90+",
+      "200.00",
+      "10.0%",
+      "200.00"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": null,
+    "p1": null,
+    "p2": null,
+    "p3": null,
+    "p4": null
+   },
+   "ok": false,
+   "error": "ValueError: Fill all required fields"
+  },
+  {
+   "input": {
+    "b1": null,
+    "b2": null,
+    "b3": null,
+    "b4": 999.99,
+    "p1": null,
+    "p2": null,
+    "p3": null,
+    "p4": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Total receivables",
+     "999.99 SAR"
+    ],
+    [
+     "Doubtful accounts allowance",
+     "500.00 SAR",
+     true
+    ],
+    [
+     "Net realizable receivables",
+     "500.00 SAR"
+    ],
+    [
+     "TABLE_HEADER",
+     [
+      "Bucket",
+      "Amount",
+      "Share",
+      "Provision"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "0-30",
+      "0.00",
+      "0.0%",
+      "0.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "31-60",
+      "0.00",
+      "0.0%",
+      "0.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "61-90",
+      "0.00",
+      "0.0%",
+      "0.00"
+     ]
+    ],
+    [
+     "TABLE_ROW",
+     [
+      "90+",
+      "999.99",
+      "100.0%",
+      "500.00"
+     ]
+    ]
+   ]
+  }
+ ],
+ "BANK": [
+  {
+   "input": {
+    "bank": 10000.0,
+    "dep_tr": 500.0,
+    "out_chk": 300.0,
+    "book": 10200.0,
+    "bank_col": 0.0,
+    "bank_fee": 0.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Adjusted bank balance",
+     "10,200.00 SAR",
+     true
+    ],
+    [
+     "Adjusted book balance",
+     "10,200.00 SAR"
+    ],
+    [
+     "Difference",
+     "0.00 SAR"
+    ],
+    [
+     "Status",
+     [
+      "Reconciled"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "bank": 10000.0,
+    "dep_tr": null,
+    "out_chk": null,
+    "book": 9500.0,
+    "bank_col": 100.0,
+    "bank_fee": 25.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Adjusted bank balance",
+     "10,000.00 SAR",
+     true
+    ],
+    [
+     "Adjusted book balance",
+     "9,575.00 SAR"
+    ],
+    [
+     "Difference",
+     "425.00 SAR"
+    ],
+    [
+     "Status",
+     [
+      "Not reconciled"
+     ]
+    ]
+   ]
+  },
+  {
+   "input": {
+    "bank": 1.0,
+    "dep_tr": null,
+    "out_chk": null,
+    "book": null,
+    "bank_col": null,
+    "bank_fee": null
+   },
+   "ok": false,
+   "error": "ValueError: Fill all required fields"
+  },
+  {
+   "input": {
+    "bank": 100.0,
+    "dep_tr": null,
+    "out_chk": null,
+    "book": 100.0,
+    "bank_col": null,
+    "bank_fee": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Adjusted bank balance",
+     "100.00 SAR",
+     true
+    ],
+    [
+     "Adjusted book balance",
+     "100.00 SAR"
+    ],
+    [
+     "Difference",
+     "0.00 SAR"
+    ],
+    [
+     "Status",
+     [
+      "Reconciled"
+     ]
+    ]
+   ]
+  }
+ ],
+ "CF": [
+  {
+   "input": {
+    "ocf": 50000.0,
+    "capex": 20000.0,
+    "ca": 80000.0,
+    "cl": 40000.0,
+    "burn": 8000.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Free cash flow",
+     "30,000.00 SAR",
+     true
+    ],
+    [
+     "Working capital",
+     "40,000.00 SAR"
+    ],
+    [
+     "Current ratio",
+     "2.00"
+    ],
+    [
+     "Cash runway (months)",
+     "10.0"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "ocf": 10.0,
+    "capex": null,
+    "ca": null,
+    "cl": null,
+    "burn": null
+   },
+   "ok": true,
+   "out": [
+    [
+     "Free cash flow",
+     "10.00 SAR",
+     true
+    ],
+    [
+     "Working capital",
+     "0.00 SAR"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "ocf": 100.0,
+    "capex": null,
+    "ca": 50.0,
+    "cl": 0.0,
+    "burn": 10.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Free cash flow",
+     "100.00 SAR",
+     true
+    ],
+    [
+     "Working capital",
+     "50.00 SAR"
+    ],
+    [
+     "Cash runway (months)",
+     "5.0"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "ocf": 100.0,
+    "capex": null,
+    "ca": 0.0,
+    "cl": 10.0,
+    "burn": 10.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Free cash flow",
+     "100.00 SAR",
+     true
+    ],
+    [
+     "Working capital",
+     "-10.00 SAR"
+    ],
+    [
+     "Current ratio",
+     "0.00"
+    ]
+   ]
+  }
+ ],
+ "WORDS": [
+  {
+   "input": {
+    "num": 0.0,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "0"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "صفر فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Zero Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 0.0,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "0"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "صفر ريال سعودي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Zero Saudi Riyals Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 0.0,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "0"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "صفر جنيه سوداني فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Zero Sudanese Pounds Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 0.0,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "0"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "صفر دولار أمريكي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Zero US Dollars Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1.0,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "1"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "واحد فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1.0,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "1"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "ريال سعودي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Saudi Riyal Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1.0,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "1"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "جنيه سوداني فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Sudanese Pound Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1.0,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "1"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "دولار أمريكي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One US Dollar Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 2.0,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "2"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "اثنان فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Two Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 2.0,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "2"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "ريالان فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Two Saudi Riyals Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 2.0,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "2"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "جنيهان فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Two Sudanese Pounds Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 2.0,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "2"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "دولاران فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Two US Dollars Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 10.0,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "10"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "عشرة فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Ten Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 10.0,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "10"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "عشرة ريالات فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Ten Saudi Riyals Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 10.0,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "10"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "عشرة جنيهات فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Ten Sudanese Pounds Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 10.0,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "10"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "عشرة دولارات فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Ten US Dollars Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 11.0,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "11"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "أحد عشر فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Eleven Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 11.0,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "11"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "أحد عشر ريال سعودي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Eleven Saudi Riyals Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 11.0,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "11"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "أحد عشر جنيه سوداني فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Eleven Sudanese Pounds Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 11.0,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "11"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "أحد عشر دولار أمريكي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Eleven US Dollars Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 12.0,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "12"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "اثنا عشر فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Twelve Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 12.0,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "12"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "اثنا عشر ريال سعودي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Twelve Saudi Riyals Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 12.0,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "12"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "اثنا عشر جنيه سوداني فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Twelve Sudanese Pounds Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 12.0,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "12"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "اثنا عشر دولار أمريكي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Twelve US Dollars Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 21.0,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "21"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "واحد وعشرون فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Twenty-One Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 21.0,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "21"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "واحد وعشرون ريال سعودي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Twenty-One Saudi Riyals Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 21.0,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "21"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "واحد وعشرون جنيه سوداني فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Twenty-One Sudanese Pounds Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 21.0,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "21"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "واحد وعشرون دولار أمريكي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Twenty-One US Dollars Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 100.0,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "100"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مائة فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Hundred Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 100.0,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "100"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مائة ريال سعودي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Hundred Saudi Riyals Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 100.0,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "100"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مائة جنيه سوداني فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Hundred Sudanese Pounds Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 100.0,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "100"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مائة دولار أمريكي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Hundred US Dollars Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 101.0,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "101"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مائة وواحد فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Hundred One Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 101.0,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "101"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مائة وواحد ريال سعودي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Hundred One Saudi Riyals Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 101.0,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "101"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مائة وواحد جنيه سوداني فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Hundred One Sudanese Pounds Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 101.0,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "101"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مائة وواحد دولار أمريكي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Hundred One US Dollars Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 200.0,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "200"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مائتان فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Two Hundred Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 200.0,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "200"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مائتان ريال سعودي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Two Hundred Saudi Riyals Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 200.0,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "200"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مائتان جنيه سوداني فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Two Hundred Sudanese Pounds Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 200.0,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "200"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مائتان دولار أمريكي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Two Hundred US Dollars Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 999.0,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "999"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "تسعمائة وتسعة وتسعون فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Nine Hundred Ninety-Nine Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 999.0,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "999"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "تسعمائة وتسعة وتسعون ريال سعودي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Nine Hundred Ninety-Nine Saudi Riyals Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 999.0,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "999"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "تسعمائة وتسعة وتسعون جنيه سوداني فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Nine Hundred Ninety-Nine Sudanese Pounds Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 999.0,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "999"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "تسعمائة وتسعة وتسعون دولار أمريكي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Nine Hundred Ninety-Nine US Dollars Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1000.0,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "1,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "ألف فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Thousand Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1000.0,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "1,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "ألف ريال سعودي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Thousand Saudi Riyals Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1000.0,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "1,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "ألف جنيه سوداني فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Thousand Sudanese Pounds Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1000.0,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "1,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "ألف دولار أمريكي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Thousand US Dollars Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 2000.0,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "2,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "ألفان فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Two Thousand Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 2000.0,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "2,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "ألفان ريال سعودي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Two Thousand Saudi Riyals Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 2000.0,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "2,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "ألفان جنيه سوداني فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Two Thousand Sudanese Pounds Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 2000.0,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "2,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "ألفان دولار أمريكي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Two Thousand US Dollars Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 2500.0,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "2,500"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "ألفان وخمسمائة فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Two Thousand Five Hundred Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 2500.0,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "2,500"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "ألفان وخمسمائة ريال سعودي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Two Thousand Five Hundred Saudi Riyals Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 2500.0,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "2,500"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "ألفان وخمسمائة جنيه سوداني فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Two Thousand Five Hundred Sudanese Pounds Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 2500.0,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "2,500"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "ألفان وخمسمائة دولار أمريكي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Two Thousand Five Hundred US Dollars Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 10000.0,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "10,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "عشرة آلاف فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Ten Thousand Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 10000.0,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "10,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "عشرة آلاف ريال سعودي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Ten Thousand Saudi Riyals Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 10000.0,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "10,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "عشرة آلاف جنيه سوداني فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Ten Thousand Sudanese Pounds Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 10000.0,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "10,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "عشرة آلاف دولار أمريكي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Ten Thousand US Dollars Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 11000.0,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "11,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "أحد عشر ألفاً فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Eleven Thousand Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 11000.0,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "11,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "أحد عشر ألفاً ريال سعودي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Eleven Thousand Saudi Riyals Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 11000.0,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "11,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "أحد عشر ألفاً جنيه سوداني فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Eleven Thousand Sudanese Pounds Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 11000.0,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "11,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "أحد عشر ألفاً دولار أمريكي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Eleven Thousand US Dollars Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 100000.0,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "100,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مائة ألفاً فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Hundred Thousand Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 100000.0,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "100,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مائة ألفاً ريال سعودي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Hundred Thousand Saudi Riyals Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 100000.0,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "100,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مائة ألفاً جنيه سوداني فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Hundred Thousand Sudanese Pounds Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 100000.0,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "100,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مائة ألفاً دولار أمريكي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Hundred Thousand US Dollars Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1000000.0,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "1,000,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مليون فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Million Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1000000.0,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "1,000,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مليون ريال سعودي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Million Saudi Riyals Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1000000.0,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "1,000,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مليون جنيه سوداني فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Million Sudanese Pounds Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1000000.0,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "1,000,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مليون دولار أمريكي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Million US Dollars Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1234567.89,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "1,234,567.89"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مليون ومائتان وأربعة وثلاثون ألفاً وخمسمائة وسبعة وستون فاصلة تسعة وثمانون فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Million Two Hundred Thirty-Four Thousand Five Hundred Sixty-Seven point Eighty-Nine Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1234567.89,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "1,234,567.89"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مليون ومائتان وأربعة وثلاثون ألفاً وخمسمائة وسبعة وستون ريال سعودي وتسعة وثمانون هللة فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Million Two Hundred Thirty-Four Thousand Five Hundred Sixty-Seven Saudi Riyals and Eighty-Nine Halalas Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1234567.89,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "1,234,567.89"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مليون ومائتان وأربعة وثلاثون ألفاً وخمسمائة وسبعة وستون جنيه سوداني وتسعة وثمانون قرش فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Million Two Hundred Thirty-Four Thousand Five Hundred Sixty-Seven Sudanese Pounds and Eighty-Nine Piastres Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1234567.89,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "1,234,567.89"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مليون ومائتان وأربعة وثلاثون ألفاً وخمسمائة وسبعة وستون دولار أمريكي وتسعة وثمانون سنت فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Million Two Hundred Thirty-Four Thousand Five Hundred Sixty-Seven US Dollars and Eighty-Nine Cents Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 0.5,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "0.5"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "صفر فاصلة خمسون فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Zero point Fifty Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 0.5,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "0.5"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "صفر ريال سعودي وخمسون هللة فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Zero Saudi Riyals and Fifty Halalas Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 0.5,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "0.5"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "صفر جنيه سوداني وخمسون قرش فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Zero Sudanese Pounds and Fifty Piastres Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 0.5,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "0.5"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "صفر دولار أمريكي وخمسون سنت فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Zero US Dollars and Fifty Cents Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 0.01,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "0.01"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "صفر فاصلة واحد فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Zero point One Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 0.01,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "0.01"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "صفر ريال سعودي وواحد هللة فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Zero Saudi Riyals and One Halala Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 0.01,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "0.01"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "صفر جنيه سوداني وواحد قرش فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Zero Sudanese Pounds and One Piastre Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 0.01,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "0.01"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "صفر دولار أمريكي وواحد سنت فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Zero US Dollars and One Cent Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 99.99,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "99.99"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "تسعة وتسعون فاصلة تسعة وتسعون فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Ninety-Nine point Ninety-Nine Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 99.99,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "99.99"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "تسعة وتسعون ريال سعودي وتسعة وتسعون هللة فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Ninety-Nine Saudi Riyals and Ninety-Nine Halalas Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 99.99,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "99.99"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "تسعة وتسعون جنيه سوداني وتسعة وتسعون قرش فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Ninety-Nine Sudanese Pounds and Ninety-Nine Piastres Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 99.99,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "99.99"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "تسعة وتسعون دولار أمريكي وتسعة وتسعون سنت فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Ninety-Nine US Dollars and Ninety-Nine Cents Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1000000000.0,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "1,000,000,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مليار فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Billion Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1000000000.0,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "1,000,000,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مليار ريال سعودي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Billion Saudi Riyals Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1000000000.0,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "1,000,000,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مليار جنيه سوداني فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Billion Sudanese Pounds Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1000000000.0,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "1,000,000,000"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "مليار دولار أمريكي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "One Billion US Dollars Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 12345678901.0,
+    "cur_w": "NONE"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "12,345,678,901"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "اثنا عشر ملياراً وثلاثمائة وخمسة وأربعون مليوناً وستمائة وثمانية وسبعون ألفاً وتسعمائة وواحد فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Twelve Billion Three Hundred Forty-Five Million Six Hundred Seventy-Eight Thousand Nine Hundred One Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 12345678901.0,
+    "cur_w": "SAR"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "12,345,678,901"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "اثنا عشر ملياراً وثلاثمائة وخمسة وأربعون مليوناً وستمائة وثمانية وسبعون ألفاً وتسعمائة وواحد ريال سعودي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Twelve Billion Three Hundred Forty-Five Million Six Hundred Seventy-Eight Thousand Nine Hundred One Saudi Riyals Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 12345678901.0,
+    "cur_w": "SDG"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "12,345,678,901"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "اثنا عشر ملياراً وثلاثمائة وخمسة وأربعون مليوناً وستمائة وثمانية وسبعون ألفاً وتسعمائة وواحد جنيه سوداني فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Twelve Billion Three Hundred Forty-Five Million Six Hundred Seventy-Eight Thousand Nine Hundred One Sudanese Pounds Only"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 12345678901.0,
+    "cur_w": "USD"
+   },
+   "ok": true,
+   "out": [
+    [
+     "Number",
+     "12,345,678,901"
+    ],
+    [
+     "Arabic (Tafqeet)",
+     "اثنا عشر ملياراً وثلاثمائة وخمسة وأربعون مليوناً وستمائة وثمانية وسبعون ألفاً وتسعمائة وواحد دولار أمريكي فقط لا غير",
+     true
+    ],
+    [
+     "English",
+     "Twelve Billion Three Hundred Forty-Five Million Six Hundred Seventy-Eight Thousand Nine Hundred One US Dollars Only"
+    ]
+   ]
+  }
+ ],
+ "ROUND": [
+  {
+   "input": {
+    "num": 2.5
+   },
+   "ok": true,
+   "out": [
+    [
+     "Nearest integer",
+     "3",
+     true
+    ],
+    [
+     "2 decimal places",
+     "2.50"
+    ],
+    [
+     "3 decimal places",
+     "2.500"
+    ],
+    [
+     "Round up (ceil)",
+     "3"
+    ],
+    [
+     "Round down (floor)",
+     "2"
+    ],
+    [
+     "Nearest 0.5",
+     "2.5"
+    ],
+    [
+     "Nearest 5",
+     "5"
+    ],
+    [
+     "Nearest 10",
+     "0"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 3.5
+   },
+   "ok": true,
+   "out": [
+    [
+     "Nearest integer",
+     "4",
+     true
+    ],
+    [
+     "2 decimal places",
+     "3.50"
+    ],
+    [
+     "3 decimal places",
+     "3.500"
+    ],
+    [
+     "Round up (ceil)",
+     "4"
+    ],
+    [
+     "Round down (floor)",
+     "3"
+    ],
+    [
+     "Nearest 0.5",
+     "3.5"
+    ],
+    [
+     "Nearest 5",
+     "5"
+    ],
+    [
+     "Nearest 10",
+     "0"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": -2.5
+   },
+   "ok": true,
+   "out": [
+    [
+     "Nearest integer",
+     "-3",
+     true
+    ],
+    [
+     "2 decimal places",
+     "-2.50"
+    ],
+    [
+     "3 decimal places",
+     "-2.500"
+    ],
+    [
+     "Round up (ceil)",
+     "-2"
+    ],
+    [
+     "Round down (floor)",
+     "-3"
+    ],
+    [
+     "Nearest 0.5",
+     "-2.5"
+    ],
+    [
+     "Nearest 5",
+     "-5"
+    ],
+    [
+     "Nearest 10",
+     "0"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1.005
+   },
+   "ok": true,
+   "out": [
+    [
+     "Nearest integer",
+     "1",
+     true
+    ],
+    [
+     "2 decimal places",
+     "1.00"
+    ],
+    [
+     "3 decimal places",
+     "1.005"
+    ],
+    [
+     "Round up (ceil)",
+     "2"
+    ],
+    [
+     "Round down (floor)",
+     "1"
+    ],
+    [
+     "Nearest 0.5",
+     "1"
+    ],
+    [
+     "Nearest 5",
+     "0"
+    ],
+    [
+     "Nearest 10",
+     "0"
+    ]
+   ],
+   "known_issue": "binary-float artefact: Python rounds 1.005 to 1.00; an accountant (and Decimal) expects 1.01. Dart must NOT copy this."
+  },
+  {
+   "input": {
+    "num": 2.675
+   },
+   "ok": true,
+   "out": [
+    [
+     "Nearest integer",
+     "3",
+     true
+    ],
+    [
+     "2 decimal places",
+     "2.68"
+    ],
+    [
+     "3 decimal places",
+     "2.675"
+    ],
+    [
+     "Round up (ceil)",
+     "3"
+    ],
+    [
+     "Round down (floor)",
+     "2"
+    ],
+    [
+     "Nearest 0.5",
+     "2.5"
+    ],
+    [
+     "Nearest 5",
+     "5"
+    ],
+    [
+     "Nearest 10",
+     "0"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 0.125
+   },
+   "ok": true,
+   "out": [
+    [
+     "Nearest integer",
+     "0",
+     true
+    ],
+    [
+     "2 decimal places",
+     "0.13"
+    ],
+    [
+     "3 decimal places",
+     "0.125"
+    ],
+    [
+     "Round up (ceil)",
+     "1"
+    ],
+    [
+     "Round down (floor)",
+     "0"
+    ],
+    [
+     "Nearest 0.5",
+     "0"
+    ],
+    [
+     "Nearest 5",
+     "0"
+    ],
+    [
+     "Nearest 10",
+     "0"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 0.5
+   },
+   "ok": true,
+   "out": [
+    [
+     "Nearest integer",
+     "1",
+     true
+    ],
+    [
+     "2 decimal places",
+     "0.50"
+    ],
+    [
+     "3 decimal places",
+     "0.500"
+    ],
+    [
+     "Round up (ceil)",
+     "1"
+    ],
+    [
+     "Round down (floor)",
+     "0"
+    ],
+    [
+     "Nearest 0.5",
+     "0.5"
+    ],
+    [
+     "Nearest 5",
+     "0"
+    ],
+    [
+     "Nearest 10",
+     "0"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": -0.5
+   },
+   "ok": true,
+   "out": [
+    [
+     "Nearest integer",
+     "-1",
+     true
+    ],
+    [
+     "2 decimal places",
+     "-0.50"
+    ],
+    [
+     "3 decimal places",
+     "-0.500"
+    ],
+    [
+     "Round up (ceil)",
+     "0"
+    ],
+    [
+     "Round down (floor)",
+     "-1"
+    ],
+    [
+     "Nearest 0.5",
+     "-0.5"
+    ],
+    [
+     "Nearest 5",
+     "0"
+    ],
+    [
+     "Nearest 10",
+     "0"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 1234.5678
+   },
+   "ok": true,
+   "out": [
+    [
+     "Nearest integer",
+     "1235",
+     true
+    ],
+    [
+     "2 decimal places",
+     "1234.57"
+    ],
+    [
+     "3 decimal places",
+     "1234.568"
+    ],
+    [
+     "Round up (ceil)",
+     "1235"
+    ],
+    [
+     "Round down (floor)",
+     "1234"
+    ],
+    [
+     "Nearest 0.5",
+     "1,234.5"
+    ],
+    [
+     "Nearest 5",
+     "1,235"
+    ],
+    [
+     "Nearest 10",
+     "1,230"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 7.5
+   },
+   "ok": true,
+   "out": [
+    [
+     "Nearest integer",
+     "8",
+     true
+    ],
+    [
+     "2 decimal places",
+     "7.50"
+    ],
+    [
+     "3 decimal places",
+     "7.500"
+    ],
+    [
+     "Round up (ceil)",
+     "8"
+    ],
+    [
+     "Round down (floor)",
+     "7"
+    ],
+    [
+     "Nearest 0.5",
+     "7.5"
+    ],
+    [
+     "Nearest 5",
+     "10"
+    ],
+    [
+     "Nearest 10",
+     "10"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 12.25
+   },
+   "ok": true,
+   "out": [
+    [
+     "Nearest integer",
+     "12",
+     true
+    ],
+    [
+     "2 decimal places",
+     "12.25"
+    ],
+    [
+     "3 decimal places",
+     "12.250"
+    ],
+    [
+     "Round up (ceil)",
+     "13"
+    ],
+    [
+     "Round down (floor)",
+     "12"
+    ],
+    [
+     "Nearest 0.5",
+     "12.5"
+    ],
+    [
+     "Nearest 5",
+     "10"
+    ],
+    [
+     "Nearest 10",
+     "10"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": -7.4
+   },
+   "ok": true,
+   "out": [
+    [
+     "Nearest integer",
+     "-7",
+     true
+    ],
+    [
+     "2 decimal places",
+     "-7.40"
+    ],
+    [
+     "3 decimal places",
+     "-7.400"
+    ],
+    [
+     "Round up (ceil)",
+     "-7"
+    ],
+    [
+     "Round down (floor)",
+     "-8"
+    ],
+    [
+     "Nearest 0.5",
+     "-7.5"
+    ],
+    [
+     "Nearest 5",
+     "-5"
+    ],
+    [
+     "Nearest 10",
+     "-10"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 0.0
+   },
+   "ok": true,
+   "out": [
+    [
+     "Nearest integer",
+     "0",
+     true
+    ],
+    [
+     "2 decimal places",
+     "0.00"
+    ],
+    [
+     "3 decimal places",
+     "0.000"
+    ],
+    [
+     "Round up (ceil)",
+     "0"
+    ],
+    [
+     "Round down (floor)",
+     "0"
+    ],
+    [
+     "Nearest 0.5",
+     "0"
+    ],
+    [
+     "Nearest 5",
+     "0"
+    ],
+    [
+     "Nearest 10",
+     "0"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 99999.99
+   },
+   "ok": true,
+   "out": [
+    [
+     "Nearest integer",
+     "100000",
+     true
+    ],
+    [
+     "2 decimal places",
+     "99999.99"
+    ],
+    [
+     "3 decimal places",
+     "99999.990"
+    ],
+    [
+     "Round up (ceil)",
+     "100000"
+    ],
+    [
+     "Round down (floor)",
+     "99999"
+    ],
+    [
+     "Nearest 0.5",
+     "100,000"
+    ],
+    [
+     "Nearest 5",
+     "100,000"
+    ],
+    [
+     "Nearest 10",
+     "100,000"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 0.0025
+   },
+   "ok": true,
+   "out": [
+    [
+     "Nearest integer",
+     "0",
+     true
+    ],
+    [
+     "2 decimal places",
+     "0.00"
+    ],
+    [
+     "3 decimal places",
+     "0.003"
+    ],
+    [
+     "Round up (ceil)",
+     "1"
+    ],
+    [
+     "Round down (floor)",
+     "0"
+    ],
+    [
+     "Nearest 0.5",
+     "0"
+    ],
+    [
+     "Nearest 5",
+     "0"
+    ],
+    [
+     "Nearest 10",
+     "0"
+    ]
+   ]
+  },
+  {
+   "input": {
+    "num": 0.015
+   },
+   "ok": true,
+   "out": [
+    [
+     "Nearest integer",
+     "0",
+     true
+    ],
+    [
+     "2 decimal places",
+     "0.02"
+    ],
+    [
+     "3 decimal places",
+     "0.015"
+    ],
+    [
+     "Round up (ceil)",
+     "1"
+    ],
+    [
+     "Round down (floor)",
+     "0"
+    ],
+    [
+     "Nearest 0.5",
+     "0"
+    ],
+    [
+     "Nearest 5",
+     "0"
+    ],
+    [
+     "Nearest 10",
+     "0"
+    ]
+   ],
+   "known_issue": "binary-float artefact: Python rounds 1.005 to 1.00; an accountant (and Decimal) expects 1.01. Dart must NOT copy this."
+  }
+ ]
+}

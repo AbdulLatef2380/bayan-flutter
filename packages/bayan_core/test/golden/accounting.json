@@ -1,0 +1,1827 @@
+{
+ "validate": [
+  {
+   "input": {
+    "date": "2026-01-01",
+    "desc": "Owner investment",
+    "lines": [
+     [
+      "1010",
+      50000.0,
+      0.0
+     ],
+     [
+      "3010",
+      0.0,
+      50000.0
+     ]
+    ]
+   },
+   "ok": true,
+   "out": {
+    "id": 1,
+    "date": "2026-01-01",
+    "desc": "Owner investment",
+    "lines": [
+     [
+      "1010",
+      50000.0,
+      0.0
+     ],
+     [
+      "3010",
+      0.0,
+      50000.0
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "date": "2026-01-05",
+    "desc": "Buy inventory",
+    "lines": [
+     [
+      "1200",
+      12000.0,
+      0.0
+     ],
+     [
+      "2010",
+      0.0,
+      12000.0
+     ]
+    ]
+   },
+   "ok": true,
+   "out": {
+    "id": 2,
+    "date": "2026-01-05",
+    "desc": "Buy inventory",
+    "lines": [
+     [
+      "1200",
+      12000.0,
+      0.0
+     ],
+     [
+      "2010",
+      0.0,
+      12000.0
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "date": "2026-01-10",
+    "desc": "Cash sale",
+    "lines": [
+     [
+      "1010",
+      9000.0,
+      0.0
+     ],
+     [
+      "4010",
+      0.0,
+      9000.0
+     ]
+    ]
+   },
+   "ok": true,
+   "out": {
+    "id": 3,
+    "date": "2026-01-10",
+    "desc": "Cash sale",
+    "lines": [
+     [
+      "1010",
+      9000.0,
+      0.0
+     ],
+     [
+      "4010",
+      0.0,
+      9000.0
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "date": "2026-01-10",
+    "desc": "COGS",
+    "lines": [
+     [
+      "5010",
+      5000.0,
+      0.0
+     ],
+     [
+      "1200",
+      0.0,
+      5000.0
+     ]
+    ]
+   },
+   "ok": true,
+   "out": {
+    "id": 4,
+    "date": "2026-01-10",
+    "desc": "COGS",
+    "lines": [
+     [
+      "5010",
+      5000.0,
+      0.0
+     ],
+     [
+      "1200",
+      0.0,
+      5000.0
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "date": "2026-01-15",
+    "desc": "Pay rent",
+    "lines": [
+     [
+      "5100",
+      1500.0,
+      0.0
+     ],
+     [
+      "1010",
+      0.0,
+      1500.0
+     ]
+    ]
+   },
+   "ok": true,
+   "out": {
+    "id": 5,
+    "date": "2026-01-15",
+    "desc": "Pay rent",
+    "lines": [
+     [
+      "5100",
+      1500.0,
+      0.0
+     ],
+     [
+      "1010",
+      0.0,
+      1500.0
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "date": "2026-01-20",
+    "desc": "Pay salaries",
+    "lines": [
+     [
+      "5110",
+      3000.0,
+      0.0
+     ],
+     [
+      "1010",
+      0.0,
+      3000.0
+     ]
+    ]
+   },
+   "ok": true,
+   "out": {
+    "id": 6,
+    "date": "2026-01-20",
+    "desc": "Pay salaries",
+    "lines": [
+     [
+      "5110",
+      3000.0,
+      0.0
+     ],
+     [
+      "1010",
+      0.0,
+      3000.0
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "date": "2026-01-25",
+    "desc": "Credit sale",
+    "lines": [
+     [
+      "1100",
+      4000.0,
+      0.0
+     ],
+     [
+      "4010",
+      0.0,
+      4000.0
+     ]
+    ]
+   },
+   "ok": true,
+   "out": {
+    "id": 7,
+    "date": "2026-01-25",
+    "desc": "Credit sale",
+    "lines": [
+     [
+      "1100",
+      4000.0,
+      0.0
+     ],
+     [
+      "4010",
+      0.0,
+      4000.0
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "date": "2026-02-01",
+    "desc": "Depreciation",
+    "lines": [
+     [
+      "5130",
+      250.0,
+      0.0
+     ],
+     [
+      "1590",
+      0.0,
+      250.0
+     ]
+    ]
+   },
+   "ok": true,
+   "out": {
+    "id": 8,
+    "date": "2026-02-01",
+    "desc": "Depreciation",
+    "lines": [
+     [
+      "5130",
+      250.0,
+      0.0
+     ],
+     [
+      "1590",
+      0.0,
+      250.0
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "date": "2026-02-03",
+    "desc": "Drawings",
+    "lines": [
+     [
+      "3020",
+      800.0,
+      0.0
+     ],
+     [
+      "1010",
+      0.0,
+      800.0
+     ]
+    ]
+   },
+   "ok": true,
+   "out": {
+    "id": 9,
+    "date": "2026-02-03",
+    "desc": "Drawings",
+    "lines": [
+     [
+      "3020",
+      800.0,
+      0.0
+     ],
+     [
+      "1010",
+      0.0,
+      800.0
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "date": "2026-13-40",
+    "desc": "bad date",
+    "lines": [
+     [
+      "1010",
+      1.0,
+      0.0
+     ],
+     [
+      "3010",
+      0.0,
+      1.0
+     ]
+    ]
+   },
+   "ok": false,
+   "error": "ValueError: Invalid date"
+  },
+  {
+   "input": {
+    "date": "2026-01-01",
+    "desc": "one line",
+    "lines": [
+     [
+      "1010",
+      1.0,
+      0.0
+     ]
+    ]
+   },
+   "ok": false,
+   "error": "ValueError: Add at least two lines"
+  },
+  {
+   "input": {
+    "date": "2026-01-01",
+    "desc": "unbalanced",
+    "lines": [
+     [
+      "1010",
+      100.0,
+      0.0
+     ],
+     [
+      "3010",
+      0.0,
+      99.0
+     ]
+    ]
+   },
+   "ok": false,
+   "error": "ValueError: Entry is not balanced"
+  },
+  {
+   "input": {
+    "date": "2026-01-01",
+    "desc": "both",
+    "lines": [
+     [
+      "1010",
+      1.0,
+      1.0
+     ],
+     [
+      "3010",
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "ok": false,
+   "error": "ValueError: Line {}: use debit or credit only|1"
+  },
+  {
+   "input": {
+    "date": "2026-01-01",
+    "desc": "neg",
+    "lines": [
+     [
+      "1010",
+      -1.0,
+      0.0
+     ],
+     [
+      "3010",
+      0.0,
+      -1.0
+     ]
+    ]
+   },
+   "ok": false,
+   "error": "ValueError: Invalid number"
+  },
+  {
+   "input": {
+    "date": "2026-01-01",
+    "desc": "no acct",
+    "lines": [
+     [
+      null,
+      5.0,
+      0.0
+     ],
+     [
+      "3010",
+      0.0,
+      5.0
+     ]
+    ]
+   },
+   "ok": false,
+   "error": "ValueError: Line {}: choose an account|1"
+  },
+  {
+   "input": {
+    "date": "2026-01-01",
+    "desc": "tolerance ok",
+    "lines": [
+     [
+      "1010",
+      100.0,
+      0.0
+     ],
+     [
+      "3010",
+      0.0,
+      100.004
+     ]
+    ]
+   },
+   "ok": true,
+   "out": {
+    "id": 10,
+    "date": "2026-01-01",
+    "desc": "tolerance ok",
+    "lines": [
+     [
+      "1010",
+      100.0,
+      0.0
+     ],
+     [
+      "3010",
+      0.0,
+      100.004
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "date": "2026-01-01",
+    "desc": "tolerance bad",
+    "lines": [
+     [
+      "1010",
+      100.0,
+      0.0
+     ],
+     [
+      "3010",
+      0.0,
+      100.005
+     ]
+    ]
+   },
+   "ok": true,
+   "out": {
+    "id": 10,
+    "date": "2026-01-01",
+    "desc": "tolerance bad",
+    "lines": [
+     [
+      "1010",
+      100.0,
+      0.0
+     ],
+     [
+      "3010",
+      0.0,
+      100.005
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "date": "2026-01-01",
+    "desc": "blank rows skipped",
+    "lines": [
+     [
+      "1010",
+      5.0,
+      0.0
+     ],
+     [
+      null,
+      0.0,
+      0.0
+     ],
+     [
+      "3010",
+      0.0,
+      5.0
+     ]
+    ]
+   },
+   "ok": true,
+   "out": {
+    "id": 10,
+    "date": "2026-01-01",
+    "desc": "blank rows skipped",
+    "lines": [
+     [
+      "1010",
+      5.0,
+      0.0
+     ],
+     [
+      "3010",
+      0.0,
+      5.0
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "date": "01/02/2026",
+    "desc": "slash date",
+    "lines": [
+     [
+      "1010",
+      5.0,
+      0.0
+     ],
+     [
+      "3010",
+      0.0,
+      5.0
+     ]
+    ]
+   },
+   "ok": true,
+   "out": {
+    "id": 10,
+    "date": "2026-02-01",
+    "desc": "slash date",
+    "lines": [
+     [
+      "1010",
+      5.0,
+      0.0
+     ],
+     [
+      "3010",
+      0.0,
+      5.0
+     ]
+    ]
+   }
+  },
+  {
+   "input": {
+    "date": "٢٠٢٦-٠١-٠١",
+    "desc": "arabic digits",
+    "lines": [
+     [
+      "1010",
+      5.0,
+      0.0
+     ],
+     [
+      "3010",
+      0.0,
+      5.0
+     ]
+    ]
+   },
+   "ok": true,
+   "out": {
+    "id": 10,
+    "date": "2026-01-01",
+    "desc": "arabic digits",
+    "lines": [
+     [
+      "1010",
+      5.0,
+      0.0
+     ],
+     [
+      "3010",
+      0.0,
+      5.0
+     ]
+    ]
+   }
+  }
+ ],
+ "post": [],
+ "entries_after_post": [
+  {
+   "id": 1,
+   "date": "2026-01-01",
+   "desc": "Owner investment",
+   "lines": [
+    [
+     "1010",
+     50000.0,
+     0.0
+    ],
+    [
+     "3010",
+     0.0,
+     50000.0
+    ]
+   ]
+  },
+  {
+   "id": 2,
+   "date": "2026-01-05",
+   "desc": "Buy inventory",
+   "lines": [
+    [
+     "1200",
+     12000.0,
+     0.0
+    ],
+    [
+     "2010",
+     0.0,
+     12000.0
+    ]
+   ]
+  },
+  {
+   "id": 3,
+   "date": "2026-01-10",
+   "desc": "Cash sale",
+   "lines": [
+    [
+     "1010",
+     9000.0,
+     0.0
+    ],
+    [
+     "4010",
+     0.0,
+     9000.0
+    ]
+   ]
+  },
+  {
+   "id": 4,
+   "date": "2026-01-10",
+   "desc": "COGS",
+   "lines": [
+    [
+     "5010",
+     5000.0,
+     0.0
+    ],
+    [
+     "1200",
+     0.0,
+     5000.0
+    ]
+   ]
+  },
+  {
+   "id": 5,
+   "date": "2026-01-15",
+   "desc": "Pay rent",
+   "lines": [
+    [
+     "5100",
+     1500.0,
+     0.0
+    ],
+    [
+     "1010",
+     0.0,
+     1500.0
+    ]
+   ]
+  },
+  {
+   "id": 6,
+   "date": "2026-01-20",
+   "desc": "Pay salaries",
+   "lines": [
+    [
+     "5110",
+     3000.0,
+     0.0
+    ],
+    [
+     "1010",
+     0.0,
+     3000.0
+    ]
+   ]
+  },
+  {
+   "id": 7,
+   "date": "2026-01-25",
+   "desc": "Credit sale",
+   "lines": [
+    [
+     "1100",
+     4000.0,
+     0.0
+    ],
+    [
+     "4010",
+     0.0,
+     4000.0
+    ]
+   ]
+  },
+  {
+   "id": 8,
+   "date": "2026-02-01",
+   "desc": "Depreciation",
+   "lines": [
+    [
+     "5130",
+     250.0,
+     0.0
+    ],
+    [
+     "1590",
+     0.0,
+     250.0
+    ]
+   ]
+  },
+  {
+   "id": 9,
+   "date": "2026-02-03",
+   "desc": "Drawings",
+   "lines": [
+    [
+     "3020",
+     800.0,
+     0.0
+    ],
+    [
+     "1010",
+     0.0,
+     800.0
+    ]
+   ]
+  }
+ ],
+ "seq": 10,
+ "tally_all": {
+  "1010": [
+   59000.0,
+   5300.0
+  ],
+  "3010": [
+   0.0,
+   50000.0
+  ],
+  "1200": [
+   12000.0,
+   5000.0
+  ],
+  "2010": [
+   0.0,
+   12000.0
+  ],
+  "4010": [
+   0.0,
+   13000.0
+  ],
+  "5010": [
+   5000.0,
+   0.0
+  ],
+  "5100": [
+   1500.0,
+   0.0
+  ],
+  "5110": [
+   3000.0,
+   0.0
+  ],
+  "1100": [
+   4000.0,
+   0.0
+  ],
+  "5130": [
+   250.0,
+   0.0
+  ],
+  "1590": [
+   0.0,
+   250.0
+  ],
+  "3020": [
+   800.0,
+   0.0
+  ]
+ },
+ "tally_since_2026_02_01": {
+  "5130": [
+   250.0,
+   0.0
+  ],
+  "1590": [
+   0.0,
+   250.0
+  ],
+  "3020": [
+   800.0,
+   0.0
+  ],
+  "1010": [
+   0.0,
+   800.0
+  ]
+ },
+ "journal_text": "#1  2026-01-01  Owner investment\n  1010  Cash    Dr 50,000.00\n  3010  Owner's capital          Cr 50,000.00\n#2  2026-01-05  Buy inventory\n  1200  Inventory    Dr 12,000.00\n  2010  Accounts payable          Cr 12,000.00\n#3  2026-01-10  Cash sale\n  1010  Cash    Dr 9,000.00\n  4010  Sales revenue          Cr 9,000.00\n#4  2026-01-10  COGS\n  5010  Cost of goods sold    Dr 5,000.00\n  1200  Inventory          Cr 5,000.00\n#5  2026-01-15  Pay rent\n  5100  Rent expense    Dr 1,500.00\n  1010  Cash          Cr 1,500.00\n#6  2026-01-20  Pay salaries\n  5110  Salaries expense    Dr 3,000.00\n  1010  Cash          Cr 3,000.00\n#7  2026-01-25  Credit sale\n  1100  Accounts receivable    Dr 4,000.00\n  4010  Sales revenue          Cr 4,000.00\n#8  2026-02-01  Depreciation\n  5130  Depreciation expense    Dr 250.00\n  1590  Accumulated depreciation          Cr 250.00\n#9  2026-02-03  Drawings\n  3020  Owner's drawings    Dr 800.00\n  1010  Cash          Cr 800.00",
+ "ledger": {
+  "*": {
+   "ok": true,
+   "out": [
+    [
+     "Trial balance",
+     ""
+    ],
+    [
+     [
+      "{}  {}",
+      "1010",
+      "Cash"
+     ],
+     [
+      "{} {}",
+      "Dr",
+      "53,700.00"
+     ]
+    ],
+    [
+     [
+      "{}  {}",
+      "1100",
+      "Accounts receivable"
+     ],
+     [
+      "{} {}",
+      "Dr",
+      "4,000.00"
+     ]
+    ],
+    [
+     [
+      "{}  {}",
+      "1200",
+      "Inventory"
+     ],
+     [
+      "{} {}",
+      "Dr",
+      "7,000.00"
+     ]
+    ],
+    [
+     [
+      "{}  {}",
+      "1590",
+      "Accumulated depreciation"
+     ],
+     [
+      "{} {}",
+      "Cr",
+      "250.00"
+     ]
+    ],
+    [
+     [
+      "{}  {}",
+      "2010",
+      "Accounts payable"
+     ],
+     [
+      "{} {}",
+      "Cr",
+      "12,000.00"
+     ]
+    ],
+    [
+     [
+      "{}  {}",
+      "3010",
+      "Owner's capital"
+     ],
+     [
+      "{} {}",
+      "Cr",
+      "50,000.00"
+     ]
+    ],
+    [
+     [
+      "{}  {}",
+      "3020",
+      "Owner's drawings"
+     ],
+     [
+      "{} {}",
+      "Dr",
+      "800.00"
+     ]
+    ],
+    [
+     [
+      "{}  {}",
+      "4010",
+      "Sales revenue"
+     ],
+     [
+      "{} {}",
+      "Cr",
+      "13,000.00"
+     ]
+    ],
+    [
+     [
+      "{}  {}",
+      "5010",
+      "Cost of goods sold"
+     ],
+     [
+      "{} {}",
+      "Dr",
+      "5,000.00"
+     ]
+    ],
+    [
+     [
+      "{}  {}",
+      "5100",
+      "Rent expense"
+     ],
+     [
+      "{} {}",
+      "Dr",
+      "1,500.00"
+     ]
+    ],
+    [
+     [
+      "{}  {}",
+      "5110",
+      "Salaries expense"
+     ],
+     [
+      "{} {}",
+      "Dr",
+      "3,000.00"
+     ]
+    ],
+    [
+     [
+      "{}  {}",
+      "5130",
+      "Depreciation expense"
+     ],
+     [
+      "{} {}",
+      "Dr",
+      "250.00"
+     ]
+    ],
+    [
+     "Total debits",
+     "75,250.00 SAR"
+    ],
+    [
+     "Total credits",
+     "75,250.00 SAR"
+    ],
+    [
+     "Difference",
+     "0.00 SAR",
+     true
+    ],
+    [
+     "Status",
+     [
+      "Balanced"
+     ]
+    ]
+   ]
+  },
+  "1010": {
+   "ok": true,
+   "out": [
+    [
+     [
+      "{}  {}",
+      "1010",
+      "Cash"
+     ],
+     ""
+    ],
+    [
+     [
+      "{} · {}",
+      "2026-01-01",
+      "Owner investment"
+     ],
+     [
+      "{} {} | {} {}",
+      "Dr",
+      "50,000.00",
+      "50,000.00",
+      "Dr"
+     ]
+    ],
+    [
+     [
+      "{} · {}",
+      "2026-01-10",
+      "Cash sale"
+     ],
+     [
+      "{} {} | {} {}",
+      "Dr",
+      "9,000.00",
+      "59,000.00",
+      "Dr"
+     ]
+    ],
+    [
+     [
+      "{} · {}",
+      "2026-01-15",
+      "Pay rent"
+     ],
+     [
+      "{} {} | {} {}",
+      "Cr",
+      "1,500.00",
+      "57,500.00",
+      "Dr"
+     ]
+    ],
+    [
+     [
+      "{} · {}",
+      "2026-01-20",
+      "Pay salaries"
+     ],
+     [
+      "{} {} | {} {}",
+      "Cr",
+      "3,000.00",
+      "54,500.00",
+      "Dr"
+     ]
+    ],
+    [
+     [
+      "{} · {}",
+      "2026-02-03",
+      "Drawings"
+     ],
+     [
+      "{} {} | {} {}",
+      "Cr",
+      "800.00",
+      "53,700.00",
+      "Dr"
+     ]
+    ],
+    [
+     "Total debits",
+     "59,000.00 SAR"
+    ],
+    [
+     "Total credits",
+     "5,300.00 SAR"
+    ],
+    [
+     "Balance",
+     [
+      "{} {}",
+      "Dr",
+      "53,700.00 SAR"
+     ],
+     true
+    ]
+   ]
+  },
+  "1200": {
+   "ok": true,
+   "out": [
+    [
+     [
+      "{}  {}",
+      "1200",
+      "Inventory"
+     ],
+     ""
+    ],
+    [
+     [
+      "{} · {}",
+      "2026-01-05",
+      "Buy inventory"
+     ],
+     [
+      "{} {} | {} {}",
+      "Dr",
+      "12,000.00",
+      "12,000.00",
+      "Dr"
+     ]
+    ],
+    [
+     [
+      "{} · {}",
+      "2026-01-10",
+      "COGS"
+     ],
+     [
+      "{} {} | {} {}",
+      "Cr",
+      "5,000.00",
+      "7,000.00",
+      "Dr"
+     ]
+    ],
+    [
+     "Total debits",
+     "12,000.00 SAR"
+    ],
+    [
+     "Total credits",
+     "5,000.00 SAR"
+    ],
+    [
+     "Balance",
+     [
+      "{} {}",
+      "Dr",
+      "7,000.00 SAR"
+     ],
+     true
+    ]
+   ]
+  },
+  "4010": {
+   "ok": true,
+   "out": [
+    [
+     [
+      "{}  {}",
+      "4010",
+      "Sales revenue"
+     ],
+     ""
+    ],
+    [
+     [
+      "{} · {}",
+      "2026-01-10",
+      "Cash sale"
+     ],
+     [
+      "{} {} | {} {}",
+      "Cr",
+      "9,000.00",
+      "9,000.00",
+      "Cr"
+     ]
+    ],
+    [
+     [
+      "{} · {}",
+      "2026-01-25",
+      "Credit sale"
+     ],
+     [
+      "{} {} | {} {}",
+      "Cr",
+      "4,000.00",
+      "13,000.00",
+      "Cr"
+     ]
+    ],
+    [
+     "Total debits",
+     "0.00 SAR"
+    ],
+    [
+     "Total credits",
+     "13,000.00 SAR"
+    ],
+    [
+     "Balance",
+     [
+      "{} {}",
+      "Cr",
+      "13,000.00 SAR"
+     ],
+     true
+    ]
+   ]
+  },
+  "9999": {
+   "ok": false,
+   "error": "TypeError: 'NoneType' object is not subscriptable"
+  },
+  "3010": {
+   "ok": true,
+   "out": [
+    [
+     [
+      "{}  {}",
+      "3010",
+      "Owner's capital"
+     ],
+     ""
+    ],
+    [
+     [
+      "{} · {}",
+      "2026-01-01",
+      "Owner investment"
+     ],
+     [
+      "{} {} | {} {}",
+      "Cr",
+      "50,000.00",
+      "50,000.00",
+      "Cr"
+     ]
+    ],
+    [
+     "Total debits",
+     "0.00 SAR"
+    ],
+    [
+     "Total credits",
+     "50,000.00 SAR"
+    ],
+    [
+     "Balance",
+     [
+      "{} {}",
+      "Cr",
+      "50,000.00 SAR"
+     ],
+     true
+    ]
+   ]
+  }
+ },
+ "fs": {
+  "Both": {
+   "ok": true,
+   "out": [
+    [
+     "Income statement",
+     ""
+    ],
+    [
+     [
+      "{}  {}",
+      "4010",
+      "Sales revenue"
+     ],
+     "13,000.00 SAR"
+    ],
+    [
+     "Total revenue",
+     "13,000.00 SAR"
+    ],
+    [
+     "Cost of goods sold",
+     "5,000.00 SAR"
+    ],
+    [
+     "Gross profit",
+     "8,000.00 SAR"
+    ],
+    [
+     [
+      "{}  {}",
+      "5100",
+      "Rent expense"
+     ],
+     "1,500.00 SAR"
+    ],
+    [
+     [
+      "{}  {}",
+      "5110",
+      "Salaries expense"
+     ],
+     "3,000.00 SAR"
+    ],
+    [
+     [
+      "{}  {}",
+      "5130",
+      "Depreciation expense"
+     ],
+     "250.00 SAR"
+    ],
+    [
+     "Total expenses",
+     "9,750.00 SAR"
+    ],
+    [
+     "Net income",
+     "3,250.00 SAR",
+     false
+    ],
+    [
+     "Balance sheet",
+     ""
+    ],
+    [
+     "Assets",
+     ""
+    ],
+    [
+     [
+      "{}  {}",
+      "1010",
+      "Cash"
+     ],
+     "53,700.00 SAR"
+    ],
+    [
+     [
+      "{}  {}",
+      "1100",
+      "Accounts receivable"
+     ],
+     "4,000.00 SAR"
+    ],
+    [
+     [
+      "{}  {}",
+      "1200",
+      "Inventory"
+     ],
+     "7,000.00 SAR"
+    ],
+    [
+     [
+      "{}  {}",
+      "1590",
+      "Accumulated depreciation"
+     ],
+     "-250.00 SAR"
+    ],
+    [
+     "Total assets",
+     "64,450.00 SAR",
+     true
+    ],
+    [
+     "Liabilities",
+     ""
+    ],
+    [
+     [
+      "{}  {}",
+      "2010",
+      "Accounts payable"
+     ],
+     "12,000.00 SAR"
+    ],
+    [
+     "Total liabilities",
+     "12,000.00 SAR"
+    ],
+    [
+     "Equity",
+     ""
+    ],
+    [
+     [
+      "{}  {}",
+      "3010",
+      "Owner's capital"
+     ],
+     "50,000.00 SAR"
+    ],
+    [
+     [
+      "{}  {}",
+      "3020",
+      "Owner's drawings"
+     ],
+     "-800.00 SAR"
+    ],
+    [
+     "Net income",
+     "3,250.00 SAR"
+    ],
+    [
+     "Total equity",
+     "52,450.00 SAR"
+    ],
+    [
+     "Total liabilities & equity",
+     "64,450.00 SAR"
+    ],
+    [
+     "Status",
+     [
+      "Balanced"
+     ]
+    ]
+   ]
+  },
+  "Income statement": {
+   "ok": true,
+   "out": [
+    [
+     "Income statement",
+     ""
+    ],
+    [
+     [
+      "{}  {}",
+      "4010",
+      "Sales revenue"
+     ],
+     "13,000.00 SAR"
+    ],
+    [
+     "Total revenue",
+     "13,000.00 SAR"
+    ],
+    [
+     "Cost of goods sold",
+     "5,000.00 SAR"
+    ],
+    [
+     "Gross profit",
+     "8,000.00 SAR"
+    ],
+    [
+     [
+      "{}  {}",
+      "5100",
+      "Rent expense"
+     ],
+     "1,500.00 SAR"
+    ],
+    [
+     [
+      "{}  {}",
+      "5110",
+      "Salaries expense"
+     ],
+     "3,000.00 SAR"
+    ],
+    [
+     [
+      "{}  {}",
+      "5130",
+      "Depreciation expense"
+     ],
+     "250.00 SAR"
+    ],
+    [
+     "Total expenses",
+     "9,750.00 SAR"
+    ],
+    [
+     "Net income",
+     "3,250.00 SAR",
+     true
+    ]
+   ]
+  },
+  "Balance sheet": {
+   "ok": true,
+   "out": [
+    [
+     "Balance sheet",
+     ""
+    ],
+    [
+     "Assets",
+     ""
+    ],
+    [
+     [
+      "{}  {}",
+      "1010",
+      "Cash"
+     ],
+     "53,700.00 SAR"
+    ],
+    [
+     [
+      "{}  {}",
+      "1100",
+      "Accounts receivable"
+     ],
+     "4,000.00 SAR"
+    ],
+    [
+     [
+      "{}  {}",
+      "1200",
+      "Inventory"
+     ],
+     "7,000.00 SAR"
+    ],
+    [
+     [
+      "{}  {}",
+      "1590",
+      "Accumulated depreciation"
+     ],
+     "-250.00 SAR"
+    ],
+    [
+     "Total assets",
+     "64,450.00 SAR",
+     true
+    ],
+    [
+     "Liabilities",
+     ""
+    ],
+    [
+     [
+      "{}  {}",
+      "2010",
+      "Accounts payable"
+     ],
+     "12,000.00 SAR"
+    ],
+    [
+     "Total liabilities",
+     "12,000.00 SAR"
+    ],
+    [
+     "Equity",
+     ""
+    ],
+    [
+     [
+      "{}  {}",
+      "3010",
+      "Owner's capital"
+     ],
+     "50,000.00 SAR"
+    ],
+    [
+     [
+      "{}  {}",
+      "3020",
+      "Owner's drawings"
+     ],
+     "-800.00 SAR"
+    ],
+    [
+     "Net income",
+     "3,250.00 SAR"
+    ],
+    [
+     "Total equity",
+     "52,450.00 SAR"
+    ],
+    [
+     "Total liabilities & equity",
+     "64,450.00 SAR"
+    ],
+    [
+     "Status",
+     [
+      "Balanced"
+     ]
+    ]
+   ]
+  }
+ },
+ "chart": [
+  [
+   "1010",
+   "Cash",
+   "A"
+  ],
+  [
+   "1020",
+   "Bank",
+   "A"
+  ],
+  [
+   "1100",
+   "Accounts receivable",
+   "A"
+  ],
+  [
+   "1200",
+   "Inventory",
+   "A"
+  ],
+  [
+   "1300",
+   "Prepaid expenses",
+   "A"
+  ],
+  [
+   "1500",
+   "Equipment",
+   "A"
+  ],
+  [
+   "1590",
+   "Accumulated depreciation",
+   "A"
+  ],
+  [
+   "2010",
+   "Accounts payable",
+   "L"
+  ],
+  [
+   "2100",
+   "Notes payable",
+   "L"
+  ],
+  [
+   "2200",
+   "Accrued expenses",
+   "L"
+  ],
+  [
+   "2300",
+   "VAT payable",
+   "L"
+  ],
+  [
+   "3010",
+   "Owner's capital",
+   "E"
+  ],
+  [
+   "3020",
+   "Owner's drawings",
+   "E"
+  ],
+  [
+   "3100",
+   "Retained earnings",
+   "E"
+  ],
+  [
+   "4010",
+   "Sales revenue",
+   "R"
+  ],
+  [
+   "4020",
+   "Sales returns",
+   "R"
+  ],
+  [
+   "4100",
+   "Other revenue",
+   "R"
+  ],
+  [
+   "5010",
+   "Cost of goods sold",
+   "X"
+  ],
+  [
+   "5100",
+   "Rent expense",
+   "X"
+  ],
+  [
+   "5110",
+   "Salaries expense",
+   "X"
+  ],
+  [
+   "5120",
+   "Utilities expense",
+   "X"
+  ],
+  [
+   "5130",
+   "Depreciation expense",
+   "X"
+  ],
+  [
+   "5140",
+   "Advertising expense",
+   "X"
+  ],
+  [
+   "5150",
+   "Other expenses",
+   "X"
+  ]
+ ],
+ "templates": [
+  [
+   "Owner investment",
+   "1010",
+   "3010"
+  ],
+  [
+   "Cash sale",
+   "1010",
+   "4010"
+  ],
+  [
+   "Credit sale",
+   "1100",
+   "4010"
+  ],
+  [
+   "Collect from customer",
+   "1010",
+   "1100"
+  ],
+  [
+   "Buy inventory (cash)",
+   "1200",
+   "1010"
+  ],
+  [
+   "Buy inventory (credit)",
+   "1200",
+   "2010"
+  ],
+  [
+   "Pay supplier",
+   "2010",
+   "1010"
+  ],
+  [
+   "Pay rent",
+   "5100",
+   "1010"
+  ],
+  [
+   "Pay salaries",
+   "5110",
+   "1010"
+  ],
+  [
+   "Buy equipment (cash)",
+   "1500",
+   "1010"
+  ],
+  [
+   "Record depreciation",
+   "5130",
+   "1590"
+  ],
+  [
+   "Owner drawings",
+   "3020",
+   "1010"
+  ],
+  [
+   "Record cost of goods sold",
+   "5010",
+   "1200"
+  ]
+ ],
+ "next_code": {
+  "A": "1600",
+  "L": "2310",
+  "E": "3110",
+  "R": "4110",
+  "X": "5160"
+ },
+ "empty_books": {
+  "ledger": {
+   "ok": false,
+   "error": "ValueError: No journal entries yet"
+  },
+  "fs": {
+   "ok": false,
+   "error": "ValueError: No journal entries yet"
+  }
+ }
+}

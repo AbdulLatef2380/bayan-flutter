@@ -1,0 +1,691 @@
+{
+ "invoice": [
+  {
+   "items": [
+    [
+     "A",
+     2,
+     50.0
+    ],
+    [
+     "B",
+     1,
+     100.0
+    ]
+   ],
+   "disc": 0.0,
+   "mode": "%",
+   "tax": 15.0,
+   "ok": true,
+   "out": {
+    "subtotal": 200.0,
+    "discount": 0.0,
+    "net": 200.0,
+    "tax": 30.0,
+    "total": 230.0
+   }
+  },
+  {
+   "items": [
+    [
+     "A",
+     2,
+     50.0
+    ],
+    [
+     "B",
+     1,
+     100.0
+    ]
+   ],
+   "disc": 10.0,
+   "mode": "%",
+   "tax": 15.0,
+   "ok": true,
+   "out": {
+    "subtotal": 200.0,
+    "discount": 20.0,
+    "net": 180.0,
+    "tax": 27.0,
+    "total": 207.0
+   }
+  },
+  {
+   "items": [
+    [
+     "A",
+     2,
+     50.0
+    ],
+    [
+     "B",
+     1,
+     100.0
+    ]
+   ],
+   "disc": 30.0,
+   "mode": "amt",
+   "tax": 15.0,
+   "ok": true,
+   "out": {
+    "subtotal": 200.0,
+    "discount": 30.0,
+    "net": 170.0,
+    "tax": 25.5,
+    "total": 195.5
+   }
+  },
+  {
+   "items": [
+    [
+     "A",
+     2,
+     50.0
+    ]
+   ],
+   "disc": 500.0,
+   "mode": "amt",
+   "tax": 15.0,
+   "ok": true,
+   "out": {
+    "subtotal": 100.0,
+    "discount": 100.0,
+    "net": 0.0,
+    "tax": 0.0,
+    "total": 0.0
+   }
+  },
+  {
+   "items": [],
+   "disc": 0.0,
+   "mode": "%",
+   "tax": 15.0,
+   "ok": true,
+   "out": {
+    "subtotal": 0,
+    "discount": 0.0,
+    "net": 0.0,
+    "tax": 0.0,
+    "total": 0.0
+   }
+  },
+  {
+   "items": [
+    [
+     "A",
+     3,
+     19.99
+    ]
+   ],
+   "disc": 5.0,
+   "mode": "%",
+   "tax": 5.0,
+   "ok": true,
+   "out": {
+    "subtotal": 59.97,
+    "discount": 2.9985,
+    "net": 56.9715,
+    "tax": 2.8485750000000003,
+    "total": 59.820075
+   }
+  },
+  {
+   "items": [
+    [
+     "A",
+     -1,
+     10.0
+    ]
+   ],
+   "disc": 0.0,
+   "mode": "%",
+   "tax": 15.0,
+   "ok": true,
+   "out": {
+    "subtotal": 0.0,
+    "discount": 0.0,
+    "net": 0.0,
+    "tax": 0.0,
+    "total": 0.0
+   }
+  },
+  {
+   "items": [
+    [
+     "A",
+     1,
+     1000.0
+    ]
+   ],
+   "disc": 100.0,
+   "mode": "%",
+   "tax": 0.0,
+   "ok": true,
+   "out": {
+    "subtotal": 1000.0,
+    "discount": 1000.0,
+    "net": 0.0,
+    "tax": 0.0,
+    "total": 0.0
+   }
+  },
+  {
+   "items": [
+    [
+     "A",
+     3,
+     0.1
+    ]
+   ],
+   "disc": 0.0,
+   "mode": "%",
+   "tax": 15.0,
+   "ok": true,
+   "out": {
+    "subtotal": 0.30000000000000004,
+    "discount": 0.0,
+    "net": 0.30000000000000004,
+    "tax": 0.04500000000000001,
+    "total": 0.3450000000000001
+   }
+  }
+ ],
+ "debts": [
+  {
+   "debts": [],
+   "ok": true,
+   "out": [
+    0.0,
+    0.0,
+    0.0,
+    {}
+   ]
+  },
+  {
+   "debts": [
+    {
+     "party": "Ali",
+     "kind": "receivable",
+     "amount": 1000.0
+    },
+    {
+     "party": "Ali",
+     "kind": "collect",
+     "amount": 400.0
+    }
+   ],
+   "ok": true,
+   "out": [
+    600.0,
+    0.0,
+    600.0,
+    {
+     "Ali": 600.0
+    }
+   ]
+  },
+  {
+   "debts": [
+    {
+     "party": "Sup",
+     "kind": "payable",
+     "amount": 500.0
+    },
+    {
+     "party": "Sup",
+     "kind": "pay",
+     "amount": 700.0
+    }
+   ],
+   "ok": true,
+   "out": [
+    200.0,
+    0.0,
+    200.0,
+    {
+     "Sup": 200.0
+    }
+   ]
+  },
+  {
+   "debts": [
+    {
+     "party": "A",
+     "kind": "receivable",
+     "amount": 100.0
+    },
+    {
+     "party": "B",
+     "kind": "payable",
+     "amount": 250.0
+    },
+    {
+     "party": "",
+     "kind": "receivable",
+     "amount": 5.0
+    }
+   ],
+   "ok": true,
+   "out": [
+    105.0,
+    250.0,
+    -145.0,
+    {
+     "A": 100.0,
+     "B": -250.0,
+     "?": 5.0
+    }
+   ]
+  }
+ ],
+ "tape": [
+  {
+   "items": [
+    {
+     "op": "=",
+     "val": "100"
+    },
+    {
+     "op": "+",
+     "val": "50"
+    },
+    {
+     "op": "×",
+     "val": "2"
+    },
+    {
+     "op": "−",
+     "val": "30"
+    },
+    {
+     "op": "÷",
+     "val": "4"
+    }
+   ],
+   "tax": 15.0,
+   "ok": true,
+   "out": [
+    [
+     [
+      {
+       "op": "=",
+       "val": "100"
+      },
+      100.0
+     ],
+     [
+      {
+       "op": "+",
+       "val": "50"
+      },
+      150.0
+     ],
+     [
+      {
+       "op": "×",
+       "val": "2"
+      },
+      300.0
+     ],
+     [
+      {
+       "op": "−",
+       "val": "30"
+      },
+      270.0
+     ],
+     [
+      {
+       "op": "÷",
+       "val": "4"
+      },
+      67.5
+     ]
+    ],
+    67.5
+   ]
+  },
+  {
+   "items": [
+    {
+     "op": "=",
+     "val": "100"
+    },
+    {
+     "op": "TAX+",
+     "val": "0"
+    }
+   ],
+   "tax": 15.0,
+   "ok": true,
+   "out": [
+    [
+     [
+      {
+       "op": "=",
+       "val": "100"
+      },
+      100.0
+     ],
+     [
+      {
+       "op": "TAX+",
+       "val": "0"
+      },
+      114.99999999999999
+     ]
+    ],
+    114.99999999999999
+   ]
+  },
+  {
+   "items": [
+    {
+     "op": "=",
+     "val": "115"
+    },
+    {
+     "op": "TAX-",
+     "val": "0"
+    }
+   ],
+   "tax": 15.0,
+   "ok": true,
+   "out": [
+    [
+     [
+      {
+       "op": "=",
+       "val": "115"
+      },
+      115.0
+     ],
+     [
+      {
+       "op": "TAX-",
+       "val": "0"
+      },
+      100.00000000000001
+     ]
+    ],
+    100.00000000000001
+   ]
+  },
+  {
+   "items": [
+    {
+     "op": "TAX+",
+     "val": "200",
+     "rate": 5
+    }
+   ],
+   "tax": 15.0,
+   "ok": true,
+   "out": [
+    [
+     [
+      {
+       "op": "TAX+",
+       "val": "200",
+       "rate": 5
+      },
+      210.0
+     ]
+    ],
+    210.0
+   ]
+  },
+  {
+   "items": [
+    {
+     "op": "=",
+     "val": "10"
+    },
+    {
+     "op": "÷",
+     "val": "0"
+    }
+   ],
+   "tax": 15.0,
+   "ok": true,
+   "out": [
+    [
+     [
+      {
+       "op": "=",
+       "val": "10"
+      },
+      10.0
+     ],
+     [
+      {
+       "op": "÷",
+       "val": "0"
+      },
+      0.0
+     ]
+    ],
+    0.0
+   ]
+  },
+  {
+   "items": [
+    {
+     "op": "+",
+     "val": "١٢٣"
+    },
+    {
+     "op": "+",
+     "val": "1,000"
+    },
+    {
+     "op": "+",
+     "val": "bad"
+    }
+   ],
+   "tax": 15.0,
+   "ok": true,
+   "out": [
+    [
+     [
+      {
+       "op": "+",
+       "val": "١٢٣"
+      },
+      123.0
+     ],
+     [
+      {
+       "op": "+",
+       "val": "1,000"
+      },
+      1123.0
+     ],
+     [
+      {
+       "op": "+",
+       "val": "bad"
+      },
+      1123.0
+     ]
+    ],
+    1123.0
+   ]
+  },
+  {
+   "items": [],
+   "tax": 15.0,
+   "ok": true,
+   "out": [
+    [],
+    0.0
+   ]
+  }
+ ],
+ "bank_notices": [
+  {
+   "text": "تم استلام مبلغ 15,000 ج.س من: أحمد محمد إلى حسابك رقم العملية: AB12345 بتاريخ 2026-03-01 بنكك",
+   "ok": true,
+   "out": {
+    "platform": "Bankak",
+    "direction": "in",
+    "amount": 15000.0,
+    "ref": "AB12345",
+    "party": "أحمد محمد إلى حسابك رقم العملية: AB12345",
+    "date": "2026-03-01",
+    "acct_code": "4010",
+    "acct_name": "Sales revenue",
+    "confidence": 76,
+    "raw": "تم استلام مبلغ 15,000 ج.س من: أحمد محمد إلى حسابك رقم العملية: AB12345 بتاريخ 2026-03-01 بنكك"
+   }
+  },
+  {
+   "text": "تم خصم مبلغ 2,500 جنيه من حسابك لدفع إيجار المحل المرجع 998877 2026-03-02",
+   "ok": true,
+   "out": {
+    "platform": "Bank Transfer",
+    "direction": "out",
+    "amount": 2500.0,
+    "ref": "998877",
+    "party": "",
+    "date": "2026-03-02",
+    "acct_code": "5100",
+    "acct_name": "Rent expense",
+    "confidence": 98,
+    "raw": "تم خصم مبلغ 2,500 جنيه من حسابك لدفع إيجار المحل المرجع 998877 2026-03-02"
+   }
+  },
+  {
+   "text": "Credited 1,200.50 SDG deposit ref: TXN778 from: Ali 2026-03-03 Cashi",
+   "ok": true,
+   "out": {
+    "platform": "Cashi",
+    "direction": "in",
+    "amount": 1200.5,
+    "ref": "TXN778",
+    "party": "Ali 2026-03-03 Cashi",
+    "date": "2026-03-03",
+    "acct_code": "4010",
+    "acct_name": "Sales revenue",
+    "confidence": 76,
+    "raw": "Credited 1,200.50 SDG deposit ref: TXN778 from: Ali 2026-03-03 Cashi"
+   }
+  },
+  {
+   "text": "Debited 300 SAR payment to supplier invoice 2026-03-04 Fawry",
+   "ok": true,
+   "out": {
+    "platform": "Fawry/Okash",
+    "direction": "out",
+    "amount": 300.0,
+    "ref": "",
+    "party": "",
+    "date": "2026-03-04",
+    "acct_code": "4010",
+    "acct_name": "Sales revenue",
+    "confidence": 94,
+    "raw": "Debited 300 SAR payment to supplier invoice 2026-03-04 Fawry"
+   },
+   "known_issue": "outgoing payment suggested as Sales revenue (4010) because the word 'invoice' matches the sales rule before direction is considered"
+  },
+  {
+   "text": "تحويل إلى: مورد الأجهزة مبلغ 45000 معدات لابتوب 2026-03-05",
+   "ok": true,
+   "out": {
+    "platform": "Bank Transfer",
+    "direction": "out",
+    "amount": 45000.0,
+    "ref": "",
+    "party": "مورد الأجهزة مبلغ 45000 معدات لابتوب 202",
+    "date": "2026-03-05",
+    "acct_code": "1200",
+    "acct_name": "Inventory",
+    "confidence": 94,
+    "raw": "تحويل إلى: مورد الأجهزة مبلغ 45000 معدات لابتوب 2026-03-05"
+   }
+  },
+  {
+   "text": "راتب شهر مارس تم سداد 80000 2026-03-06",
+   "ok": true,
+   "out": {
+    "platform": "Bank Transfer",
+    "direction": "out",
+    "amount": 80000.0,
+    "ref": "",
+    "party": "",
+    "date": "2026-03-06",
+    "acct_code": "5110",
+    "acct_name": "Salaries expense",
+    "confidence": 94,
+    "raw": "راتب شهر مارس تم سداد 80000 2026-03-06"
+   }
+  },
+  {
+   "text": "",
+   "ok": false,
+   "error": "ValueError: Paste a bank notification first"
+  },
+  {
+   "text": "no numbers here 2026-03-07",
+   "ok": true,
+   "out": {
+    "platform": "Bank Transfer",
+    "direction": "out",
+    "amount": 7.0,
+    "ref": "",
+    "party": "",
+    "date": "2026-03-07",
+    "acct_code": "5150",
+    "acct_name": "Other expenses",
+    "confidence": 72,
+    "raw": "no numbers here 2026-03-07"
+   },
+   "known_issue": "no amount in text, yet amount=7 is taken from the date fragment 2026-03-07"
+  },
+  {
+   "text": "إيداع 5,000 جنيه في حسابك 2026-03-08 رقم العملية 12",
+   "ok": true,
+   "out": {
+    "platform": "Bank Transfer",
+    "direction": "in",
+    "amount": 5000.0,
+    "ref": "",
+    "party": "",
+    "date": "2026-03-08",
+    "acct_code": "4010",
+    "acct_name": "Sales revenue",
+    "confidence": 72,
+    "raw": "إيداع 5,000 جنيه في حسابك 2026-03-08 رقم العملية 12"
+   }
+  },
+  {
+   "text": "تم تحويل مبلغ ١٢٬٠٠٠ إلى حسابك بتاريخ ٢٠٢٦-٠٣-٠٩ بنكك",
+   "ok": true,
+   "out": {
+    "platform": "Bankak",
+    "direction": "out",
+    "amount": 12.0,
+    "ref": "",
+    "party": "",
+    "date": "2026-03-09",
+    "acct_code": "5150",
+    "acct_name": "Other expenses",
+    "confidence": 72,
+    "raw": "تم تحويل مبلغ ١٢٬٠٠٠ إلى حسابك بتاريخ ٢٠٢٦-٠٣-٠٩ بنكك"
+   },
+   "known_issue": "Arabic thousands separator breaks the number: 12,000 is read as 12, and direction is 'out' although the text says it was received"
+  }
+ ],
+ "bank_summary": {
+  "count": 9,
+  "total_in": 21200.5,
+  "total_out": 127819.0,
+  "net": -106618.5,
+  "by_platform": {
+   "Bankak": 14988.0,
+   "Bank Transfer": -122507.0,
+   "Cashi": 1200.5,
+   "Fawry/Okash": -300.0
+  }
+ }
+}

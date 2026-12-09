@@ -1,0 +1,2534 @@
+[
+ {
+  "input": {
+   "lines": "B 100 5\nP 50 6\nS 70 10\nP 40 7\nS 60 10",
+   "sys": "Perpetual",
+   "m": "FIFO"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "1,080.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "680.00 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "400.00 SAR"
+   ],
+   [
+    "Units on hand",
+    "60"
+   ],
+   [
+    "Sales revenue",
+    "1,300.00 SAR"
+   ],
+   [
+    "Gross profit",
+    "620.00 SAR"
+   ],
+   [
+    "Ending layers",
+    ""
+   ],
+   [
+    [
+     "Layer {}",
+     1
+    ],
+    "20 × 6.00"
+   ],
+   [
+    [
+     "Layer {}",
+     2
+    ],
+    "40 × 7.00"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "680.00",
+     "400.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "780.00",
+     "300.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "726.67",
+     "353.33"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 100 5\nP 50 6\nS 70 10\nP 40 7\nS 60 10",
+   "sys": "Perpetual",
+   "m": "LIFO"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "1,080.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "780.00 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "300.00 SAR"
+   ],
+   [
+    "Units on hand",
+    "60"
+   ],
+   [
+    "Sales revenue",
+    "1,300.00 SAR"
+   ],
+   [
+    "Gross profit",
+    "520.00 SAR"
+   ],
+   [
+    "Ending layers",
+    ""
+   ],
+   [
+    [
+     "Layer {}",
+     1
+    ],
+    "60 × 5.00"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "680.00",
+     "400.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "780.00",
+     "300.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "726.67",
+     "353.33"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 100 5\nP 50 6\nS 70 10\nP 40 7\nS 60 10",
+   "sys": "Perpetual",
+   "m": "Weighted average"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "1,080.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "726.67 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "353.33 SAR"
+   ],
+   [
+    "Units on hand",
+    "60"
+   ],
+   [
+    "Sales revenue",
+    "1,300.00 SAR"
+   ],
+   [
+    "Gross profit",
+    "573.33 SAR"
+   ],
+   [
+    "Average cost",
+    "5.89 SAR"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "680.00",
+     "400.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "780.00",
+     "300.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "726.67",
+     "353.33"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 100 5\nP 50 6\nS 70 10\nP 40 7\nS 60 10",
+   "sys": "Periodic",
+   "m": "FIFO"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "1,080.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "680.00 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "400.00 SAR"
+   ],
+   [
+    "Units on hand",
+    "60"
+   ],
+   [
+    "Sales revenue",
+    "1,300.00 SAR"
+   ],
+   [
+    "Gross profit",
+    "620.00 SAR"
+   ],
+   [
+    "Ending layers",
+    ""
+   ],
+   [
+    [
+     "Layer {}",
+     1
+    ],
+    "20 × 6.00"
+   ],
+   [
+    [
+     "Layer {}",
+     2
+    ],
+    "40 × 7.00"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "680.00",
+     "400.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "780.00",
+     "300.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "738.95",
+     "341.05"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 100 5\nP 50 6\nS 70 10\nP 40 7\nS 60 10",
+   "sys": "Periodic",
+   "m": "LIFO"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "1,080.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "780.00 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "300.00 SAR"
+   ],
+   [
+    "Units on hand",
+    "60"
+   ],
+   [
+    "Sales revenue",
+    "1,300.00 SAR"
+   ],
+   [
+    "Gross profit",
+    "520.00 SAR"
+   ],
+   [
+    "Ending layers",
+    ""
+   ],
+   [
+    [
+     "Layer {}",
+     1
+    ],
+    "60 × 5.00"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "680.00",
+     "400.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "780.00",
+     "300.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "738.95",
+     "341.05"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 100 5\nP 50 6\nS 70 10\nP 40 7\nS 60 10",
+   "sys": "Periodic",
+   "m": "Weighted average"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "1,080.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "738.95 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "341.05 SAR"
+   ],
+   [
+    "Units on hand",
+    "60"
+   ],
+   [
+    "Sales revenue",
+    "1,300.00 SAR"
+   ],
+   [
+    "Gross profit",
+    "561.05 SAR"
+   ],
+   [
+    "Average cost",
+    "5.68 SAR"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "680.00",
+     "400.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "780.00",
+     "300.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "738.95",
+     "341.05"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 10 2.5\nS 4",
+   "sys": "Perpetual",
+   "m": "FIFO"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "25.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "10.00 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "15.00 SAR"
+   ],
+   [
+    "Units on hand",
+    "6"
+   ],
+   [
+    "Ending layers",
+    ""
+   ],
+   [
+    [
+     "Layer {}",
+     1
+    ],
+    "6 × 2.50"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "10.00",
+     "15.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "10.00",
+     "15.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "10.00",
+     "15.00"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 10 2.5\nS 4",
+   "sys": "Perpetual",
+   "m": "LIFO"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "25.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "10.00 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "15.00 SAR"
+   ],
+   [
+    "Units on hand",
+    "6"
+   ],
+   [
+    "Ending layers",
+    ""
+   ],
+   [
+    [
+     "Layer {}",
+     1
+    ],
+    "6 × 2.50"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "10.00",
+     "15.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "10.00",
+     "15.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "10.00",
+     "15.00"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 10 2.5\nS 4",
+   "sys": "Perpetual",
+   "m": "Weighted average"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "25.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "10.00 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "15.00 SAR"
+   ],
+   [
+    "Units on hand",
+    "6"
+   ],
+   [
+    "Average cost",
+    "2.50 SAR"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "10.00",
+     "15.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "10.00",
+     "15.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "10.00",
+     "15.00"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 10 2.5\nS 4",
+   "sys": "Periodic",
+   "m": "FIFO"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "25.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "10.00 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "15.00 SAR"
+   ],
+   [
+    "Units on hand",
+    "6"
+   ],
+   [
+    "Ending layers",
+    ""
+   ],
+   [
+    [
+     "Layer {}",
+     1
+    ],
+    "6 × 2.50"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "10.00",
+     "15.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "10.00",
+     "15.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "10.00",
+     "15.00"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 10 2.5\nS 4",
+   "sys": "Periodic",
+   "m": "LIFO"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "25.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "10.00 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "15.00 SAR"
+   ],
+   [
+    "Units on hand",
+    "6"
+   ],
+   [
+    "Ending layers",
+    ""
+   ],
+   [
+    [
+     "Layer {}",
+     1
+    ],
+    "6 × 2.50"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "10.00",
+     "15.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "10.00",
+     "15.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "10.00",
+     "15.00"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 10 2.5\nS 4",
+   "sys": "Periodic",
+   "m": "Weighted average"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "25.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "10.00 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "15.00 SAR"
+   ],
+   [
+    "Units on hand",
+    "6"
+   ],
+   [
+    "Average cost",
+    "2.50 SAR"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "10.00",
+     "15.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "10.00",
+     "15.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "10.00",
+     "15.00"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 10 2\nP 10 3\nS 25",
+   "sys": "Perpetual",
+   "m": "FIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Not enough stock for sale {}|3"
+ },
+ {
+  "input": {
+   "lines": "B 10 2\nP 10 3\nS 25",
+   "sys": "Perpetual",
+   "m": "LIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Not enough stock for sale {}|3"
+ },
+ {
+  "input": {
+   "lines": "B 10 2\nP 10 3\nS 25",
+   "sys": "Perpetual",
+   "m": "Weighted average"
+  },
+  "ok": false,
+  "error": "ValueError: Not enough stock for sale {}|3"
+ },
+ {
+  "input": {
+   "lines": "B 10 2\nP 10 3\nS 25",
+   "sys": "Periodic",
+   "m": "FIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Sales exceed goods available"
+ },
+ {
+  "input": {
+   "lines": "B 10 2\nP 10 3\nS 25",
+   "sys": "Periodic",
+   "m": "LIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Sales exceed goods available"
+ },
+ {
+  "input": {
+   "lines": "B 10 2\nP 10 3\nS 25",
+   "sys": "Periodic",
+   "m": "Weighted average"
+  },
+  "ok": false,
+  "error": "ValueError: Sales exceed goods available"
+ },
+ {
+  "input": {
+   "lines": "P 100 1.333\nS 33.3333 5\nP 66.6667 1.777\nS 70",
+   "sys": "Perpetual",
+   "m": "FIFO"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "251.77 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "139.22 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "112.54 SAR"
+   ],
+   [
+    "Units on hand",
+    "63.3334"
+   ],
+   [
+    "Ending layers",
+    ""
+   ],
+   [
+    [
+     "Layer {}",
+     1
+    ],
+    "63.3334 × 1.78"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "139.22",
+     "112.54"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "167.34",
+     "84.42"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "153.28",
+     "98.48"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "P 100 1.333\nS 33.3333 5\nP 66.6667 1.777\nS 70",
+   "sys": "Perpetual",
+   "m": "LIFO"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "251.77 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "167.34 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "84.42 SAR"
+   ],
+   [
+    "Units on hand",
+    "63.3334"
+   ],
+   [
+    "Ending layers",
+    ""
+   ],
+   [
+    [
+     "Layer {}",
+     1
+    ],
+    "63.3334 × 1.33"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "139.22",
+     "112.54"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "167.34",
+     "84.42"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "153.28",
+     "98.48"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "P 100 1.333\nS 33.3333 5\nP 66.6667 1.777\nS 70",
+   "sys": "Perpetual",
+   "m": "Weighted average"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "251.77 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "153.28 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "98.48 SAR"
+   ],
+   [
+    "Units on hand",
+    "63.3334"
+   ],
+   [
+    "Average cost",
+    "1.56 SAR"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "139.22",
+     "112.54"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "167.34",
+     "84.42"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "153.28",
+     "98.48"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "P 100 1.333\nS 33.3333 5\nP 66.6667 1.777\nS 70",
+   "sys": "Periodic",
+   "m": "FIFO"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "251.77 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "139.22 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "112.54 SAR"
+   ],
+   [
+    "Units on hand",
+    "63.3334"
+   ],
+   [
+    "Ending layers",
+    ""
+   ],
+   [
+    [
+     "Layer {}",
+     1
+    ],
+    "63.3334 × 1.78"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "139.22",
+     "112.54"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "167.34",
+     "84.42"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "156.10",
+     "95.67"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "P 100 1.333\nS 33.3333 5\nP 66.6667 1.777\nS 70",
+   "sys": "Periodic",
+   "m": "LIFO"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "251.77 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "167.34 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "84.42 SAR"
+   ],
+   [
+    "Units on hand",
+    "63.3334"
+   ],
+   [
+    "Ending layers",
+    ""
+   ],
+   [
+    [
+     "Layer {}",
+     1
+    ],
+    "63.3334 × 1.33"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "139.22",
+     "112.54"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "167.34",
+     "84.42"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "156.10",
+     "95.67"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "P 100 1.333\nS 33.3333 5\nP 66.6667 1.777\nS 70",
+   "sys": "Periodic",
+   "m": "Weighted average"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "251.77 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "156.10 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "95.67 SAR"
+   ],
+   [
+    "Units on hand",
+    "63.3334"
+   ],
+   [
+    "Average cost",
+    "1.51 SAR"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "139.22",
+     "112.54"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "167.34",
+     "84.42"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "156.10",
+     "95.67"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 100 5\nP 50 6\nS 70",
+   "sys": "Perpetual",
+   "m": "FIFO"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "800.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "350.00 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "450.00 SAR"
+   ],
+   [
+    "Units on hand",
+    "80"
+   ],
+   [
+    "Ending layers",
+    ""
+   ],
+   [
+    [
+     "Layer {}",
+     1
+    ],
+    "30 × 5.00"
+   ],
+   [
+    [
+     "Layer {}",
+     2
+    ],
+    "50 × 6.00"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "350.00",
+     "450.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "400.00",
+     "400.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "373.33",
+     "426.67"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 100 5\nP 50 6\nS 70",
+   "sys": "Perpetual",
+   "m": "LIFO"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "800.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "400.00 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "400.00 SAR"
+   ],
+   [
+    "Units on hand",
+    "80"
+   ],
+   [
+    "Ending layers",
+    ""
+   ],
+   [
+    [
+     "Layer {}",
+     1
+    ],
+    "80 × 5.00"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "350.00",
+     "450.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "400.00",
+     "400.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "373.33",
+     "426.67"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 100 5\nP 50 6\nS 70",
+   "sys": "Perpetual",
+   "m": "Weighted average"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "800.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "373.33 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "426.67 SAR"
+   ],
+   [
+    "Units on hand",
+    "80"
+   ],
+   [
+    "Average cost",
+    "5.33 SAR"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "350.00",
+     "450.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "400.00",
+     "400.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "373.33",
+     "426.67"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 100 5\nP 50 6\nS 70",
+   "sys": "Periodic",
+   "m": "FIFO"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "800.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "350.00 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "450.00 SAR"
+   ],
+   [
+    "Units on hand",
+    "80"
+   ],
+   [
+    "Ending layers",
+    ""
+   ],
+   [
+    [
+     "Layer {}",
+     1
+    ],
+    "30 × 5.00"
+   ],
+   [
+    [
+     "Layer {}",
+     2
+    ],
+    "50 × 6.00"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "350.00",
+     "450.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "400.00",
+     "400.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "373.33",
+     "426.67"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 100 5\nP 50 6\nS 70",
+   "sys": "Periodic",
+   "m": "LIFO"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "800.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "400.00 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "400.00 SAR"
+   ],
+   [
+    "Units on hand",
+    "80"
+   ],
+   [
+    "Ending layers",
+    ""
+   ],
+   [
+    [
+     "Layer {}",
+     1
+    ],
+    "80 × 5.00"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "350.00",
+     "450.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "400.00",
+     "400.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "373.33",
+     "426.67"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 100 5\nP 50 6\nS 70",
+   "sys": "Periodic",
+   "m": "Weighted average"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "800.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "373.33 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "426.67 SAR"
+   ],
+   [
+    "Units on hand",
+    "80"
+   ],
+   [
+    "Average cost",
+    "5.33 SAR"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "350.00",
+     "450.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "400.00",
+     "400.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "373.33",
+     "426.67"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "S 5",
+   "sys": "Perpetual",
+   "m": "FIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Not enough stock for sale {}|1"
+ },
+ {
+  "input": {
+   "lines": "S 5",
+   "sys": "Perpetual",
+   "m": "LIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Not enough stock for sale {}|1"
+ },
+ {
+  "input": {
+   "lines": "S 5",
+   "sys": "Perpetual",
+   "m": "Weighted average"
+  },
+  "ok": false,
+  "error": "ValueError: Not enough stock for sale {}|1"
+ },
+ {
+  "input": {
+   "lines": "S 5",
+   "sys": "Periodic",
+   "m": "FIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Sales exceed goods available"
+ },
+ {
+  "input": {
+   "lines": "S 5",
+   "sys": "Periodic",
+   "m": "LIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Sales exceed goods available"
+ },
+ {
+  "input": {
+   "lines": "S 5",
+   "sys": "Periodic",
+   "m": "Weighted average"
+  },
+  "ok": false,
+  "error": "ValueError: Sales exceed goods available"
+ },
+ {
+  "input": {
+   "lines": "X 1 1",
+   "sys": "Perpetual",
+   "m": "FIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid line {}|1"
+ },
+ {
+  "input": {
+   "lines": "X 1 1",
+   "sys": "Perpetual",
+   "m": "LIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid line {}|1"
+ },
+ {
+  "input": {
+   "lines": "X 1 1",
+   "sys": "Perpetual",
+   "m": "Weighted average"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid line {}|1"
+ },
+ {
+  "input": {
+   "lines": "X 1 1",
+   "sys": "Periodic",
+   "m": "FIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid line {}|1"
+ },
+ {
+  "input": {
+   "lines": "X 1 1",
+   "sys": "Periodic",
+   "m": "LIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid line {}|1"
+ },
+ {
+  "input": {
+   "lines": "X 1 1",
+   "sys": "Periodic",
+   "m": "Weighted average"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid line {}|1"
+ },
+ {
+  "input": {
+   "lines": "B 0 5",
+   "sys": "Perpetual",
+   "m": "FIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid number"
+ },
+ {
+  "input": {
+   "lines": "B 0 5",
+   "sys": "Perpetual",
+   "m": "LIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid number"
+ },
+ {
+  "input": {
+   "lines": "B 0 5",
+   "sys": "Perpetual",
+   "m": "Weighted average"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid number"
+ },
+ {
+  "input": {
+   "lines": "B 0 5",
+   "sys": "Periodic",
+   "m": "FIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid number"
+ },
+ {
+  "input": {
+   "lines": "B 0 5",
+   "sys": "Periodic",
+   "m": "LIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid number"
+ },
+ {
+  "input": {
+   "lines": "B 0 5",
+   "sys": "Periodic",
+   "m": "Weighted average"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid number"
+ },
+ {
+  "input": {
+   "lines": "B 5 -1",
+   "sys": "Perpetual",
+   "m": "FIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid number"
+ },
+ {
+  "input": {
+   "lines": "B 5 -1",
+   "sys": "Perpetual",
+   "m": "LIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid number"
+ },
+ {
+  "input": {
+   "lines": "B 5 -1",
+   "sys": "Perpetual",
+   "m": "Weighted average"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid number"
+ },
+ {
+  "input": {
+   "lines": "B 5 -1",
+   "sys": "Periodic",
+   "m": "FIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid number"
+ },
+ {
+  "input": {
+   "lines": "B 5 -1",
+   "sys": "Periodic",
+   "m": "LIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid number"
+ },
+ {
+  "input": {
+   "lines": "B 5 -1",
+   "sys": "Periodic",
+   "m": "Weighted average"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid number"
+ },
+ {
+  "input": {
+   "lines": "B 5",
+   "sys": "Perpetual",
+   "m": "FIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid line {}|1"
+ },
+ {
+  "input": {
+   "lines": "B 5",
+   "sys": "Perpetual",
+   "m": "LIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid line {}|1"
+ },
+ {
+  "input": {
+   "lines": "B 5",
+   "sys": "Perpetual",
+   "m": "Weighted average"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid line {}|1"
+ },
+ {
+  "input": {
+   "lines": "B 5",
+   "sys": "Periodic",
+   "m": "FIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid line {}|1"
+ },
+ {
+  "input": {
+   "lines": "B 5",
+   "sys": "Periodic",
+   "m": "LIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid line {}|1"
+ },
+ {
+  "input": {
+   "lines": "B 5",
+   "sys": "Periodic",
+   "m": "Weighted average"
+  },
+  "ok": false,
+  "error": "ValueError: Invalid line {}|1"
+ },
+ {
+  "input": {
+   "lines": "ب 10 3\nم 4",
+   "sys": "Perpetual",
+   "m": "FIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Not enough stock for sale {}|1"
+ },
+ {
+  "input": {
+   "lines": "ب 10 3\nم 4",
+   "sys": "Perpetual",
+   "m": "LIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Not enough stock for sale {}|1"
+ },
+ {
+  "input": {
+   "lines": "ب 10 3\nم 4",
+   "sys": "Perpetual",
+   "m": "Weighted average"
+  },
+  "ok": false,
+  "error": "ValueError: Not enough stock for sale {}|1"
+ },
+ {
+  "input": {
+   "lines": "ب 10 3\nم 4",
+   "sys": "Periodic",
+   "m": "FIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Sales exceed goods available"
+ },
+ {
+  "input": {
+   "lines": "ب 10 3\nم 4",
+   "sys": "Periodic",
+   "m": "LIFO"
+  },
+  "ok": false,
+  "error": "ValueError: Sales exceed goods available"
+ },
+ {
+  "input": {
+   "lines": "ب 10 3\nم 4",
+   "sys": "Periodic",
+   "m": "Weighted average"
+  },
+  "ok": false,
+  "error": "ValueError: Sales exceed goods available"
+ },
+ {
+  "input": {
+   "lines": "B 1000 0.1\nP 1000 0.2\nS 1500 1",
+   "sys": "Perpetual",
+   "m": "FIFO"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "300.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "200.00 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "100.00 SAR"
+   ],
+   [
+    "Units on hand",
+    "500"
+   ],
+   [
+    "Sales revenue",
+    "1,500.00 SAR"
+   ],
+   [
+    "Gross profit",
+    "1,300.00 SAR"
+   ],
+   [
+    "Ending layers",
+    ""
+   ],
+   [
+    [
+     "Layer {}",
+     1
+    ],
+    "500 × 0.20"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "200.00",
+     "100.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "250.00",
+     "50.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "225.00",
+     "75.00"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 1000 0.1\nP 1000 0.2\nS 1500 1",
+   "sys": "Perpetual",
+   "m": "LIFO"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "300.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "250.00 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "50.00 SAR"
+   ],
+   [
+    "Units on hand",
+    "500"
+   ],
+   [
+    "Sales revenue",
+    "1,500.00 SAR"
+   ],
+   [
+    "Gross profit",
+    "1,250.00 SAR"
+   ],
+   [
+    "Ending layers",
+    ""
+   ],
+   [
+    [
+     "Layer {}",
+     1
+    ],
+    "500 × 0.10"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "200.00",
+     "100.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "250.00",
+     "50.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "225.00",
+     "75.00"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 1000 0.1\nP 1000 0.2\nS 1500 1",
+   "sys": "Perpetual",
+   "m": "Weighted average"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "300.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "225.00 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "75.00 SAR"
+   ],
+   [
+    "Units on hand",
+    "500"
+   ],
+   [
+    "Sales revenue",
+    "1,500.00 SAR"
+   ],
+   [
+    "Gross profit",
+    "1,275.00 SAR"
+   ],
+   [
+    "Average cost",
+    "0.15 SAR"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "200.00",
+     "100.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "250.00",
+     "50.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "225.00",
+     "75.00"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 1000 0.1\nP 1000 0.2\nS 1500 1",
+   "sys": "Periodic",
+   "m": "FIFO"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "300.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "200.00 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "100.00 SAR"
+   ],
+   [
+    "Units on hand",
+    "500"
+   ],
+   [
+    "Sales revenue",
+    "1,500.00 SAR"
+   ],
+   [
+    "Gross profit",
+    "1,300.00 SAR"
+   ],
+   [
+    "Ending layers",
+    ""
+   ],
+   [
+    [
+     "Layer {}",
+     1
+    ],
+    "500 × 0.20"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "200.00",
+     "100.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "250.00",
+     "50.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "225.00",
+     "75.00"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 1000 0.1\nP 1000 0.2\nS 1500 1",
+   "sys": "Periodic",
+   "m": "LIFO"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "300.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "250.00 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "50.00 SAR"
+   ],
+   [
+    "Units on hand",
+    "500"
+   ],
+   [
+    "Sales revenue",
+    "1,500.00 SAR"
+   ],
+   [
+    "Gross profit",
+    "1,250.00 SAR"
+   ],
+   [
+    "Ending layers",
+    ""
+   ],
+   [
+    [
+     "Layer {}",
+     1
+    ],
+    "500 × 0.10"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "200.00",
+     "100.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "250.00",
+     "50.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "225.00",
+     "75.00"
+    ]
+   ]
+  ]
+ },
+ {
+  "input": {
+   "lines": "B 1000 0.1\nP 1000 0.2\nS 1500 1",
+   "sys": "Periodic",
+   "m": "Weighted average"
+  },
+  "ok": true,
+  "out": [
+   [
+    "Goods available for sale",
+    "300.00 SAR"
+   ],
+   [
+    "Cost of goods sold",
+    "225.00 SAR",
+    true
+   ],
+   [
+    "Ending inventory",
+    "75.00 SAR"
+   ],
+   [
+    "Units on hand",
+    "500"
+   ],
+   [
+    "Sales revenue",
+    "1,500.00 SAR"
+   ],
+   [
+    "Gross profit",
+    "1,275.00 SAR"
+   ],
+   [
+    "Average cost",
+    "0.15 SAR"
+   ],
+   [
+    "TABLE_HEADER",
+    [
+     "Method",
+     "COGS",
+     "Ending inv."
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "FIFO",
+     "200.00",
+     "100.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "LIFO",
+     "250.00",
+     "50.00"
+    ]
+   ],
+   [
+    "TABLE_ROW",
+    [
+     "Weighted average",
+     "225.00",
+     "75.00"
+    ]
+   ]
+  ]
+ }
+]
