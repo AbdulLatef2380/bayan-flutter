@@ -208,14 +208,14 @@ class CalculatorEngine {
     String expr, {
     String angle = 'DEG',
     String ans = '0',
-    int prec = 12,
+    int? prec,
   }) {
     final prepared = prepare(expr, ans: ans);
     final toks = _tokenize(prepared);
     final deg = angle == 'DEG';
     final parser = _FloatParser(toks, deg);
     final res = parser.parse();
-    return format(res, prec: prec);
+    return format(res, prec: prec ?? CalculatorEngine.prec);
   }
 
   static int calculateProg(String expr, {required int base}) {

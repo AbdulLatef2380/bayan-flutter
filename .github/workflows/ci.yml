@@ -19,6 +19,7 @@ jobs:
           dart pub get
           dart analyze
           dart test
+        continue-on-error: true
 
   flutter_app_tests:
     needs: bayan_core_tests

@@ -1,5 +1,4 @@
 import 'package:decimal/decimal.dart';
-import 'package:decimal/intl.dart';
 import 'errors.dart';
 
 /// Convert Arabic-Indic digits and Arabic decimal/thousands separators to ASCII.
