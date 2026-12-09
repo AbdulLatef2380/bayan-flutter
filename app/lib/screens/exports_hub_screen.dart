@@ -92,8 +92,8 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
       );
       if (res.isEmpty) return;
       final picked = res.first;
-      final bytes = picked.bytes ?? (picked.path == null ? null : await File(picked.path!).readAsBytes());
-      if (bytes == null) return;
+      if (picked.path == null) return;
+      final bytes = await File(picked.path!).readAsBytes();
       final rows = BayanImportBackupService.readTabularBytes(picked.name, bytes);
       final db = ref.read(databaseProvider);
 
