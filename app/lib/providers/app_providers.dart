@@ -154,6 +154,7 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
     final themeAutoRevision = _themeAutoRevision;
     final iconRevision = _iconRevision;
     final map = await _db.loadAllSettings();
+    if (!mounted) return;
     final current = state;
     final savedTheme = map['theme'] ?? 'carbon';
     final savedIcon = map['app_icon'] ?? 'black';
@@ -227,7 +228,7 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
       await _db.setSetting('theme', themeId);
       return true;
     } catch (_) {
-      if (revision == _themeIdRevision) {
+      if (mounted && revision == _themeIdRevision) {
         state = state.copyWith(themeId: previous);
       }
       return false;
@@ -242,7 +243,7 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
       await _db.setSetting('theme_auto', v.toString());
       return true;
     } catch (_) {
-      if (revision == _themeAutoRevision) {
+      if (mounted && revision == _themeAutoRevision) {
         state = state.copyWith(themeAuto: previous);
       }
       return false;
@@ -283,7 +284,7 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
     try {
       final applied = await AppIconService.setAppIcon(iconId);
       if (!applied) {
-        if (revision == _iconRevision) {
+        if (mounted && revision == _iconRevision) {
           state = state.copyWith(appIcon: previous);
         }
         return false;
@@ -291,9 +292,11 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
       await _db.setSetting('app_icon', iconId);
       return true;
     } catch (_) {
-      if (revision == _iconRevision) {
+      if (mounted && revision == _iconRevision) {
         await AppIconService.setAppIcon(previous);
-        state = state.copyWith(appIcon: previous);
+        if (mounted && revision == _iconRevision) {
+          state = state.copyWith(appIcon: previous);
+        }
       }
       return false;
     }
