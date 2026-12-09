@@ -359,6 +359,8 @@ class _InvoiceScreenState extends ConsumerState<InvoiceScreen> {
                         if (tax > 0)
                           JournalLine(code: '2300', debit: Decimal.zero, credit: Decimal.parse(tax.toStringAsFixed(2))),
                       ];
+                      final books = ref.read(booksProvider).valueOrNull;
+                      if (books == null) return;
                       final entry = books.validateEntry(
                             DateTime.now().toIso8601String().substring(0, 10),
                             'Invoice: $cust (Sub ${sub.toStringAsFixed(2)})',
