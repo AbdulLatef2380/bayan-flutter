@@ -313,9 +313,9 @@ class AccountingBooks {
       }
       final diff = dr - cr;
       rows.addAll([
-        ['Total debits', moneyDecimal(dr, cur: cur)],
-        ['Total credits', moneyDecimal(cr, cur: cur)],
-        ['Difference', moneyDecimal(diff, cur: cur), true],
+        ['Total debits', moneyDecimal(dr, currency: cur)],
+        ['Total credits', moneyDecimal(cr, currency: cur)],
+        ['Difference', moneyDecimal(diff, currency: cur), true],
         [
           'Status',
           diff.abs() < tol ? ['Balanced'] : ['Not balanced'],
@@ -365,11 +365,11 @@ class AccountingBooks {
     final rs = run >= Decimal.zero ? 'Dr' : 'Cr';
     final ra = run >= Decimal.zero ? run : -run;
     rows.addAll([
-      ['Total debits', moneyDecimal(td, cur: cur)],
-      ['Total credits', moneyDecimal(tc, cur: cur)],
+      ['Total debits', moneyDecimal(td, currency: cur)],
+      ['Total credits', moneyDecimal(tc, currency: cur)],
       [
         'Balance',
-        ['{} {}', rs, moneyDecimal(ra, cur: cur)],
+        ['{} {}', rs, moneyDecimal(ra, currency: cur)],
         true,
       ],
     ]);
@@ -446,20 +446,20 @@ class AccountingBooks {
         rows.add(['Fiscal year from', fdate(startIso)]);
       }
       for (final (a, x) in p.rev) {
-        rows.add([lbl(a), moneyDecimal(x, cur: cur)]);
+        rows.add([lbl(a), moneyDecimal(x, currency: cur)]);
       }
-      rows.add(['Total revenue', moneyDecimal(p.totRev, cur: cur)]);
+      rows.add(['Total revenue', moneyDecimal(p.totRev, currency: cur)]);
       if (p.cogs != Decimal.zero) {
-        rows.add(['Cost of goods sold', moneyDecimal(p.cogs, cur: cur)]);
-        rows.add(['Gross profit', moneyDecimal(p.totRev - p.cogs, cur: cur)]);
+        rows.add(['Cost of goods sold', moneyDecimal(p.cogs, currency: cur)]);
+        rows.add(['Gross profit', moneyDecimal(p.totRev - p.cogs, currency: cur)]);
       }
       for (final (a, x) in p.exp) {
         if (a.code != '5010') {
-          rows.add([lbl(a), moneyDecimal(x, cur: cur)]);
+          rows.add([lbl(a), moneyDecimal(x, currency: cur)]);
         }
       }
-      rows.add(['Total expenses', moneyDecimal(p.cogs + p.other, cur: cur)]);
-      rows.add(['Net income', moneyDecimal(p.ni, cur: cur), which != 'Both']);
+      rows.add(['Total expenses', moneyDecimal(p.cogs + p.other, currency: cur)]);
+      rows.add(['Net income', moneyDecimal(p.ni, currency: cur), which != 'Both']);
     }
 
     if (which == 'Both' || which == 'Balance sheet') {
@@ -492,21 +492,21 @@ class AccountingBooks {
       rows.add(['Balance sheet', '']);
       rows.add(['Assets', '']);
       for (final (a, x) in ass) {
-        rows.add([lbl(a), moneyDecimal(x, cur: cur)]);
+        rows.add([lbl(a), moneyDecimal(x, currency: cur)]);
       }
-      rows.add(['Total assets', moneyDecimal(ta, cur: cur), true]);
+      rows.add(['Total assets', moneyDecimal(ta, currency: cur), true]);
       rows.add(['Liabilities', '']);
       for (final (a, x) in lia) {
-        rows.add([lbl(a), moneyDecimal(x, cur: cur)]);
+        rows.add([lbl(a), moneyDecimal(x, currency: cur)]);
       }
-      rows.add(['Total liabilities', moneyDecimal(tl, cur: cur)]);
+      rows.add(['Total liabilities', moneyDecimal(tl, currency: cur)]);
       rows.add(['Equity', '']);
       for (final (a, x) in eqa) {
-        rows.add([lbl(a), moneyDecimal(x, cur: cur)]);
+        rows.add([lbl(a), moneyDecimal(x, currency: cur)]);
       }
-      rows.add(['Net income', moneyDecimal(niAll, cur: cur)]);
-      rows.add(['Total equity', moneyDecimal(te, cur: cur)]);
-      rows.add(['Total liabilities & equity', moneyDecimal(tl + te, cur: cur)]);
+      rows.add(['Net income', moneyDecimal(niAll, currency: cur)]);
+      rows.add(['Total equity', moneyDecimal(te, currency: cur)]);
+      rows.add(['Total liabilities & equity', moneyDecimal(tl + te, currency: cur)]);
       rows.add([
         'Status',
         (ta - tl - te).abs() < tol ? ['Balanced'] : ['Not balanced'],
