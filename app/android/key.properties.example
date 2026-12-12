@@ -1,0 +1,5 @@
+# Copy this file to key.properties locally; never commit the copy.
+storePassword=YOUR_KEYSTORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=bayan_upload
+storeFile=/absolute/path/to/bayan-upload-keystore.jks

@@ -24,6 +24,8 @@ jobs:
     needs: bayan_core_tests
     if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
+    env:
+      ANDROID_SIGNING_CONFIGURED: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' && secrets.ANDROID_KEY_ALIAS != '' && secrets.ANDROID_KEY_PASSWORD != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -38,10 +40,50 @@ jobs:
           flutter pub get
           flutter analyze --no-fatal-infos
           flutter test
-          flutter build apk --release
-      - name: Upload release APK
+
+      - name: Configure Android production signing
+        if: ${{ env.ANDROID_SIGNING_CONFIGURED == 'true' }}
+        working-directory: app
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/bayan-upload-keystore.jks
+          cat > android/key.properties <<EOF
+          storePassword=$ANDROID_KEYSTORE_PASSWORD
+          keyPassword=$ANDROID_KEY_PASSWORD
+          keyAlias=$ANDROID_KEY_ALIAS
+          storeFile=$GITHUB_WORKSPACE/app/android/bayan-upload-keystore.jks
+          EOF
+
+      - name: Build signed Android App Bundle
+        if: ${{ env.ANDROID_SIGNING_CONFIGURED == 'true' }}
+        working-directory: app
+        run: flutter build appbundle --release
+
+      - name: Build signed Android APK
+        if: ${{ env.ANDROID_SIGNING_CONFIGURED == 'true' }}
+        working-directory: app
+        run: flutter build apk --release
+
+      - name: Upload release artifacts
+        if: ${{ env.ANDROID_SIGNING_CONFIGURED == 'true' }}
         uses: actions/upload-artifact@v4
         with:
-          name: bayan-release-apk
-          path: app/build/app/outputs/flutter-apk/app-release.apk
+          name: bayan-release-android
+          path: |
+            app/build/app/outputs/bundle/release/app-release.aab
+            app/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
+
+      - name: Report missing production signing configuration
+        if: ${{ env.ANDROID_SIGNING_CONFIGURED != 'true' }}
+        run: echo "Android release artifacts skipped: configure all four production signing secrets before a release build."
+
+      - name: Cleanup signing files
+        if: ${{ always() }}
+        run: |
+          rm -f app/android/key.properties
+          rm -f app/android/bayan-upload-keystore.jks

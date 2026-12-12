@@ -18,6 +18,9 @@ build/
 **/android/.gradle/
 **/android/captures/
 **/android/.cxx/
+**/android/key.properties
+*.jks
+*.keystore
 
 # iOS / macOS generated files
 **/ios/Pods/
