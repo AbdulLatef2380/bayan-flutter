@@ -414,8 +414,8 @@ class SettingsScreen extends ConsumerWidget {
           ListTile(
             leading: const Icon(Icons.apartment_outlined),
             title: Text(isAr
-                ? 'الشركة النشطة (تعدد الشركات)'
-                : 'Active Company (Multi-Company)'),
+                ? 'الشركة الحالية (تعدد الشركات)'
+                : 'Current Company (Multi-Company)'),
             subtitle: Text(
                 '${companiesState.active.name} (${companiesState.companies.length})'),
             trailing: DropdownButton<String>(

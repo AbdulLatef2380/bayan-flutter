@@ -73,11 +73,12 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('الشركة النشطة'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.textContaining('نسخ احتياطي تلقائي مشفّر'),
-      300,
-    );
-    expect(find.textContaining('نسخ احتياطي تلقائي مشفّر'), findsOneWidget);
+    final autoBackupOption = find.textContaining('نسخ احتياطي تلقائي مشفّر');
+    for (var i = 0; i < 12 && autoBackupOption.evaluate().isEmpty; i++) {
+      await tester.drag(find.byType(ListView), const Offset(0, -500));
+      await tester.pumpAndSettle();
+    }
+    expect(autoBackupOption, findsOneWidget);
     expect(find.textContaining('.bayanbak'), findsWidgets);
   });
 
@@ -126,7 +127,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('شروط استخدام المعالجة الذكية المحلية'), findsOneWidget);
-    await tester.tap(find.textContaining('موافقة وتفعيل المعالجة المحلية'));
+    final acceptButton = find.textContaining('موافقة وتفعيل المعالجة المحلية');
+    await tester.ensureVisible(acceptButton);
+    await tester.tap(acceptButton);
     await tester.pumpAndSettle();
 
     expect(find.textContaining('مؤشر الصحة المالية'), findsOneWidget);

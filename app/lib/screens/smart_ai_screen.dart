@@ -234,12 +234,11 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
                             ref.watch(activeUserProvider).role))
                           FilledButton.icon(
                             onPressed: () async {
+                              // setAiConsentAccepted atomically enables local
+                              // processing after the terms are accepted.
                               await ref
                                   .read(settingsProvider.notifier)
                                   .setAiConsentAccepted(true);
-                              await ref
-                                  .read(settingsProvider.notifier)
-                                  .setAiEnabled(true);
                             },
                             icon: const Icon(Icons.check_circle_outline),
                             label: Text(isAr
