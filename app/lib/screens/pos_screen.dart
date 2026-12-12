@@ -1,0 +1,718 @@
+import 'dart:convert';
+import 'package:bayan_core/bayan_core.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:pdf/pdf.dart';
+import 'package:pdf/widgets.dart' as pw;
+import 'package:printing/printing.dart';
+
+import '../providers/app_providers.dart';
+import '../services/export_service.dart';
+import '../widgets/bayan_ui.dart';
+
+String buildZatcaQrBase64({
+  required String sellerName,
+  required String vatNumber,
+  required String isoTimestamp,
+  required double totalWithVat,
+  required double vatAmount,
+}) {
+  final fields = <String, String>{'1': sellerName, '2': vatNumber, '3': isoTimestamp, '4': totalWithVat.toStringAsFixed(2), '5': vatAmount.toStringAsFixed(2)};
+  final bytes = <int>[];
+  for (final e in fields.entries) { final value = utf8.encode(e.value); bytes..add(int.parse(e.key))..add(value.length)..addAll(value); }
+  return base64Encode(bytes);
+}
+
+
+class PosScreen extends ConsumerStatefulWidget {
+  const PosScreen({super.key});
+
+  @override
+  ConsumerState<PosScreen> createState() => _PosScreenState();
+}
+
+class _PosScreenState extends ConsumerState<PosScreen> {
+  final _searchCtrl = TextEditingController();
+  final _discCtrl = TextEditingController(text: '0');
+  final Map<int, double> _cartQty = {};
+  int? _partyId;
+  String _payMode = 'cash';
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    _discCtrl.dispose();
+    super.dispose();
+  }
+
+  void _addByBarcodeOrQuery(String raw, List<InventoryItem> items, bool isAr) {
+    final q = raw.trim().toLowerCase();
+    if (q.isEmpty) return;
+    final exactSku = items.where((i) => i.sku.trim().toLowerCase() == q).firstOrNull;
+    final match = exactSku ??
+        items.where((i) => i.name.toLowerCase().contains(q) || i.sku.toLowerCase().contains(q)).firstOrNull;
+    if (match != null) {
+      setState(() {
+        _cartQty[match.id] = (_cartQty[match.id] ?? 0) + 1;
+        if (exactSku != null) _searchCtrl.clear();
+      });
+    } else {
+      showBayanSnack(context, isAr ? 'لم يتم العثور على صنف مطابق' : 'No matching item found');
+    }
+  }
+
+  Future<void> _openCameraScanner(List<InventoryItem> items, bool isAr) async {
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Colors.black,
+      builder: (ctx) => _PosBarcodeScannerSheet(
+        isAr: isAr,
+        onCodeDetected: (code) {
+          final q = code.trim().toLowerCase();
+          if (q.isEmpty) return false;
+          final exactSku = items.where((i) => i.sku.trim().toLowerCase() == q).firstOrNull;
+          final match = exactSku ??
+              items.where((i) => i.name.toLowerCase().contains(q) || i.sku.toLowerCase().contains(q)).firstOrNull;
+          if (match == null) {
+            showBayanSnack(
+              context,
+              isAr ? 'لا يوجد صنف بالباركود: $code' : 'No item matches barcode: $code',
+            );
+            return false;
+          }
+          setState(() {
+            _cartQty[match.id] = (_cartQty[match.id] ?? 0) + 1;
+          });
+          showBayanSnack(
+            context,
+            isAr ? 'تمت إضافة: ${match.name}' : 'Added: ${match.name}',
+            icon: Icons.check_circle_outline,
+          );
+          return true;
+        },
+      ),
+    );
+  }
+
+  Future<void> _printThermalReceipt({
+    required String companyName,
+    required String taxId,
+    required String currency,
+    required String customerName,
+    required List<(String name, double qty, double price)> lines,
+    required double total,
+    required double vat,
+    required String invoiceNo,
+  }) async {
+    final pdfTheme = await BayanExportService.loadPdfTheme();
+    final doc = pw.Document(theme: pdfTheme);
+    final qrData = buildZatcaQrBase64(
+      sellerName: companyName.isEmpty ? 'Bayan Pro POS' : companyName,
+      vatNumber: taxId.isEmpty ? '000000000000000' : taxId,
+      isoTimestamp: DateTime.now().toIso8601String(),
+      totalWithVat: total,
+      vatAmount: vat,
+    );
+    doc.addPage(
+      pw.Page(
+        pageFormat: PdfPageFormat.roll80,
+        margin: const pw.EdgeInsets.all(8),
+        build: (ctx) => pw.Column(
+          crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+          children: [
+            pw.Center(
+              child: pw.Text(
+                companyName.isEmpty ? 'Bayan Pro POS' : companyName,
+                style: pw.TextStyle(fontSize: 13, fontWeight: pw.FontWeight.bold),
+              ),
+            ),
+            if (taxId.isNotEmpty)
+              pw.Center(child: pw.Text('VAT: $taxId', style: const pw.TextStyle(fontSize: 8))),
+            pw.Center(child: pw.Text('Receipt $invoiceNo', style: const pw.TextStyle(fontSize: 9))),
+            pw.Text('Customer: $customerName', style: const pw.TextStyle(fontSize: 8)),
+            pw.Divider(),
+            for (final l in lines)
+              pw.Row(
+                mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+                children: [
+                  pw.Expanded(
+                    child: pw.Text('${l.$1} x${l.$2.toStringAsFixed(l.$2 == l.$2.roundToDouble() ? 0 : 2)}',
+                        style: const pw.TextStyle(fontSize: 8)),
+                  ),
+                  pw.Text((l.$2 * l.$3).toStringAsFixed(2), style: const pw.TextStyle(fontSize: 8)),
+                ],
+              ),
+            pw.Divider(),
+            pw.Row(
+              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+              children: [
+                pw.Text('VAT:', style: const pw.TextStyle(fontSize: 9)),
+                pw.Text('${vat.toStringAsFixed(2)} $currency', style: const pw.TextStyle(fontSize: 9)),
+              ],
+            ),
+            pw.Row(
+              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+              children: [
+                pw.Text('TOTAL:', style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold)),
+                pw.Text(
+                  '${total.toStringAsFixed(2)} $currency',
+                  style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold),
+                ),
+              ],
+            ),
+            pw.SizedBox(height: 8),
+            pw.Center(
+              child: pw.BarcodeWidget(
+                barcode: pw.Barcode.qrCode(),
+                data: qrData,
+                width: 72,
+                height: 72,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    await Printing.layoutPdf(onLayout: (_) async => doc.save());
+  }
+
+  Future<void> _checkout(
+    List<InventoryItem> items,
+    List<Party> customers,
+    SettingsState settings, {
+    required bool printReceipt,
+  }) async {
+    final isAr = settings.isAr;
+    if (!RolePermissions.canPost(ref.read(activeUserProvider).role)) {
+      showBayanSnack(
+        context,
+        isAr ? 'دورك الحالي للقراءة فقط لا يسمح بالبيع والترحيل' : 'Read-only role cannot complete POS sales',
+      );
+      return;
+    }
+    if (_cartQty.isEmpty || _busy) return;
+    setState(() => _busy = true);
+    try {
+      final selectedLines = <List<dynamic>>[];
+      final selectedIds = <int?>[];
+      final receiptLines = <(String, double, double)>[];
+      for (final entry in _cartQty.entries) {
+        final item = items.where((i) => i.id == entry.key).firstOrNull;
+        if (item == null || entry.value <= 0) continue;
+        selectedLines.add([item.name, entry.value, item.salePrice]);
+        selectedIds.add(item.id);
+        receiptLines.add((item.name, entry.value, item.salePrice));
+      }
+      if (selectedLines.isEmpty) return;
+
+      final discVal = (double.tryParse(_discCtrl.text.trim()) ?? 0.0).clamp(0.0, 100.0);
+      final party = customers.where((c) => c.id == _partyId).firstOrNull;
+      final customerName = party?.name ?? (isAr ? 'عميل نقدي (POS)' : 'Walk-in Customer');
+
+      final calc = calcInvoice(
+        selectedLines,
+        discVal: discVal,
+        discMode: '%',
+        taxRate: settings.taxRate,
+      );
+
+      final err = await ref.read(invoicesProvider.notifier).add(
+            partyId: party?.id,
+            customer: customerName,
+            docType: 'sale',
+            payMode: _payMode,
+            items: selectedLines,
+            itemIds: selectedIds,
+            discVal: discVal,
+            discMode: '%',
+            taxRate: settings.taxRate,
+            autoPost: true,
+          );
+      if (!mounted) return;
+      if (err != null) {
+        showBayanSnack(context, err);
+        return;
+      }
+
+      final invNo = 'POS-${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}';
+      setState(() {
+        _cartQty.clear();
+        _discCtrl.text = '0';
+      });
+      showBayanSnack(
+        context,
+        isAr ? 'تم إتمام البيع وترحيل القيد والمخزون' : 'Sale completed & posted to GL/Inventory',
+        icon: Icons.check_circle_outline,
+      );
+
+      if (printReceipt) {
+        await _printThermalReceipt(
+          companyName: settings.companyName,
+          taxId: settings.companyTaxId,
+          currency: settings.cur,
+          customerName: customerName,
+          lines: receiptLines,
+          total: calc['total'] ?? 0.0,
+          vat: calc['tax'] ?? 0.0,
+          invoiceNo: invNo,
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = ref.watch(settingsProvider);
+    final isAr = settings.isAr;
+    final items = ref.watch(inventoryItemsProvider);
+    final customers = ref.watch(partiesProvider).where((p) => p.kind == 'customer').toList();
+    final q = _searchCtrl.text.trim().toLowerCase();
+    final filtered = q.isEmpty
+        ? items
+        : items
+            .where((i) => i.name.toLowerCase().contains(q) || i.sku.toLowerCase().contains(q))
+            .toList();
+
+    final cartLines = <List<dynamic>>[];
+    for (final e in _cartQty.entries) {
+      final item = items.where((i) => i.id == e.key).firstOrNull;
+      if (item != null && e.value > 0) {
+        cartLines.add([item.name, e.value, item.salePrice]);
+      }
+    }
+    final discVal = (double.tryParse(_discCtrl.text.trim()) ?? 0.0).clamp(0.0, 100.0);
+    final calc = calcInvoice(
+      cartLines,
+      discVal: discVal,
+      discMode: '%',
+      taxRate: settings.taxRate,
+    );
+    final total = calc['total'] ?? 0.0;
+    final cs = Theme.of(context).colorScheme;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(isAr ? 'نقطة البيع السريعة (POS)' : 'Quick POS & Barcode'),
+      ),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 6),
+            child: Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _searchCtrl,
+                    decoration: InputDecoration(
+                      prefixIcon: const Icon(Icons.qr_code_scanner),
+                      hintText: isAr ? 'امسح الباركود (SKU) أو ابحث عن صنف...' : 'Scan barcode (SKU) or search item...',
+                      isDense: true,
+                      suffixIcon: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (_searchCtrl.text.isNotEmpty)
+                            IconButton(
+                              tooltip: isAr ? 'مسح' : 'Clear',
+                              icon: const Icon(Icons.clear, size: 18),
+                              onPressed: () {
+                                _searchCtrl.clear();
+                                setState(() {});
+                              },
+                            ),
+                          IconButton(
+                            tooltip: isAr ? 'مسح بالكاميرا' : 'Scan with Camera',
+                            icon: const Icon(Icons.camera_alt_outlined),
+                            onPressed: () => _openCameraScanner(items, isAr),
+                          ),
+                        ],
+                      ),
+                    ),
+                    onChanged: (_) => setState(() {}),
+                    onSubmitted: (v) => _addByBarcodeOrQuery(v, items, isAr),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                DropdownButton<String>(
+                  value: _payMode,
+                  items: [
+                    DropdownMenuItem(value: 'cash', child: Text(isAr ? 'نقدي' : 'Cash')),
+                    DropdownMenuItem(value: 'bank', child: Text(isAr ? 'بنك' : 'Bank')),
+                    DropdownMenuItem(value: 'credit', child: Text(isAr ? 'آجل' : 'Credit')),
+                  ],
+                  onChanged: (v) {
+                    if (v != null) setState(() => _payMode = v);
+                  },
+                ),
+              ],
+            ),
+          ),
+          if (customers.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: DropdownButtonFormField<int?>(
+                      value: customers.any((c) => c.id == _partyId) ? _partyId : null,
+                      isDense: true,
+                      decoration: InputDecoration(
+                        labelText: isAr ? 'العميل (اختياري)' : 'Customer (optional)',
+                      ),
+                      items: [
+                        DropdownMenuItem<int?>(
+                          value: null,
+                          child: Text(isAr ? 'عميل نقدي (مباشر)' : 'Walk-in Customer'),
+                        ),
+                        for (final c in customers)
+                          DropdownMenuItem<int?>(value: c.id, child: Text(c.name)),
+                      ],
+                      onChanged: (v) => setState(() => _partyId = v),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  SizedBox(
+                    width: 90,
+                    child: TextField(
+                      controller: _discCtrl,
+                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                      decoration: InputDecoration(labelText: isAr ? 'خصم %' : 'Disc %', isDense: true),
+                      onChanged: (_) => setState(() {}),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          const SizedBox(height: 6),
+          Expanded(
+            child: filtered.isEmpty
+                ? EmptyState(
+                    icon: Icons.point_of_sale_outlined,
+                    title: isAr ? 'لا توجد أصناف في المخزون' : 'No inventory items yet',
+                    message: isAr
+                        ? 'أضف أصنافاً من إدارة المخزون الفعلي لتظهر هنا للبيع السريع.'
+                        : 'Add items in Perpetual Inventory to sell them here.',
+                  )
+                : GridView.builder(
+                    padding: const EdgeInsets.all(12),
+                    gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                      maxCrossAxisExtent: 200,
+                      mainAxisSpacing: 10,
+                      crossAxisSpacing: 10,
+                      childAspectRatio: 1.15,
+                    ),
+                    itemCount: filtered.length,
+                    itemBuilder: (_, i) {
+                      final item = filtered[i];
+                      final qtyInCart = _cartQty[item.id] ?? 0;
+                      return Card(
+                        elevation: qtyInCart > 0 ? 3 : 0,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          side: BorderSide(
+                            color: qtyInCart > 0 ? cs.primary : cs.onSurface.withValues(alpha: 0.1),
+                            width: qtyInCart > 0 ? 1.8 : 1,
+                          ),
+                        ),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(16),
+                          onTap: () => setState(() => _cartQty[item.id] = qtyInCart + 1),
+                          onLongPress: qtyInCart > 0
+                              ? () => setState(() {
+                                    if (qtyInCart <= 1) {
+                                      _cartQty.remove(item.id);
+                                    } else {
+                                      _cartQty[item.id] = qtyInCart - 1;
+                                    }
+                                  })
+                              : null,
+                          child: Padding(
+                            padding: const EdgeInsets.all(10),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    if (item.sku.isNotEmpty)
+                                      Flexible(
+                                        child: Text(
+                                          item.sku,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(fontSize: 10, color: Theme.of(context).hintColor),
+                                        ),
+                                      ),
+                                    if (qtyInCart > 0)
+                                      CircleAvatar(
+                                        radius: 12,
+                                        backgroundColor: cs.primary,
+                                        child: Text(
+                                          '${qtyInCart.toInt()}',
+                                          style: TextStyle(fontSize: 11, color: cs.onPrimary, fontWeight: FontWeight.bold),
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                                Text(
+                                  item.name,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+                                ),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(
+                                      money(item.salePrice, cur: settings.cur),
+                                      style: TextStyle(fontWeight: FontWeight.w800, color: cs.primary),
+                                    ),
+                                    Text(
+                                      '${item.qtyOnHand}',
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        color: item.isLowStock ? cs.error : Theme.of(context).hintColor,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+          ),
+          Container(
+            padding: const EdgeInsets.fromLTRB(14, 10, 14, 14),
+            decoration: BoxDecoration(
+              color: cs.surface,
+              border: Border(top: BorderSide(color: cs.onSurface.withValues(alpha: 0.1))),
+            ),
+            child: SafeArea(
+              top: false,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          isAr ? 'الإجمالي شامل الضريبة' : 'Total incl. VAT',
+                          style: TextStyle(fontSize: 11, color: Theme.of(context).hintColor),
+                        ),
+                        Text(
+                          money(total, cur: settings.cur),
+                          style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: cs.primary),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (_cartQty.isNotEmpty)
+                    IconButton(
+                      tooltip: isAr ? 'إفراغ السلة' : 'Clear Cart',
+                      icon: const Icon(Icons.delete_outline),
+                      onPressed: () => setState(() => _cartQty.clear()),
+                    ),
+                  OutlinedButton.icon(
+                    onPressed: _cartQty.isEmpty || _busy
+                        ? null
+                        : () => _checkout(items, customers, settings, printReceipt: false),
+                    icon: const Icon(Icons.check, size: 18),
+                    label: Text(isAr ? 'بيع' : 'Sell'),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton.icon(
+                    onPressed: _cartQty.isEmpty || _busy
+                        ? null
+                        : () => _checkout(items, customers, settings, printReceipt: true),
+                    icon: const Icon(Icons.print_outlined, size: 18),
+                    label: Text(isAr ? 'بيع وطباعة' : 'Sell & Print'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PosBarcodeScannerSheet extends StatefulWidget {
+  const _PosBarcodeScannerSheet({
+    required this.isAr,
+    required this.onCodeDetected,
+  });
+
+  final bool isAr;
+  final bool Function(String code) onCodeDetected;
+
+  @override
+  State<_PosBarcodeScannerSheet> createState() => _PosBarcodeScannerSheetState();
+}
+
+class _PosBarcodeScannerSheetState extends State<_PosBarcodeScannerSheet> {
+  late final MobileScannerController _controller;
+  bool _continuous = false;
+  bool _torchOn = false;
+  String? _lastCode;
+  DateTime _lastScanAt = DateTime.fromMillisecondsSinceEpoch(0);
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = MobileScannerController(
+      detectionSpeed: DetectionSpeed.normal,
+      facing: CameraFacing.back,
+    );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _handleCapture(BarcodeCapture capture) {
+    final now = DateTime.now();
+    for (final barcode in capture.barcodes) {
+      final raw = barcode.rawValue?.trim() ?? '';
+      if (raw.isEmpty) continue;
+      if (_lastCode == raw && now.difference(_lastScanAt).inMilliseconds < 1400) {
+        continue;
+      }
+      _lastCode = raw;
+      _lastScanAt = now;
+      final matched = widget.onCodeDetected(raw);
+      if (mounted) {
+        setState(() {});
+      }
+      if (!_continuous && matched && mounted) {
+        Navigator.of(context).pop();
+      }
+      break;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isAr = widget.isAr;
+    return SizedBox(
+      height: MediaQuery.of(context).size.height * 0.78,
+      child: Column(
+        children: [
+          Container(
+            color: Colors.black87,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Row(
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.close, color: Colors.white),
+                  onPressed: () => Navigator.of(context).pop(),
+                ),
+                Expanded(
+                  child: Text(
+                    isAr ? 'ماسح الباركود بالكاميرا' : 'Camera Barcode Scanner',
+                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                  ),
+                ),
+                IconButton(
+                  tooltip: isAr ? 'الفلاش' : 'Torch',
+                  icon: Icon(_torchOn ? Icons.flash_on : Icons.flash_off, color: Colors.white),
+                  onPressed: () async {
+                    await _controller.toggleTorch();
+                    if (mounted) setState(() => _torchOn = !_torchOn);
+                  },
+                ),
+                IconButton(
+                  tooltip: isAr ? 'تبديل الكاميرا' : 'Switch Camera',
+                  icon: const Icon(Icons.cameraswitch_outlined, color: Colors.white),
+                  onPressed: () => _controller.switchCamera(),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                MobileScanner(
+                  controller: _controller,
+                  onDetect: _handleCapture,
+                  errorBuilder: (ctx, error, child) => Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Text(
+                        isAr
+                            ? 'تعذّر تشغيل الكاميرا. تأكد من منح صلاحية الكاميرا للتطبيق.'
+                            : 'Unable to start camera. Please grant camera permission.',
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: Colors.white70),
+                      ),
+                    ),
+                  ),
+                ),
+                Center(
+                  child: Container(
+                    width: 250,
+                    height: 160,
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.greenAccent, width: 2.5),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  left: 16,
+                  right: 16,
+                  bottom: 16,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withOpacity(0.72),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            _lastCode == null
+                                ? (isAr ? 'وجّه الكاميرا نحو باركود الصنف (SKU)' : 'Point camera at item barcode (SKU)')
+                                : (isAr ? 'آخر مسح: $_lastCode' : 'Last scan: $_lastCode'),
+                            style: const TextStyle(color: Colors.white, fontSize: 13),
+                          ),
+                        ),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              isAr ? 'مسح متواصل' : 'Continuous',
+                              style: const TextStyle(color: Colors.white70, fontSize: 12),
+                            ),
+                            Switch(
+                              value: _continuous,
+                              onChanged: (v) => setState(() => _continuous = v),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

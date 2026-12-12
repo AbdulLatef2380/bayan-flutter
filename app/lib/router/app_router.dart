@@ -1,17 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../providers/app_providers.dart';
 import '../screens/books_screen.dart';
 import '../screens/business_screen.dart';
+import '../screens/command_palette_and_help.dart';
 import '../screens/calculator_screen.dart';
 import '../screens/fx_rates_screen.dart';
 import '../screens/exports_hub_screen.dart';
 import '../screens/onboarding_screen.dart';
+import '../screens/inventory_manager_screen.dart';
+import '../screens/parties_screen.dart';
+import '../screens/pos_screen.dart';
+import '../screens/assets_and_budgets_screen.dart';
+import '../screens/bank_reconcile_screen.dart';
+import '../screens/dashboard_screen.dart';
+import '../screens/payroll_screen.dart';
+import '../screens/governance_screen.dart';
+import '../screens/tax_returns_screen.dart';
+import '../screens/vouchers_screen.dart';
 import '../screens/receipt_scanner_screen.dart';
 import '../screens/settings_screen.dart';
+import '../screens/smart_ai_screen.dart';
 import '../screens/tools_screen.dart';
+import '../widgets/bayan_nav.dart';
 
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -67,6 +81,30 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     builder: (context, state) => const FinancialStatementsScreen(),
                   ),
                   GoRoute(
+                    path: 'stock',
+                    builder: (context, state) => const InventoryManagerScreen(),
+                  ),
+                  GoRoute(
+                    path: 'periods',
+                    builder: (context, state) => const FiscalPeriodsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'audit',
+                    builder: (context, state) => const AuditAndUsersScreen(),
+                  ),
+                  GoRoute(
+                    path: 'assets',
+                    builder: (context, state) => const FixedAssetsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'budgets',
+                    builder: (context, state) => const BudgetsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'recurring',
+                    builder: (context, state) => const RecurringEntriesScreen(),
+                  ),
+                  GoRoute(
                     path: 'inventory',
                     builder: (context, state) => const InventoryScreen(),
                   ),
@@ -101,6 +139,34 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                     builder: (context, state) => const InvoiceScreen(),
                   ),
                   GoRoute(
+                    path: 'pos',
+                    builder: (context, state) => const PosScreen(),
+                  ),
+                  GoRoute(
+                    path: 'vouchers',
+                    builder: (context, state) => const VouchersScreen(),
+                  ),
+                  GoRoute(
+                    path: 'bank-reconcile',
+                    builder: (context, state) => const BankReconciliationScreen(),
+                  ),
+                  GoRoute(
+                    path: 'tax-returns',
+                    builder: (context, state) => const TaxReturnsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'payroll',
+                    builder: (context, state) => const PayrollScreen(),
+                  ),
+                  GoRoute(
+                    path: 'dashboard',
+                    builder: (context, state) => const DashboardScreen(),
+                  ),
+                  GoRoute(
+                    path: 'ai',
+                    builder: (context, state) => const SmartAiScreen(),
+                  ),
+                  GoRoute(
                     path: 'debts',
                     builder: (context, state) => const DebtsScreen(),
                   ),
@@ -115,6 +181,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'receipts',
                     builder: (context, state) => const ReceiptScannerScreen(),
+                  ),
+                  GoRoute(
+                    path: 'parties',
+                    builder: (context, state) => const PartiesScreen(),
+                    routes: [
+                      GoRoute(
+                        path: ':partyId',
+                        builder: (context, state) => PartyDetailScreen(
+                          partyId: int.tryParse(state.pathParameters['partyId'] ?? '') ?? 0,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -134,47 +212,136 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   );
 });
 
-class _MainShell extends ConsumerWidget {
+class _MainShell extends ConsumerStatefulWidget {
   final StatefulNavigationShell navigationShell;
 
   const _MainShell({required this.navigationShell});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_MainShell> createState() => _MainShellState();
+}
+
+class _MainShellState extends ConsumerState<_MainShell> {
+  @override
+  void initState() {
+    super.initState();
+    HardwareKeyboard.instance.addHandler(_onKey);
+  }
+
+  @override
+  void dispose() {
+    HardwareKeyboard.instance.removeHandler(_onKey);
+    super.dispose();
+  }
+
+  void _goBranch(int idx) {
+    widget.navigationShell.goBranch(
+      idx,
+      initialLocation: idx == widget.navigationShell.currentIndex,
+    );
+  }
+
+  /// Global desktop/web shortcuts. They only fire while the main shell is the
+  /// current route (not while Settings or another full-screen page is open).
+  bool _onKey(KeyEvent event) {
+    if (event is! KeyDownEvent || !mounted) return false;
+    final route = ModalRoute.of(context);
+    if (route != null && !route.isCurrent) return false;
+
+    final kb = HardwareKeyboard.instance;
+    final ctrl = kb.isControlPressed || kb.isMetaPressed;
+    final key = event.logicalKey;
+
+    if (ctrl && key == LogicalKeyboardKey.keyK) {
+      showCommandPalette(context, ref);
+      return true;
+    }
+    if (ctrl) {
+      final branch = <LogicalKeyboardKey, int>{
+        LogicalKeyboardKey.digit1: 0,
+        LogicalKeyboardKey.digit2: 1,
+        LogicalKeyboardKey.digit3: 2,
+        LogicalKeyboardKey.digit4: 3,
+      }[key];
+      if (branch != null) {
+        _goBranch(branch);
+        return true;
+      }
+      if (key == LogicalKeyboardKey.comma) {
+        context.push('/settings');
+        return true;
+      }
+      if (key == LogicalKeyboardKey.slash) {
+        showHelpSheet(context, ref);
+        return true;
+      }
+    }
+    if (key == LogicalKeyboardKey.f1) {
+      showHelpSheet(context, ref);
+      return true;
+    }
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final isAr = ref.watch(settingsProvider).isAr;
+    final shell = widget.navigationShell;
+
+    final items = <BayanNavItem>[
+      BayanNavItem(
+        icon: Icons.calculate_outlined,
+        selectedIcon: Icons.calculate,
+        label: isAr ? 'الحاسبة' : 'Calculator',
+      ),
+      BayanNavItem(
+        icon: Icons.menu_book_outlined,
+        selectedIcon: Icons.menu_book,
+        label: isAr ? 'الدفاتر' : 'Books',
+      ),
+      BayanNavItem(
+        icon: Icons.grid_view_outlined,
+        selectedIcon: Icons.grid_view_rounded,
+        label: isAr ? 'الأدوات' : 'Tools',
+      ),
+      BayanNavItem(
+        icon: Icons.business_center_outlined,
+        selectedIcon: Icons.business_center,
+        label: isAr ? 'الأعمال' : 'Business',
+      ),
+    ];
+
+    final width = MediaQuery.sizeOf(context).width;
+    final wide = width >= 840;
+
+    if (wide) {
+      return Scaffold(
+        body: Row(
+          children: [
+            BayanSideRail(
+              items: items,
+              index: shell.currentIndex,
+              onSelect: _goBranch,
+              extended: width >= 1180,
+              title: isAr ? 'بيان برو' : 'Bayan Pro',
+              searchLabel: isAr ? 'بحث وأوامر' : 'Search & commands',
+              settingsLabel: isAr ? 'الإعدادات' : 'Settings',
+              onSearch: () => showCommandPalette(context, ref),
+              onSettings: () => context.push('/settings'),
+            ),
+            const VerticalDivider(width: 1, thickness: 1),
+            Expanded(child: shell),
+          ],
+        ),
+      );
+    }
 
     return Scaffold(
-      body: navigationShell,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: navigationShell.currentIndex,
-        onDestinationSelected: (idx) {
-          navigationShell.goBranch(
-            idx,
-            initialLocation: idx == navigationShell.currentIndex,
-          );
-        },
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.calculate_outlined),
-            selectedIcon: const Icon(Icons.calculate),
-            label: isAr ? 'الحاسبة' : 'Calculator',
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.menu_book_outlined),
-            selectedIcon: const Icon(Icons.menu_book),
-            label: isAr ? 'الدفاتر' : 'Books',
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.grid_view_outlined),
-            selectedIcon: const Icon(Icons.grid_view_rounded),
-            label: isAr ? 'الأدوات' : 'Tools',
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.business_center_outlined),
-            selectedIcon: const Icon(Icons.business_center),
-            label: isAr ? 'الأعمال' : 'Business',
-          ),
-        ],
+      body: shell,
+      bottomNavigationBar: BayanBottomBar(
+        items: items,
+        index: shell.currentIndex,
+        onSelect: _goBranch,
       ),
     );
   }

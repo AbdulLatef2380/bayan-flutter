@@ -84,6 +84,9 @@ class DebtsSummary {
     required this.net,
     required this.parties,
   });
+
+  double get receivable => totalReceivable;
+  double get payable => totalPayable;
 }
 
 DebtsSummary calcDebtsSummary(List<Map<String, dynamic>> debts) {
@@ -274,7 +277,7 @@ Map<String, dynamic> analyzeBankNotice(
     'outgoing',
   ];
   var inScore = inKw.where((k) => low.contains(k)).length;
-  var outScore = outKw.where((k) => low.contains(k)).length;
+  final outScore = outKw.where((k) => low.contains(k)).length;
   if (low.contains('من:') && low.contains('إلى حسابك')) {
     inScore += 2;
   }

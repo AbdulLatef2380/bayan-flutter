@@ -37,7 +37,12 @@ void main() {
       final s = c['s'] as String;
       test('parse[$i]: "$s"', () {
         if (c['ok'] == true) {
-          expect(parseNum(s), closeTo((c['out'] as num).toDouble(), 1e-12));
+          final out = c['out'];
+          if (out == null) {
+            expect(parseNum(s), isNull);
+          } else {
+            expect(parseNum(s), closeTo((out as num).toDouble(), 1e-12));
+          }
         } else {
           expect(() => parseNum(s), throwsCalcError(CalcError.invalid));
         }

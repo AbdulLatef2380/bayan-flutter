@@ -10,6 +10,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../data/app_database.dart';
 import '../data/bayan_pro_importer.dart';
+import 'sync_backup_service.dart';
 
 class BayanImportBackupService {
   static Future<Directory> getAutoBackupDir() async {
@@ -21,11 +22,15 @@ class BayanImportBackupService {
     return dir;
   }
 
-  static Future<File> saveAutoBackup(AppDatabase db) async {
-    final dir = await getAutoBackupDir();
+  static Future<File> saveAutoBackup(AppDatabase db, {String companyId = 'default'}) async {
+    final pass = await SyncBackupService.getOrCreateDeviceBackupKey(db);
     final jsonStr = await BayanProImporter.exportJson(db);
-    final file = File(p.join(dir.path, 'auto_backup.json'));
-    await file.writeAsString(jsonStr, flush: true);
+    final file = await SyncBackupService.writeEncryptedBackup(
+      companyId: companyId,
+      plainJson: jsonStr,
+      password: pass,
+      isAuto: true,
+    );
     await db.setSetting('last_auto_backup', DateTime.now().toIso8601String());
     return file;
   }

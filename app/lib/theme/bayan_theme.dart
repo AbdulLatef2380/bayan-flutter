@@ -66,6 +66,26 @@ const List<BayanThemePreset> bayansThemes = [
     secondary: Color(0xFFFB923C),
   ),
   BayanThemePreset(
+    id: 'royal',
+    nameEn: 'Royal',
+    nameAr: 'ملكي',
+    bg: Color(0xFF0E0A1A),
+    surface: Color(0xFF171127),
+    card: Color(0xFF211A38),
+    primary: Color(0xFFA78BFA),
+    secondary: Color(0xFFF472B6),
+  ),
+  BayanThemePreset(
+    id: 'sunset',
+    nameEn: 'Sunset',
+    nameAr: 'غروب',
+    bg: Color(0xFF150E0C),
+    surface: Color(0xFF211613),
+    card: Color(0xFF2E1D18),
+    primary: Color(0xFFFB923C),
+    secondary: Color(0xFFF43F5E),
+  ),
+  BayanThemePreset(
     id: 'sand',
     nameEn: 'Sand (Light)',
     nameAr: 'رملي (فاتح)',
@@ -88,6 +108,8 @@ class BayanTheme {
 
   static ThemeData fromPreset(BayanThemePreset preset) {
     final isDark = preset.brightness == Brightness.dark;
+    final onSurface = isDark ? const Color(0xFFF3F4F6) : const Color(0xFF111827);
+    final hairline = (isDark ? Colors.white : Colors.black).withValues(alpha: 0.08);
     final scheme = ColorScheme(
       brightness: preset.brightness,
       primary: preset.primary,
@@ -97,40 +119,153 @@ class BayanTheme {
       error: isDark ? const Color(0xFFF87171) : const Color(0xFFDC2626),
       onError: Colors.white,
       surface: preset.surface,
-      onSurface: isDark ? const Color(0xFFF3F4F6) : const Color(0xFF111827),
+      onSurface: onSurface,
+    );
+
+    final roundedShape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(14),
     );
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
       scaffoldBackgroundColor: preset.bg,
+      visualDensity: VisualDensity.standard,
+      textTheme: const TextTheme(
+        headlineLarge: TextStyle(fontWeight: FontWeight.w800),
+        headlineMedium: TextStyle(fontWeight: FontWeight.w800),
+        headlineSmall: TextStyle(fontWeight: FontWeight.w700),
+        titleLarge: TextStyle(fontWeight: FontWeight.w700),
+        titleMedium: TextStyle(fontWeight: FontWeight.w600),
+        titleSmall: TextStyle(fontWeight: FontWeight.w600),
+        labelLarge: TextStyle(fontWeight: FontWeight.w600),
+      ),
       cardTheme: CardThemeData(
         color: preset.card,
         elevation: 0,
+        clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(14),
-          side: BorderSide(
-            color: (isDark ? Colors.white : Colors.black).withOpacity(0.08),
-          ),
+          borderRadius: BorderRadius.circular(18),
+          side: BorderSide(color: hairline),
         ),
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: preset.bg,
         surfaceTintColor: Colors.transparent,
+        scrolledUnderElevation: 0,
         centerTitle: false,
+        titleTextStyle: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w800,
+          color: onSurface,
+        ),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: preset.surface,
-        indicatorColor: preset.primary.withOpacity(0.20),
+        indicatorColor: preset.primary.withValues(alpha: 0.22),
+        height: 68,
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => TextStyle(
+            fontSize: 12,
+            fontWeight: states.contains(WidgetState.selected)
+                ? FontWeight.w700
+                : FontWeight.w500,
+          ),
+        ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: preset.surface,
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(14),
           borderSide: BorderSide(
-            color: (isDark ? Colors.white : Colors.black).withOpacity(0.12),
+            color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.12),
           ),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(
+            color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.12),
+          ),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: BorderSide(color: preset.primary, width: 1.6),
+        ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(64, 48),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          shape: roundedShape,
+          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(64, 48),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          shape: roundedShape,
+          side: BorderSide(color: preset.primary.withValues(alpha: 0.45)),
+          textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          shape: roundedShape,
+          textStyle: const TextStyle(fontWeight: FontWeight.w700),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(999),
+        ),
+        side: BorderSide(color: hairline),
+        selectedColor: preset.primary.withValues(alpha: 0.22),
+        labelStyle: const TextStyle(fontWeight: FontWeight.w600),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          shape: WidgetStatePropertyAll(
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          ),
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.selected)
+                ? preset.primary.withValues(alpha: 0.22)
+                : Colors.transparent,
+          ),
+        ),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: isDark ? const Color(0xFF2B303B) : const Color(0xFF1F2937),
+        contentTextStyle: const TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.w600,
+        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: preset.surface,
+        surfaceTintColor: Colors.transparent,
+        showDragHandle: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+        ),
+      ),
+      listTileTheme: ListTileThemeData(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+      ),
+      dividerTheme: DividerThemeData(color: hairline, space: 1),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: preset.primary,
+        foregroundColor: isDark ? Colors.black : Colors.white,
+        elevation: 3,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        extendedTextStyle: const TextStyle(
+          fontSize: 15,
+          fontWeight: FontWeight.w800,
         ),
       ),
     );

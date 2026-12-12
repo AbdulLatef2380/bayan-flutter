@@ -28,6 +28,7 @@ const List<List<String>> defaultChart = [
   ['4010', 'Sales revenue', 'R'],
   ['4020', 'Sales returns', 'R'],
   ['4100', 'Other revenue', 'R'],
+  ['4150', 'FX gain', 'R'],
   ['5010', 'Cost of goods sold', 'X'],
   ['5100', 'Rent expense', 'X'],
   ['5110', 'Salaries expense', 'X'],
@@ -35,6 +36,7 @@ const List<List<String>> defaultChart = [
   ['5130', 'Depreciation expense', 'X'],
   ['5140', 'Advertising expense', 'X'],
   ['5150', 'Other expenses', 'X'],
+  ['5160', 'FX loss', 'X'],
 ];
 
 const List<List<String>> journalTemplates = [
@@ -67,14 +69,32 @@ class JournalLine {
   final String code;
   final Decimal debit;
   final Decimal credit;
+  final String costCenter;
+  final String currency;
+  final double fxRate;
+  final double foreignAmount;
 
   const JournalLine({
     required this.code,
     required this.debit,
     required this.credit,
+    this.costCenter = '',
+    this.currency = '',
+    this.fxRate = 1.0,
+    this.foreignAmount = 0.0,
   });
 
-  List<dynamic> toJson() => [code, debit.toDouble(), credit.toDouble()];
+  List<dynamic> toJson() => [
+        code,
+        debit.toDouble(),
+        credit.toDouble(),
+        if (costCenter.isNotEmpty || currency.isNotEmpty) ...[
+          costCenter,
+          currency,
+          fxRate,
+          foreignAmount,
+        ],
+      ];
 }
 
 class JournalEntry {
@@ -82,12 +102,18 @@ class JournalEntry {
   final String date;
   final String desc;
   final List<JournalLine> lines;
+  final String currency;
+  final double fxRate;
+  final bool isReversal;
 
   const JournalEntry({
     required this.id,
     required this.date,
     required this.desc,
     required this.lines,
+    this.currency = '',
+    this.fxRate = 1.0,
+    this.isReversal = false,
   });
 
   Map<String, dynamic> toJson() => {
@@ -95,6 +121,9 @@ class JournalEntry {
         'date': date,
         'desc': desc,
         'lines': lines.map((l) => l.toJson()).toList(),
+        if (currency.isNotEmpty) 'currency': currency,
+        if (fxRate != 1.0) 'fx_rate': fxRate,
+        if (isReversal) 'is_reversal': true,
       };
 }
 
@@ -124,6 +153,9 @@ class AccountingBooks {
                 .toList(),
         entries = entries ?? [],
         clock = clock ?? DateTime.now;
+
+  /// Convenience constructor retained for callers that want the standard chart.
+  factory AccountingBooks.withDefaults() => AccountingBooks();
 
   Account? accountByCode(String code) {
     for (final a in accounts) {
@@ -242,7 +274,37 @@ class AccountingBooks {
     );
   }
 
-  void postEntry(JournalEntry e) {
+  void postEntry({
+    JournalEntry? entry,
+    String? date,
+    String? desc,
+    List<JournalLine>? lines,
+  }) {
+    final e = entry ??
+        JournalEntry(
+          id: seq,
+          date: parseDate(date ?? clock().toIso8601String()),
+          desc: desc ?? '',
+          lines: lines ?? const [],
+        );
+    if (e.lines.isEmpty) {
+      throw const CalcException(
+          CalcError.invalid, 'Journal entry must have at least one line');
+    }
+    var dr = Decimal.zero;
+    var cr = Decimal.zero;
+    for (final l in e.lines) {
+      if (l.debit < Decimal.zero || l.credit < Decimal.zero) {
+        throw const CalcException(
+            CalcError.invalid, 'Debit/credit amounts cannot be negative');
+      }
+      dr += l.debit;
+      cr += l.credit;
+    }
+    if ((dr - cr).abs() >= Decimal.parse('0.005') || dr <= Decimal.zero) {
+      throw const CalcException(
+          CalcError.invalid, 'Journal entry is unbalanced or zero');
+    }
     entries.add(e);
     if (e.id >= seq) {
       seq = e.id + 1;

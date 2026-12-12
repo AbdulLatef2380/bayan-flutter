@@ -1,4 +1,6 @@
 import 'dart:convert';
+
+import 'package:bayan_core/bayan_core.dart';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
@@ -13,6 +15,7 @@ import '../screens/security_and_terms_screen.dart';
 import '../screens/command_palette_and_help.dart';
 import '../services/import_backup_service.dart';
 import '../services/app_icon_service.dart';
+import '../services/sync_backup_service.dart';
 import '../theme/bayan_theme.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -22,9 +25,28 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(settingsProvider);
     final notifier = ref.read(settingsProvider.notifier);
+    final companiesState = ref.watch(companiesProvider);
     final isAr = settings.isAr;
 
-    Widget sectionHeader(String title) => Padding(
+    final kAppearance = GlobalKey();
+    final kSecurity = GlobalKey();
+    final kSmart = GlobalKey();
+    final kBackup = GlobalKey();
+    final kCompany = GlobalKey();
+
+    void jumpTo(GlobalKey key) {
+      final ctx = key.currentContext;
+      if (ctx != null) {
+        Scrollable.ensureVisible(
+          ctx,
+          duration: const Duration(milliseconds: 320),
+          curve: Curves.easeOutCubic,
+        );
+      }
+    }
+
+    Widget sectionHeader(String title, {Key? key}) => Padding(
+          key: key,
           padding: const EdgeInsets.fromLTRB(16, 18, 16, 6),
           child: Text(
             title,
@@ -36,10 +58,59 @@ class SettingsScreen extends ConsumerWidget {
         );
 
     return Scaffold(
-      appBar: AppBar(title: Text(isAr ? 'الإعدادات والتخصيص' : 'Settings & Customization')),
+      appBar: AppBar(
+          title:
+              Text(isAr ? 'الإعدادات والتخصيص' : 'Settings & Customization')),
       body: ListView(
         children: [
-          sectionHeader(isAr ? 'المظهر والأيقونة' : 'Appearance & App Icon'),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.fromLTRB(14, 10, 14, 4),
+            child: Row(
+              children: [
+                ActionChip(
+                  avatar: const Icon(Icons.palette_outlined, size: 16),
+                  label: Text(isAr ? 'المظهر' : 'Theme'),
+                  onPressed: () => jumpTo(kAppearance),
+                ),
+                const SizedBox(width: 8),
+                ActionChip(
+                  avatar: const Icon(Icons.lock_outline, size: 16),
+                  label: Text(isAr ? 'الأمان' : 'Security'),
+                  onPressed: () => jumpTo(kSecurity),
+                ),
+                const SizedBox(width: 8),
+                ActionChip(
+                  avatar: const Icon(Icons.auto_awesome, size: 16),
+                  label: Text(isAr ? 'المعالجة الذكية' : 'Smart Engine'),
+                  onPressed: () => jumpTo(kSmart),
+                ),
+                const SizedBox(width: 8),
+                ActionChip(
+                  avatar: const Icon(Icons.backup_outlined, size: 16),
+                  label: Text(isAr ? 'النسخ الاحتياطي' : 'Backup'),
+                  onPressed: () => jumpTo(kBackup),
+                ),
+                const SizedBox(width: 8),
+                ActionChip(
+                  avatar: const Icon(Icons.apartment_outlined, size: 16),
+                  label: Text(isAr ? 'الشركات' : 'Companies'),
+                  onPressed: () => jumpTo(kCompany),
+                ),
+              ],
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.apartment_outlined),
+            title: Text(isAr
+                ? 'الشركة النشطة (تعدد الشركات)'
+                : 'Active Company (Multi-Company)'),
+            subtitle: Text(
+                '${companiesState.active.name} (${companiesState.companies.length})'),
+            onTap: () => jumpTo(kCompany),
+          ),
+          sectionHeader(isAr ? 'المظهر والأيقونة' : 'Appearance & App Icon',
+              key: kAppearance),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             child: Wrap(
@@ -55,7 +126,10 @@ class SettingsScreen extends ConsumerWidget {
                     final saved = await notifier.setTheme(t.id);
                     if (!saved && context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text(isAr ? 'تعذّر حفظ المظهر' : 'Could not save theme')),
+                        SnackBar(
+                            content: Text(isAr
+                                ? 'تعذّر حفظ المظهر'
+                                : 'Could not save theme')),
                       );
                     }
                   },
@@ -64,13 +138,17 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           SwitchListTile(
-            title: Text(isAr ? 'تتبع مظهر النظام تلقائياً' : 'Auto Light/Dark Theme'),
+            title: Text(
+                isAr ? 'تتبع مظهر النظام تلقائياً' : 'Auto Light/Dark Theme'),
             value: settings.themeAuto,
             onChanged: (value) async {
               final saved = await notifier.setThemeAuto(value);
               if (!saved && context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(isAr ? 'تعذّر حفظ إعداد المظهر التلقائي' : 'Could not save auto-theme setting')),
+                  SnackBar(
+                      content: Text(isAr
+                          ? 'تعذّر حفظ إعداد المظهر التلقائي'
+                          : 'Could not save auto-theme setting')),
                 );
               }
             },
@@ -80,9 +158,12 @@ class SettingsScreen extends ConsumerWidget {
             trailing: DropdownButton<String>(
               value: settings.fontScale,
               items: [
-                DropdownMenuItem(value: 'compact', child: Text(isAr ? 'مضغوط' : 'Compact')),
-                DropdownMenuItem(value: 'normal', child: Text(isAr ? 'عادي' : 'Normal')),
-                DropdownMenuItem(value: 'large', child: Text(isAr ? 'كبير' : 'Large')),
+                DropdownMenuItem(
+                    value: 'compact', child: Text(isAr ? 'مضغوط' : 'Compact')),
+                DropdownMenuItem(
+                    value: 'normal', child: Text(isAr ? 'عادي' : 'Normal')),
+                DropdownMenuItem(
+                    value: 'large', child: Text(isAr ? 'كبير' : 'Large')),
               ],
               onChanged: (v) {
                 if (v != null) notifier.setFontScale(v);
@@ -94,7 +175,9 @@ class SettingsScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(isAr ? 'أيقونة التطبيق (Android)' : 'App Launcher Icon (Android)'),
+                Text(isAr
+                    ? 'أيقونة التطبيق (Android)'
+                    : 'App Launcher Icon (Android)'),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 10,
@@ -129,7 +212,10 @@ class SettingsScreen extends ConsumerWidget {
                                 : Theme.of(context).dividerColor,
                           ),
                           color: selected
-                              ? Theme.of(context).colorScheme.primary.withOpacity(0.12)
+                              ? Theme.of(context)
+                                  .colorScheme
+                                  .primary
+                                  .withOpacity(0.12)
                               : null,
                         ),
                         child: Column(
@@ -151,7 +237,9 @@ class SettingsScreen extends ConsumerWidget {
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
                                 fontSize: 10.5,
-                                fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+                                fontWeight: selected
+                                    ? FontWeight.bold
+                                    : FontWeight.normal,
                               ),
                             ),
                           ],
@@ -174,9 +262,12 @@ class SettingsScreen extends ConsumerWidget {
           ListTile(
             title: Text(isAr ? 'اتجاه الواجهة' : 'Layout Direction'),
             trailing: DropdownButton<String>(
-              value: settings.dirMode,
+              value: const ['auto', 'rtl', 'ltr'].contains(settings.dirMode)
+                  ? settings.dirMode
+                  : 'auto',
               items: [
-                DropdownMenuItem(value: 'auto', child: Text(isAr ? 'تلقائي' : 'Auto')),
+                DropdownMenuItem(
+                    value: 'auto', child: Text(isAr ? 'تلقائي' : 'Auto')),
                 const DropdownMenuItem(value: 'rtl', child: Text('RTL')),
                 const DropdownMenuItem(value: 'ltr', child: Text('LTR')),
               ],
@@ -193,7 +284,9 @@ class SettingsScreen extends ConsumerWidget {
           ListTile(
             title: Text(isAr ? 'تنسيق التاريخ' : 'Date Format'),
             trailing: DropdownButton<String>(
-              value: settings.datefmt,
+              value: const ['iso', 'dmy', 'mdy'].contains(settings.datefmt)
+                  ? settings.datefmt
+                  : 'iso',
               items: const [
                 DropdownMenuItem(value: 'iso', child: Text('YYYY-MM-DD')),
                 DropdownMenuItem(value: 'dmy', child: Text('DD/MM/YYYY')),
@@ -209,19 +302,44 @@ class SettingsScreen extends ConsumerWidget {
           ListTile(
             title: Text(isAr ? 'العملة الافتراضية' : 'Default Currency'),
             trailing: DropdownButton<String>(
-              value: settings.cur,
-              items: ['SAR', 'SDG', 'EGP', 'USD', 'EUR', 'AED', 'KWD', 'QAR', 'GBP']
-                  .map((c) => DropdownMenuItem(value: c, child: Text(c)))
-                  .toList(),
+              value: const [
+                'SAR',
+                'SDG',
+                'EGP',
+                'USD',
+                'EUR',
+                'AED',
+                'KWD',
+                'QAR',
+                'GBP'
+              ].contains(settings.cur)
+                  ? settings.cur
+                  : 'SAR',
+              items: [
+                'SAR',
+                'SDG',
+                'EGP',
+                'USD',
+                'EUR',
+                'AED',
+                'KWD',
+                'QAR',
+                'GBP'
+              ].map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
               onChanged: (v) {
-                if (v != null) notifier.setCurrency(v);
+                if (v != null &&
+                    RolePermissions.canManageUsers(
+                        ref.read(activeUserProvider).role))
+                  notifier.setCurrency(v);
               },
             ),
           ),
           ListTile(
             title: Text(isAr ? 'دقة الحاسبة (الخانات)' : 'Precision (digits)'),
             trailing: DropdownButton<int>(
-              value: settings.prec,
+              value: const [6, 8, 10, 12, 15].contains(settings.prec)
+                  ? settings.prec
+                  : 12,
               items: [6, 8, 10, 12, 15]
                   .map((p) => DropdownMenuItem(value: p, child: Text('$p')))
                   .toList(),
@@ -233,7 +351,9 @@ class SettingsScreen extends ConsumerWidget {
           ListTile(
             title: Text(isAr ? 'وحدة الزوايا' : 'Angle Unit'),
             trailing: DropdownButton<String>(
-              value: settings.angle,
+              value: const ['DEG', 'RAD'].contains(settings.angle)
+                  ? settings.angle
+                  : 'DEG',
               items: ['DEG', 'RAD']
                   .map((a) => DropdownMenuItem(value: a, child: Text(a)))
                   .toList(),
@@ -243,29 +363,41 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           ListTile(
-            title: Text(isAr ? 'نسبة الضريبة الافتراضية %' : 'Default VAT / Tax %'),
+            title: Text(
+                isAr ? 'نسبة الضريبة الافتراضية %' : 'Default VAT / Tax %'),
             trailing: DropdownButton<double>(
-              value: [0.0, 5.0, 10.0, 15.0, 17.5, 20.0].contains(settings.taxRate)
-                  ? settings.taxRate
-                  : 15.0,
+              value:
+                  [0.0, 5.0, 10.0, 15.0, 17.5, 20.0].contains(settings.taxRate)
+                      ? settings.taxRate
+                      : 15.0,
               items: [0.0, 5.0, 10.0, 15.0, 17.5, 20.0]
                   .map((r) => DropdownMenuItem(value: r, child: Text('$r%')))
                   .toList(),
               onChanged: (v) {
-                if (v != null) notifier.setTaxRate(v);
+                if (v != null &&
+                    RolePermissions.canManageUsers(
+                        ref.read(activeUserProvider).role))
+                  notifier.setTaxRate(v);
               },
             ),
           ),
           ListTile(
-            title: Text(isAr ? 'بداية السنة المالية (الشهر)' : 'Fiscal Year Start Month'),
+            title: Text(isAr
+                ? 'بداية السنة المالية (الشهر)'
+                : 'Fiscal Year Start Month'),
             trailing: DropdownButton<int>(
-              value: settings.fiscalMonth,
+              value: (settings.fiscalMonth >= 1 && settings.fiscalMonth <= 12)
+                  ? settings.fiscalMonth
+                  : 1,
               items: List.generate(
                 12,
                 (i) => DropdownMenuItem(value: i + 1, child: Text('${i + 1}')),
               ),
               onChanged: (v) {
-                if (v != null) notifier.setFiscalMonth(v);
+                if (v != null &&
+                    RolePermissions.canManageUsers(
+                        ref.read(activeUserProvider).role))
+                  notifier.setFiscalMonth(v);
               },
             ),
           ),
@@ -279,6 +411,43 @@ class SettingsScreen extends ConsumerWidget {
             ),
             onTap: () => _showCompanyDialog(context, ref, settings, isAr),
           ),
+          ListTile(
+            leading: const Icon(Icons.apartment_outlined),
+            title: Text(isAr
+                ? 'الشركة النشطة (تعدد الشركات)'
+                : 'Active Company (Multi-Company)'),
+            subtitle: Text(
+                '${companiesState.active.name} (${companiesState.companies.length})'),
+            trailing: DropdownButton<String>(
+              value: companiesState.companies
+                      .any((c) => c.id == companiesState.active.id)
+                  ? companiesState.active.id
+                  : companiesState.companies.first.id,
+              items: companiesState.companies
+                  .map(
+                      (c) => DropdownMenuItem(value: c.id, child: Text(c.name)))
+                  .toList(),
+              onChanged: (id) async {
+                if (id == null || id == companiesState.active.id) return;
+                await ref.read(companiesProvider.notifier).switchCompany(id);
+                await _reloadAll(ref);
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                        content: Text(isAr
+                            ? 'تم التبديل إلى الشركة المحددة'
+                            : 'Switched company')),
+                  );
+                }
+              },
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.add_business_outlined),
+            title: Text(
+                isAr ? 'إضافة شركة جديدة مستقلة' : 'Add New Isolated Company'),
+            onTap: () => _showAddCompanyDialog(context, ref, isAr),
+          ),
           const Divider(),
           sectionHeader(isAr ? 'الأمان وشروط الاستخدام' : 'Security & Terms'),
           ListTile(
@@ -289,7 +458,8 @@ class SettingsScreen extends ConsumerWidget {
                   ? (isAr ? 'مفعّل' : 'Enabled')
                   : (isAr ? 'معطّل' : 'Disabled'),
             ),
-            onTap: () => _showPinDialog(context, ref, settings.pinEnabled, isAr),
+            onTap: () =>
+                _showPinDialog(context, ref, settings.pinEnabled, isAr),
           ),
           if (settings.pinEnabled)
             ListTile(
@@ -297,27 +467,406 @@ class SettingsScreen extends ConsumerWidget {
               title: Text(isAr ? 'قفل التطبيق الآن' : 'Lock App Now'),
               onTap: () => notifier.lockApp(),
             ),
+          if (settings.pinEnabled)
+            SwitchListTile(
+              secondary: const Icon(Icons.fingerprint),
+              title: Text(
+                  isAr ? 'فتح القفل بالبصمة / Face ID' : 'Biometric Unlock'),
+              subtitle: Text(isAr
+                  ? 'استخدام بصمة الجهاز بجانب PIN'
+                  : 'Use device biometrics with PIN fallback'),
+              value: settings.biometricEnabled,
+              onChanged: (v) {
+                if (RolePermissions.canManageUsers(
+                    ref.read(activeUserProvider).role))
+                  notifier.setBiometric(v);
+              },
+            ),
           ListTile(
             leading: const Icon(Icons.gavel_outlined),
-            title: Text(isAr ? 'شروط الاستخدام والخصوصية' : 'Terms of Use & Privacy'),
+            title: Text(
+                isAr ? 'شروط الاستخدام والخصوصية' : 'Terms of Use & Privacy'),
             onTap: () => showTermsDialog(context, isAr),
           ),
           const Divider(),
-          sectionHeader(isAr ? 'النسخ الاحتياطي والترحيل' : 'Backup & Migration'),
+          sectionHeader(
+              isAr
+                  ? 'المعالجة الذكية المحلية وتخصيصها'
+                  : 'Local Smart Processing & Personalization',
+              key: kSmart),
+          ListTile(
+            leading: const Icon(Icons.verified_user_outlined),
+            title: Text(isAr
+                ? 'شروط الاستخدام والإفصاح الأمني (محلي 100%)'
+                : 'Smart Processing Terms & Privacy Disclosure'),
+            subtitle: Text(
+              isAr
+                  ? SmartProcessingTerms.shortDisclosureAr
+                  : SmartProcessingTerms.shortDisclosureEn,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+            onTap: () => showDialog<void>(
+              context: context,
+              builder: (ctx) => AlertDialog(
+                title: Text(isAr
+                    ? 'شروط استخدام المعالجة الذكية'
+                    : 'Smart Processing Terms of Use'),
+                content: SingleChildScrollView(
+                  child: Text(isAr
+                      ? SmartProcessingTerms.fullTermsAr
+                      : SmartProcessingTerms.fullTermsEn),
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.pop(ctx),
+                    child: Text(isAr ? 'إغلاق' : 'Close'),
+                  ),
+                  if (!settings.aiConsentAccepted &&
+                      RolePermissions.canPost(
+                          ref.read(activeUserProvider).role))
+                    FilledButton(
+                      onPressed: () {
+                        notifier.setAiConsentAccepted(true);
+                        Navigator.pop(ctx);
+                      },
+                      child: Text(isAr ? 'موافقة وتفعيل' : 'Accept & Enable'),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.auto_awesome),
+            title: Text(isAr
+                ? 'تفعيل المعالجة الذكية المحلية'
+                : 'Enable Local Smart Processing'),
+            subtitle: Text(isAr
+                ? (settings.aiConsentAccepted
+                    ? 'خوارزميات إحصائية وقواعد محاسبية داخل الجهاز فقط'
+                    : 'يتطلب الموافقة على شروط الاستخدام المحلية أعلاه')
+                : (settings.aiConsentAccepted
+                    ? 'On-device statistical & rule-based engine only'
+                    : 'Requires accepting local processing terms above')),
+            value: settings.aiEnabled && settings.aiConsentAccepted,
+            onChanged: (v) {
+              if (!RolePermissions.canPost(ref.read(activeUserProvider).role)) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                      content: Text(isAr
+                          ? 'صلاحية المحاسب أو المالك مطلوبة'
+                          : 'Accountant or Owner role required')),
+                );
+                return;
+              }
+              if (v && !settings.aiConsentAccepted) {
+                notifier.setAiConsentAccepted(true);
+              } else {
+                notifier.setAiEnabled(v);
+              }
+            },
+          ),
+          if (settings.aiEnabled && settings.aiConsentAccepted) ...[
+            SwitchListTile(
+              secondary: const Icon(Icons.psychology_outlined),
+              title: Text(isAr
+                  ? 'التعلّم النمطي المحلي من قيودك'
+                  : 'Local Pattern Matching from History'),
+              subtitle: Text(isAr
+                  ? 'يحلل أنماط دفتر اليومية داخل الذاكرة دون حفظ ملفات خارجية'
+                  : 'Matches past journal patterns in local memory only'),
+              value: settings.aiLearnFromHistory,
+              onChanged: (v) {
+                if (RolePermissions.canPost(
+                    ref.read(activeUserProvider).role)) {
+                  notifier.setAiLearnFromHistory(v);
+                }
+              },
+            ),
+            SwitchListTile(
+              secondary: const Icon(Icons.lock_outline),
+              title: Text(isAr
+                  ? 'السماح بالترحيل المباشر من المقترحات'
+                  : 'Allow Direct Posting from Suggestions'),
+              subtitle: Text(isAr
+                  ? 'عند الإيقاف تقتصر الميزة على الاقتراح والمعاينة فقط (أكثر أماناً)'
+                  : 'When off, suggestions are read-only previews (safer)'),
+              value: settings.aiAllowAutoPosting,
+              onChanged: (v) {
+                if (!RolePermissions.canManageUsers(
+                    ref.read(activeUserProvider).role)) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                        content: Text(isAr
+                            ? 'صلاحية المالك مطلوبة لتغيير سياسة الترحيل'
+                            : 'Owner permission required')),
+                  );
+                  return;
+                }
+                notifier.setAiAllowAutoPosting(v);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.speed_outlined),
+              title: Text(isAr
+                  ? 'حساسية التحليل وكشف الشذوذ'
+                  : 'Analysis & Anomaly Sensitivity'),
+              subtitle: Text(switch (settings.aiSensitivityLevel) {
+                'conservative' => isAr
+                    ? 'متحفظ (ثقة عالية 85%+، تنبيهات أقل)'
+                    : 'Conservative (85%+ confidence)',
+                'aggressive' => isAr
+                    ? 'دقيق جداً (60%+، رصد مبكر للشذوذ)'
+                    : 'Sensitive (60%+ early anomaly detection)',
+                _ => isAr
+                    ? 'متوازن (72%+، الموصى به)'
+                    : 'Balanced (72%+ recommended)',
+              }),
+              onTap: () {
+                if (!RolePermissions.canPost(ref.read(activeUserProvider).role))
+                  return;
+                showDialog<void>(
+                  context: context,
+                  builder: (ctx) => SimpleDialog(
+                    title: Text(isAr
+                        ? 'حساسية المعالجة الذكية'
+                        : 'Smart Processing Sensitivity'),
+                    children: [
+                      for (final opt in [
+                        (
+                          'conservative',
+                          isAr
+                              ? 'متحفظ (ثقة عالية 85%+)'
+                              : 'Conservative (85%+)'
+                        ),
+                        (
+                          'balanced',
+                          isAr
+                              ? 'متوازن (72%+ الموصى به)'
+                              : 'Balanced (72%+ recommended)'
+                        ),
+                        (
+                          'aggressive',
+                          isAr
+                              ? 'دقيق جداً (60%+ رصد مبكر)'
+                              : 'Sensitive (60%+ early)'
+                        ),
+                      ])
+                        SimpleDialogOption(
+                          onPressed: () {
+                            notifier.setAiCustomization(
+                                sensitivityLevel: opt.$1);
+                            Navigator.pop(ctx);
+                          },
+                          child: Text(opt.$2),
+                        ),
+                    ],
+                  ),
+                );
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.category_outlined),
+              title: Text(isAr ? 'قطاع النشاط التجاري' : 'Business Sector'),
+              subtitle: Text(switch (settings.aiSector) {
+                'retail' => isAr ? 'تجارة وتجزئة' : 'Retail & Trading',
+                'services' =>
+                  isAr ? 'خدمات واستشارات' : 'Services & Consulting',
+                'contracting' =>
+                  isAr ? 'مقاولات ومشاريع' : 'Contracting & Projects',
+                _ => isAr ? 'نشاط عام' : 'General Business',
+              }),
+              onTap: () {
+                if (!RolePermissions.canPost(ref.read(activeUserProvider).role))
+                  return;
+                showDialog<void>(
+                  context: context,
+                  builder: (ctx) => SimpleDialog(
+                    title: Text(
+                        isAr ? 'اختر قطاع النشاط' : 'Select Business Sector'),
+                    children: [
+                      for (final opt in [
+                        ('general', isAr ? 'نشاط عام' : 'General Business'),
+                        ('retail', isAr ? 'تجارة وتجزئة' : 'Retail & Trading'),
+                        (
+                          'services',
+                          isAr ? 'خدمات واستشارات' : 'Services & Consulting'
+                        ),
+                        (
+                          'contracting',
+                          isAr ? 'مقاولات ومشاريع' : 'Contracting & Projects'
+                        ),
+                      ])
+                        SimpleDialogOption(
+                          onPressed: () {
+                            notifier.setAiCustomization(sector: opt.$1);
+                            Navigator.pop(ctx);
+                          },
+                          child: Text(opt.$2),
+                        ),
+                    ],
+                  ),
+                );
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.tune),
+              title: Text(isAr
+                  ? 'تفضيلات وتعليمات العمل للمعالجة الذكية'
+                  : 'Custom Processing Preferences'),
+              subtitle: Text(
+                settings.aiCustomInstructions.isEmpty
+                    ? (isAr
+                        ? 'مثال: نعتمد بنكك كحساب افتراضي للرواتب والمصروفات'
+                        : 'e.g., Use Bankak 1020 as default settlement rail')
+                    : settings.aiCustomInstructions,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              onTap: () async {
+                if (!RolePermissions.canPost(ref.read(activeUserProvider).role))
+                  return;
+                final ctrl =
+                    TextEditingController(text: settings.aiCustomInstructions);
+                await showDialog<void>(
+                  context: context,
+                  builder: (ctx) => AlertDialog(
+                    title: Text(isAr
+                        ? 'تخصيص تفضيلات المعالجة'
+                        : 'Custom Processing Preferences'),
+                    content: TextField(
+                      controller: ctrl,
+                      maxLength: AiUserProfile.maxInstructionsLen,
+                      maxLines: 4,
+                      decoration: InputDecoration(
+                        hintText: isAr
+                            ? 'اكتب قواعد عملك (مثل: ادفع الرواتب عبر بنكك، ركز على تحصيل الذمم...)'
+                            : 'Enter business preferences (e.g., default to bank 1020...)',
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                    actions: [
+                      TextButton(
+                          onPressed: () => Navigator.pop(ctx),
+                          child: Text(isAr ? 'إلغاء' : 'Cancel')),
+                      FilledButton(
+                        onPressed: () {
+                          notifier.setAiCustomization(
+                              customInstructions: ctrl.text.trim());
+                          Navigator.pop(ctx);
+                        },
+                        child: Text(isAr ? 'حفظ' : 'Save'),
+                      ),
+                    ],
+                  ),
+                );
+                ctrl.dispose();
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.rule_outlined),
+              title: Text(isAr
+                  ? 'ربط كلمات مفتاحية بحسابات محددة'
+                  : 'Custom Keyword-to-Account Rules'),
+              subtitle: Text(
+                settings.aiCustomMappings.isEmpty
+                    ? (isAr
+                        ? 'مثال: شحن=5150, عمولة=4100'
+                        : 'e.g., shipping=5150, commission=4100')
+                    : settings.aiCustomMappings,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              onTap: () async {
+                if (!RolePermissions.canPost(ref.read(activeUserProvider).role))
+                  return;
+                final ctrl =
+                    TextEditingController(text: settings.aiCustomMappings);
+                await showDialog<void>(
+                  context: context,
+                  builder: (ctx) => AlertDialog(
+                    title: Text(
+                        isAr ? 'قواعد الربط المخصصة' : 'Custom Keyword Rules'),
+                    content: TextField(
+                      controller: ctrl,
+                      maxLength: AiUserProfile.maxMappingsLen,
+                      maxLines: 3,
+                      decoration: InputDecoration(
+                        hintText: isAr
+                            ? 'كلمة=رقم_الحساب، مثل: شحن=5150, دعاية=5150'
+                            : 'keyword=account_code, e.g., shipping=5150',
+                        border: const OutlineInputBorder(),
+                      ),
+                    ),
+                    actions: [
+                      TextButton(
+                          onPressed: () => Navigator.pop(ctx),
+                          child: Text(isAr ? 'إلغاء' : 'Cancel')),
+                      FilledButton(
+                        onPressed: () {
+                          notifier.setAiCustomization(
+                              customMappings: ctrl.text.trim());
+                          Navigator.pop(ctx);
+                        },
+                        child: Text(isAr ? 'حفظ' : 'Save'),
+                      ),
+                    ],
+                  ),
+                );
+                ctrl.dispose();
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.restart_alt),
+              title: Text(isAr
+                  ? 'إعادة ضبط تخصيصات المعالجة الذكية'
+                  : 'Reset Smart Processing Customizations'),
+              onTap: () {
+                if (!RolePermissions.canPost(ref.read(activeUserProvider).role))
+                  return;
+                notifier.resetAiCustomization();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                      content: Text(isAr
+                          ? 'تمت إعادة الضبط بنجاح'
+                          : 'Customizations reset')),
+                );
+              },
+            ),
+          ],
+          const Divider(),
+          sectionHeader(
+              isAr ? 'النسخ الاحتياطي والترحيل' : 'Backup & Migration',
+              key: kBackup),
           ListTile(
             leading: const Icon(Icons.folder_open),
-            title: Text(isAr ? 'استيراد ملف bayan_pro.json من الجهاز' : 'Pick bayan_pro.json file'),
+            title: Text(isAr
+                ? 'استيراد ملف bayan_pro.json من الجهاز'
+                : 'Pick bayan_pro.json file'),
             onTap: () => _pickAndImport(context, ref, isAr),
           ),
           ListTile(
             leading: const Icon(Icons.paste),
-            title: Text(isAr ? 'لصق نص bayan_pro.json' : 'Paste bayan_pro.json'),
+            title:
+                Text(isAr ? 'لصق نص bayan_pro.json' : 'Paste bayan_pro.json'),
             onTap: () => _showImportDialog(context, ref, isAr),
           ),
           ListTile(
             leading: const Icon(Icons.share),
-            title: Text(isAr ? 'مشاركة / تصدير نسخة احتياطية JSON' : 'Share / Export JSON Backup'),
+            title: Text(isAr
+                ? 'مشاركة / تصدير نسخة احتياطية JSON'
+                : 'Share / Export JSON Backup'),
             onTap: () async {
+              if (!RolePermissions.canManageUsers(
+                  ref.read(activeUserProvider).role)) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                      content: Text(isAr
+                          ? 'صلاحية المالك مطلوبة لتصدير النسخة الكاملة'
+                          : 'Owner permission required')),
+                );
+                return;
+              }
               final db = ref.read(databaseProvider);
               final map = await BayanProImporter.exportJsonMap(db);
               final jsonText = const JsonEncoder.withIndent('  ').convert(map);
@@ -326,25 +875,85 @@ class SettingsScreen extends ConsumerWidget {
           ),
           ListTile(
             leading: const Icon(Icons.import_export),
-            title: Text(isAr ? 'مركز التصدير والاستيراد (Excel / ZIP)' : 'Exports & Import Hub (Excel / ZIP)'),
+            title: Text(isAr
+                ? 'مركز التصدير والاستيراد (Excel / ZIP)'
+                : 'Exports & Import Hub (Excel / ZIP)'),
             onTap: () => context.push('/exports-hub'),
           ),
           ListTile(
             leading: const Icon(Icons.backup_outlined),
-            title: Text(isAr ? 'حفظ نسخة احتياطية تلقائية الآن' : 'Save Auto-Backup Now'),
+            title: Text(isAr
+                ? 'حفظ نسخة احتياطية مشفّرة الآن'
+                : 'Save Encrypted Backup Now'),
             onTap: () async {
               final db = ref.read(databaseProvider);
-              await BayanImportBackupService.saveAutoBackup(db);
+              await SyncBackupService.triggerAutoBackupIfEnabled(
+                db,
+                companyId: companiesState.active.id,
+                enabled: true,
+              );
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(isAr ? 'تم حفظ النسخة التلقائية' : 'Auto-backup saved')),
+                  SnackBar(
+                      content: Text(isAr
+                          ? 'تم حفظ النسخة المشفّرة'
+                          : 'Encrypted backup saved')),
+                );
+              }
+            },
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.sync_lock_outlined),
+            title: Text(
+                isAr ? 'نسخ احتياطي تلقائي مشفّر' : 'Encrypted Auto-Backup'),
+            subtitle: Text(isAr
+                ? 'حفظ دوري تلقائي عند التغييرات'
+                : 'Periodic automatic local backup'),
+            value: settings.autoBackupEnabled,
+            onChanged: (v) async {
+              if (!RolePermissions.canManageUsers(
+                  ref.read(activeUserProvider).role)) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                      content: Text(isAr
+                          ? 'صلاحية المالك مطلوبة لتعديل النسخ الاحتياطي'
+                          : 'Owner permission required')),
+                );
+                return;
+              }
+              await notifier.setAutoBackup(v);
+              if (v) {
+                final db = ref.read(databaseProvider);
+                await SyncBackupService.triggerAutoBackupIfEnabled(
+                  db,
+                  companyId: companiesState.active.id,
+                  enabled: true,
                 );
               }
             },
           ),
           ListTile(
+            leading: const Icon(Icons.enhanced_encryption_outlined),
+            title: Text(isAr
+                ? 'تصدير ومشاركة مزامنة مشفّرة (.bayanbak)'
+                : 'Export & Share Encrypted Sync (.bayanbak)'),
+            subtitle: Text(isAr
+                ? 'مشفّر بـ PBKDF2 + HMAC لمزامنة الأجهزة والسحابة'
+                : 'PBKDF2 + HMAC encrypted cross-device bundle'),
+            onTap: () => _exportEncryptedSync(context, ref, isAr),
+          ),
+          ListTile(
+            leading: const Icon(Icons.cloud_download_outlined),
+            title: Text(isAr
+                ? 'استعادة نسخة مزامنة مشفّرة (.bayanbak)'
+                : 'Restore Encrypted Sync (.bayanbak)'),
+            onTap: () => _importEncryptedSync(context, ref, isAr),
+          ),
+          ListTile(
             leading: const Icon(Icons.help_outline),
-            title: Text(isAr ? 'دليل الاستخدام والاختصارات' : 'Help & Keyboard Shortcuts'),
+            title: Text(isAr
+                ? 'دليل الاستخدام والاختصارات'
+                : 'Help & Keyboard Shortcuts'),
             onTap: () => showHelpSheet(context, ref),
           ),
           ListTile(
@@ -356,12 +965,17 @@ class SettingsScreen extends ConsumerWidget {
           sectionHeader(isAr ? 'إعادة التعيين' : 'Reset Data'),
           ListTile(
             leading: const Icon(Icons.restart_alt, color: Colors.orange),
-            title: Text(isAr ? 'بدء دفاتر جديدة (تصفير القيود)' : 'Start Fresh Books (Clear Entries)'),
+            title: Text(isAr
+                ? 'بدء دفاتر جديدة (تصفير القيود)'
+                : 'Start Fresh Books (Clear Entries)'),
             onTap: () => _confirmReset(context, ref, isAr, fullErase: false),
           ),
           ListTile(
-            leading: const Icon(Icons.delete_forever_outlined, color: Colors.red),
-            title: Text(isAr ? 'مسح كافة البيانات (ضبط المصنع)' : 'Erase All Data (Factory Reset)'),
+            leading:
+                const Icon(Icons.delete_forever_outlined, color: Colors.red),
+            title: Text(isAr
+                ? 'مسح كافة البيانات (ضبط المصنع)'
+                : 'Erase All Data (Factory Reset)'),
             onTap: () => _confirmReset(context, ref, isAr, fullErase: true),
           ),
         ],
@@ -375,6 +989,15 @@ class SettingsScreen extends ConsumerWidget {
     SettingsState s,
     bool isAr,
   ) async {
+    if (!RolePermissions.canManageUsers(ref.read(activeUserProvider).role)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+            content: Text(isAr
+                ? 'صلاحية المالك مطلوبة لتعديل هذا الإعداد'
+                : 'Owner permission required')),
+      );
+      return;
+    }
     final nameCtrl = TextEditingController(text: s.companyName);
     final taxCtrl = TextEditingController(text: s.companyTaxId);
     await showDialog<void>(
@@ -386,17 +1009,49 @@ class SettingsScreen extends ConsumerWidget {
           children: [
             TextField(
               controller: nameCtrl,
-              decoration: InputDecoration(labelText: isAr ? 'اسم المنشأة' : 'Company Name'),
+              decoration: InputDecoration(
+                  labelText: isAr ? 'اسم المنشأة' : 'Company Name'),
             ),
             const SizedBox(height: 8),
             TextField(
               controller: taxCtrl,
-              decoration: InputDecoration(labelText: isAr ? 'الرقم الضريبي' : 'Tax ID'),
+              decoration:
+                  InputDecoration(labelText: isAr ? 'الرقم الضريبي' : 'Tax ID'),
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () async {
+                      final res =
+                          await FilePicker.pickFiles(type: FileType.image);
+                      final path = res.isEmpty ? null : res.first.path;
+                      if (path != null && path.isNotEmpty) {
+                        await ref
+                            .read(settingsProvider.notifier)
+                            .setCompanyLogo(path);
+                      }
+                    },
+                    icon: const Icon(Icons.image_outlined, size: 18),
+                    label: Text(isAr ? 'شعار الشركة للفواتير' : 'Company Logo'),
+                  ),
+                ),
+                if (ref.read(settingsProvider).companyLogoPath.isNotEmpty)
+                  IconButton(
+                    tooltip: isAr ? 'إزالة الشعار' : 'Clear Logo',
+                    icon: const Icon(Icons.clear),
+                    onPressed: () =>
+                        ref.read(settingsProvider.notifier).setCompanyLogo(''),
+                  ),
+              ],
             ),
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(isAr ? 'إلغاء' : 'Cancel')),
+          TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(isAr ? 'إلغاء' : 'Cancel')),
           FilledButton(
             onPressed: () async {
               await ref.read(settingsProvider.notifier).setCompany(
@@ -420,42 +1075,100 @@ class SettingsScreen extends ConsumerWidget {
     bool currentlyEnabled,
     bool isAr,
   ) async {
+    if (!RolePermissions.canManageUsers(ref.read(activeUserProvider).role)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+            content: Text(isAr
+                ? 'صلاحية المالك مطلوبة لتعديل هذا الإعداد'
+                : 'Owner permission required')),
+      );
+      return;
+    }
+    final oldPinCtrl = TextEditingController();
     final pinCtrl = TextEditingController();
+    String err = '';
     await showDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(isAr ? 'إعداد رمز PIN' : 'Configure PIN Lock'),
-        content: TextField(
-          controller: pinCtrl,
-          obscureText: true,
-          keyboardType: TextInputType.number,
-          maxLength: 6,
-          decoration: InputDecoration(
-            labelText: isAr ? 'رمز جديد (4-6 أرقام)' : 'New PIN (4-6 digits)',
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSt) => AlertDialog(
+          title: Text(isAr ? 'إعداد رمز PIN' : 'Configure PIN Lock'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (currentlyEnabled) ...[
+                TextField(
+                  controller: oldPinCtrl,
+                  obscureText: true,
+                  keyboardType: TextInputType.number,
+                  maxLength: 6,
+                  decoration: InputDecoration(
+                    labelText: isAr ? 'الرمز الحالي *' : 'Current PIN *',
+                  ),
+                ),
+                const SizedBox(height: 8),
+              ],
+              TextField(
+                controller: pinCtrl,
+                obscureText: true,
+                keyboardType: TextInputType.number,
+                maxLength: 6,
+                decoration: InputDecoration(
+                  labelText:
+                      isAr ? 'رمز جديد (4-6 أرقام)' : 'New PIN (4-6 digits)',
+                  errorText: err.isEmpty ? null : err,
+                ),
+              ),
+            ],
           ),
-        ),
-        actions: [
-          if (currentlyEnabled)
+          actions: [
+            if (currentlyEnabled)
+              TextButton(
+                onPressed: () async {
+                  final stored = ref.read(settingsProvider).pinCode;
+                  if (!BackupCrypto.verifyPin(oldPinCtrl.text.trim(), stored)) {
+                    setSt(() => err = isAr
+                        ? 'الرمز الحالي غير صحيح'
+                        : 'Incorrect current PIN');
+                    return;
+                  }
+                  await ref.read(settingsProvider.notifier).setPin(null);
+                  if (ctx.mounted) Navigator.pop(ctx);
+                },
+                child: Text(isAr ? 'إلغاء القفل' : 'Disable PIN'),
+              ),
             TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: Text(isAr ? 'إلغاء' : 'Cancel')),
+            FilledButton(
               onPressed: () async {
-                await ref.read(settingsProvider.notifier).setPin(null);
+                if (currentlyEnabled) {
+                  final stored = ref.read(settingsProvider).pinCode;
+                  if (!BackupCrypto.verifyPin(oldPinCtrl.text.trim(), stored)) {
+                    setSt(() => err = isAr
+                        ? 'الرمز الحالي غير صحيح'
+                        : 'Incorrect current PIN');
+                    return;
+                  }
+                }
+                final p = pinCtrl.text.trim();
+                if (p.length < 4) {
+                  setSt(() => err = isAr
+                      ? 'يجب أن يكون 4 أرقام على الأقل'
+                      : 'At least 4 digits');
+                  return;
+                }
+                await ref.read(settingsProvider.notifier).setPin(p);
                 if (ctx.mounted) Navigator.pop(ctx);
               },
-              child: Text(isAr ? 'إلغاء القفل' : 'Disable PIN'),
+              child: Text(isAr ? 'حفظ' : 'Save'),
             ),
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(isAr ? 'إلغاء' : 'Cancel')),
-          FilledButton(
-            onPressed: () async {
-              final p = pinCtrl.text.trim();
-              if (p.length < 4) return;
-              await ref.read(settingsProvider.notifier).setPin(p);
-              if (ctx.mounted) Navigator.pop(ctx);
-            },
-            child: Text(isAr ? 'حفظ' : 'Save'),
-          ),
-        ],
+          ],
+        ),
       ),
     );
+    oldPinCtrl.clear();
+    pinCtrl.clear();
+    oldPinCtrl.dispose();
     pinCtrl.dispose();
   }
 
@@ -464,6 +1177,15 @@ class SettingsScreen extends ConsumerWidget {
     WidgetRef ref,
     bool isAr,
   ) async {
+    if (!RolePermissions.canManageUsers(ref.read(activeUserProvider).role)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+            content: Text(isAr
+                ? 'صلاحية المالك مطلوبة للاستيراد'
+                : 'Owner permission required to import')),
+      );
+      return;
+    }
     try {
       final result = await FilePicker.pickFiles(
         type: FileType.custom,
@@ -498,9 +1220,25 @@ class SettingsScreen extends ConsumerWidget {
     await ref.read(settingsProvider.notifier).reload();
     await ref.read(booksProvider.notifier).reload();
     await ref.read(tapeProvider.notifier).reload();
+    await ref.read(partiesProvider.notifier).reload();
     await ref.read(debtsProvider.notifier).reload();
+    await ref.read(inventoryItemsProvider.notifier).reload();
+    await ref.read(vouchersProvider.notifier).reload();
     await ref.read(invoicesProvider.notifier).reload();
     await ref.read(bankNoticesProvider.notifier).reload();
+    await ref.read(usersProvider.notifier).reload();
+    await ref.read(auditLogsProvider.notifier).reload();
+    await ref.read(fiscalPeriodsProvider.notifier).reload();
+    await ref.read(bankStatementProvider.notifier).reload();
+    await ref.read(taxReturnsProvider.notifier).reload();
+    await ref.read(receiptsProvider.notifier).reload();
+    await ref.read(fixedAssetsProvider.notifier).reload();
+    await ref.read(budgetsProvider.notifier).reload();
+    await ref.read(recurringEntriesProvider.notifier).reload();
+    await ref.read(employeesProvider.notifier).reload();
+    await ref.read(payrollRunsProvider.notifier).reload();
+    ref.invalidate(calculatorProvider);
+    ref.invalidate(fxRatesProvider);
   }
 
   Future<void> _showImportDialog(
@@ -508,6 +1246,15 @@ class SettingsScreen extends ConsumerWidget {
     WidgetRef ref,
     bool isAr,
   ) async {
+    if (!RolePermissions.canManageUsers(ref.read(activeUserProvider).role)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+            content: Text(isAr
+                ? 'صلاحية المالك مطلوبة للاستيراد'
+                : 'Owner permission required to import')),
+      );
+      return;
+    }
     final ctrl = TextEditingController();
     await showDialog<void>(
       context: context,
@@ -517,7 +1264,9 @@ class SettingsScreen extends ConsumerWidget {
           controller: ctrl,
           maxLines: 6,
           decoration: InputDecoration(
-            hintText: isAr ? 'الصق محتوى ملف bayan_pro.json هنا' : 'Paste bayan_pro.json content',
+            hintText: isAr
+                ? 'الصق محتوى ملف bayan_pro.json هنا'
+                : 'Paste bayan_pro.json content',
           ),
         ),
         actions: [
@@ -529,7 +1278,8 @@ class SettingsScreen extends ConsumerWidget {
             onPressed: () async {
               try {
                 final db = ref.read(databaseProvider);
-                final summary = await BayanProImporter.importJsonString(db, ctrl.text);
+                final summary =
+                    await BayanProImporter.importJsonString(db, ctrl.text);
                 await _reloadAll(ref);
                 if (ctx.mounted) {
                   Navigator.pop(ctx);
@@ -565,6 +1315,17 @@ class SettingsScreen extends ConsumerWidget {
     bool isAr, {
     required bool fullErase,
   }) async {
+    final actor = ref.read(activeUserProvider);
+    if (!RolePermissions.canManageUsers(actor.role)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(isAr
+              ? 'صلاحية المالك مطلوبة لإعادة تعيين البيانات'
+              : 'Owner permission required to reset data'),
+        ),
+      );
+      return;
+    }
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -608,6 +1369,203 @@ class SettingsScreen extends ConsumerWidget {
           content: Text(isAr ? 'تمت إعادة التعيين بنجاح' : 'Reset completed'),
         ),
       );
+    }
+  }
+
+  Future<void> _showAddCompanyDialog(
+    BuildContext context,
+    WidgetRef ref,
+    bool isAr,
+  ) async {
+    if (!RolePermissions.canManageUsers(ref.read(activeUserProvider).role)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+            content: Text(isAr
+                ? 'صلاحية المالك مطلوبة لإضافة شركة'
+                : 'Owner permission required')),
+      );
+      return;
+    }
+    final nameCtrl = TextEditingController();
+    final taxCtrl = TextEditingController();
+    var currency = 'SAR';
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSt) => AlertDialog(
+          title: Text(isAr ? 'إضافة شركة جديدة' : 'Add New Company'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: nameCtrl,
+                decoration: InputDecoration(
+                    labelText: isAr ? 'اسم الشركة' : 'Company Name'),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: taxCtrl,
+                decoration: InputDecoration(
+                    labelText:
+                        isAr ? 'الرقم الضريبي (اختياري)' : 'Tax ID (optional)'),
+              ),
+              const SizedBox(height: 8),
+              DropdownButtonFormField<String>(
+                value: currency,
+                decoration: InputDecoration(
+                    labelText: isAr ? 'العملة الأساسية' : 'Base Currency'),
+                items: const ['SAR', 'SDG', 'USD', 'AED', 'EGP']
+                    .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                    .toList(),
+                onChanged: (v) {
+                  if (v != null) setSt(() => currency = v);
+                },
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: Text(isAr ? 'إلغاء' : 'Cancel')),
+            FilledButton(
+              onPressed: () async {
+                final name = nameCtrl.text.trim();
+                if (name.isEmpty) return;
+                await ref.read(companiesProvider.notifier).addCompany(
+                      name: name,
+                      taxId: taxCtrl.text.trim(),
+                      currency: currency,
+                    );
+                await ref
+                    .read(settingsProvider.notifier)
+                    .setCompany(name, taxCtrl.text.trim());
+                await ref.read(settingsProvider.notifier).setCurrency(currency);
+                await _reloadAll(ref);
+                if (ctx.mounted) Navigator.pop(ctx);
+              },
+              child: Text(isAr ? 'إنشاء وتبديل' : 'Create & Switch'),
+            ),
+          ],
+        ),
+      ),
+    );
+    nameCtrl.dispose();
+    taxCtrl.dispose();
+  }
+
+  Future<String?> _askPassphrase(BuildContext context, bool isAr,
+      {required String title}) async {
+    final ctrl = TextEditingController();
+    final res = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(title),
+        content: TextField(
+          controller: ctrl,
+          obscureText: true,
+          decoration: InputDecoration(
+            labelText: isAr ? 'كلمة مرور التشفير' : 'Encryption Passphrase',
+          ),
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(isAr ? 'إلغاء' : 'Cancel')),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, ctrl.text),
+            child: Text(isAr ? 'متابعة' : 'Continue'),
+          ),
+        ],
+      ),
+    );
+    ctrl.clear();
+    ctrl.dispose();
+    if (res == null || res.isEmpty) return null;
+    return res;
+  }
+
+  Future<void> _exportEncryptedSync(
+      BuildContext context, WidgetRef ref, bool isAr) async {
+    final pass = await _askPassphrase(
+      context,
+      isAr,
+      title: isAr ? 'تشفير نسخة المزامنة' : 'Encrypt Sync Bundle',
+    );
+    if (pass == null) return;
+    if (pass.length < 6) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+              content: Text(isAr
+                  ? 'كلمة مرور التشفير يجب أن تكون 6 أحرف على الأقل'
+                  : 'Passphrase must be at least 6 characters')),
+        );
+      }
+      return;
+    }
+    try {
+      final db = ref.read(databaseProvider);
+      final map = await BayanProImporter.exportJsonMap(db);
+      final companyId = ref.read(companiesProvider).active.id;
+      await SyncBackupService.shareEncryptedSync(
+        companyId: companyId,
+        plainJson: jsonEncode(map),
+        password: pass,
+      );
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Sync export failed: $e')));
+      }
+    }
+  }
+
+  Future<void> _importEncryptedSync(
+      BuildContext context, WidgetRef ref, bool isAr) async {
+    if (!RolePermissions.canManageUsers(ref.read(activeUserProvider).role)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+            content: Text(isAr
+                ? 'صلاحية المالك مطلوبة للاستيراد'
+                : 'Owner permission required to import')),
+      );
+      return;
+    }
+    try {
+      final res = await FilePicker.pickFiles(type: FileType.any);
+      if (res.isEmpty || res.first.path == null) return;
+      final content = await File(res.first.path!).readAsString();
+      if (!context.mounted) return;
+      final pass = await _askPassphrase(
+        context,
+        isAr,
+        title: isAr ? 'فك تشفير نسخة المزامنة' : 'Decrypt Sync Bundle',
+      );
+      if (pass == null) return;
+      final plainJson = SyncBackupService.decryptSyncPayload(content, pass);
+      final db = ref.read(databaseProvider);
+      final summary = await BayanProImporter.importJsonString(db, plainJson);
+      await _reloadAll(ref);
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              isAr
+                  ? 'تمت استعادة المزامنة: ${summary.entries} قيد، ${summary.debts} ذمة'
+                  : 'Sync restored: ${summary.entries} entries, ${summary.debts} debts',
+            ),
+          ),
+        );
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+              content: Text(isAr
+                  ? 'فشل فك التشفير أو الاستيراد: $e'
+                  : 'Decrypt/import failed: $e')),
+        );
+      }
     }
   }
 }

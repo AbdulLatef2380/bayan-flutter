@@ -39,7 +39,7 @@ void main() {
         if (c['ok'] == true) {
           final entry = books.validateEntry(date, desc, lines);
           expect(entry.toJson(), equals(c['out']));
-          books.postEntry(entry);
+          books.postEntry(entry: entry);
         } else {
           expect(
             () => books.validateEntry(date, desc, lines),
@@ -106,11 +106,13 @@ void main() {
         fiscalMonth: 2,
         clock: () => DateTime(2026, 2, 15),
       );
-      books.postEntry(books.validateEntry('2026-01-10', 'Jan sale', [
+      books.postEntry(
+          entry: books.validateEntry('2026-01-10', 'Jan sale', [
         ['1010', 1000.0, 0.0],
         ['4010', 0.0, 1000.0],
       ]));
-      books.postEntry(books.validateEntry('2026-02-05', 'Feb sale', [
+      books.postEntry(
+          entry: books.validateEntry('2026-02-05', 'Feb sale', [
         ['1010', 2500.0, 0.0],
         ['4010', 0.0, 2500.0],
       ]));

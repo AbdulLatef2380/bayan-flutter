@@ -1,9 +1,11 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:bayan_core/bayan_core.dart';
 import 'package:excel/excel.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:pdf/pdf.dart';
@@ -14,6 +16,28 @@ import 'package:share_plus/share_plus.dart';
 import '../widgets/rows_result_view.dart';
 
 class BayanExportService {
+  static pw.ThemeData? _cachedPdfTheme;
+
+  /// Loads bundled Unicode/Arabic-capable DejaVuSans fonts for PDF generation.
+  /// Returns null safely in headless tests where asset bundles are unavailable.
+  static Future<pw.ThemeData?> loadPdfTheme() async {
+    if (_cachedPdfTheme != null) return _cachedPdfTheme;
+    try {
+      final regularData = await rootBundle.load('assets/fonts/DejaVuSans.ttf');
+      final boldData = await rootBundle.load('assets/fonts/DejaVuSans-Bold.ttf');
+      final regular = pw.Font.ttf(regularData);
+      final bold = pw.Font.ttf(boldData);
+      _cachedPdfTheme = pw.ThemeData.withFont(
+        base: regular,
+        bold: bold,
+        italic: regular,
+        boldItalic: bold,
+      );
+      return _cachedPdfTheme;
+    } catch (_) {
+      return null;
+    }
+  }
   static Future<Directory> getExportsDir() async {
     final docs = await getApplicationDocumentsDirectory();
     final dir = Directory(p.join(docs.path, 'bayan_exports'));
@@ -33,7 +57,9 @@ class BayanExportService {
 
   static Future<File> saveExportBytes(String filename, List<int> bytes) async {
     final dir = await getExportsDir();
-    final file = File(p.join(dir.path, filename));
+    final base = p.basename(filename).replaceAll(RegExp(r'[^a-zA-Z0-9._-]'), '_');
+    final safeName = (base.isEmpty || base == '.' || base == '..') ? 'export.bin' : base;
+    final file = File(p.join(dir.path, safeName));
     await file.writeAsBytes(bytes, flush: true);
     return file;
   }
@@ -54,8 +80,20 @@ class BayanExportService {
     return buf.toString();
   }
 
+  static String _safeCell(String s) {
+    if (s.isEmpty) return s;
+    final first = s[0];
+    if (first == '=' || first == '+' || first == '@' || first == '\t' || first == '\r') {
+      return "'$s";
+    }
+    if (first == '-' && double.tryParse(s.replaceAll(',', '').trim()) == null) {
+      return "'$s";
+    }
+    return s;
+  }
+
   static String _csvCell(String s) {
-    final escaped = s.replaceAll('"', '""');
+    final escaped = _safeCell(s).replaceAll('"', '""');
     return '"$escaped"';
   }
 
@@ -72,14 +110,14 @@ class BayanExportService {
     int rIdx = 0;
     if (companyName != null && companyName.trim().isNotEmpty) {
       sheet.cell(CellIndex.indexByColumnRow(columnIndex: 0, rowIndex: rIdx++)).value =
-          TextCellValue(companyName.trim());
+          TextCellValue(_safeCell(companyName.trim()));
     }
     if (companyTaxId != null && companyTaxId.trim().isNotEmpty) {
       sheet.cell(CellIndex.indexByColumnRow(columnIndex: 0, rowIndex: rIdx++)).value =
-          TextCellValue('Tax ID: ${companyTaxId.trim()}');
+          TextCellValue(_safeCell('Tax ID: ${companyTaxId.trim()}'));
     }
     sheet.cell(CellIndex.indexByColumnRow(columnIndex: 0, rowIndex: rIdx++)).value =
-        TextCellValue(title);
+        TextCellValue(_safeCell(title));
     rIdx++;
 
     for (final row in rows) {
@@ -88,14 +126,14 @@ class BayanExportService {
         final cells = (row[1] as List).map((e) => e.toString()).toList();
         for (int c = 0; c < cells.length; c++) {
           sheet.cell(CellIndex.indexByColumnRow(columnIndex: c, rowIndex: rIdx)).value =
-              TextCellValue(cells[c]);
+              TextCellValue(_safeCell(cells[c]));
         }
       } else {
         sheet.cell(CellIndex.indexByColumnRow(columnIndex: 0, rowIndex: rIdx)).value =
-            TextCellValue(formatToolCell(row[0]));
+            TextCellValue(_safeCell(formatToolCell(row[0])));
         if (row.length > 1) {
           sheet.cell(CellIndex.indexByColumnRow(columnIndex: 1, rowIndex: rIdx)).value =
-              TextCellValue(formatToolCell(row[1]));
+              TextCellValue(_safeCell(formatToolCell(row[1])));
         }
       }
       rIdx++;
@@ -112,7 +150,8 @@ class BayanExportService {
     String? companyTaxId,
     required List<List<dynamic>> rows,
   }) async {
-    final doc = pw.Document();
+    final pdfTheme = await loadPdfTheme();
+    final doc = pw.Document(theme: pdfTheme);
     doc.addPage(
       pw.MultiPage(
         pageFormat: PdfPageFormat.a4,
@@ -320,5 +359,356 @@ class BayanExportService {
     }
     final zipData = ZipEncoder().encode(archive) ?? const <int>[];
     return saveExportBytes('bayan_pro_bundle_$stamp.zip', zipData);
+  }
+
+  static Future<void> shareBrandedInvoicePdf({
+    required String invoiceNumber,
+    required String docTitle,
+    required String partyName,
+    required String dateIso,
+    required List<List<dynamic>> items,
+    required double subtotal,
+    required double discount,
+    required double net,
+    required double tax,
+    required double total,
+    required double taxRate,
+    required String currency,
+    String companyName = '',
+    String companyTaxId = '',
+    String companyLogoPath = '',
+  }) async {
+    pw.MemoryImage? logoImg;
+    if (companyLogoPath.isNotEmpty) {
+      final f = File(companyLogoPath);
+      if (await f.exists()) {
+        logoImg = pw.MemoryImage(await f.readAsBytes());
+      }
+    }
+
+    final qrPayload = buildInvoiceQrPayload(
+      sellerName: companyName,
+      taxId: companyTaxId,
+      timestampIso: '${dateIso}T08:00:00Z',
+      total: total,
+      vatTotal: tax,
+    );
+
+    final pdfTheme = await loadPdfTheme();
+    final doc = pw.Document(theme: pdfTheme);
+    doc.addPage(
+      pw.Page(
+        pageFormat: PdfPageFormat.a4,
+        build: (ctx) => pw.Column(
+          crossAxisAlignment: pw.CrossAxisAlignment.start,
+          children: [
+            pw.Row(
+              mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                pw.Row(
+                  children: [
+                    if (logoImg != null)
+                      pw.Padding(
+                        padding: const pw.EdgeInsets.only(right: 12),
+                        child: pw.Image(logoImg, width: 56, height: 56),
+                      ),
+                    pw.Column(
+                      crossAxisAlignment: pw.CrossAxisAlignment.start,
+                      children: [
+                        pw.Text(
+                          companyName.isEmpty ? 'Bayan Pro' : companyName,
+                          style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold),
+                        ),
+                        if (companyTaxId.isNotEmpty) pw.Text('VAT / Tax ID: $companyTaxId'),
+                        pw.Text('$docTitle · #$invoiceNumber'),
+                        pw.Text('Date: $dateIso  |  Party: $partyName'),
+                      ],
+                    ),
+                  ],
+                ),
+                pw.BarcodeWidget(
+                  barcode: pw.Barcode.qrCode(),
+                  data: qrPayload,
+                  width: 78,
+                  height: 78,
+                ),
+              ],
+            ),
+            pw.SizedBox(height: 16),
+            pw.TableHelper.fromTextArray(
+              headers: ['Item', 'Qty', 'Price', 'Total'],
+              data: items.map((it) {
+                final q = ((it[1] as num?) ?? 0).toDouble();
+                final pr = ((it[2] as num?) ?? 0).toDouble();
+                return [
+                  it[0].toString(),
+                  q.toStringAsFixed(2),
+                  pr.toStringAsFixed(2),
+                  (q * pr).toStringAsFixed(2),
+                ];
+              }).toList(),
+              headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold),
+              headerDecoration: const pw.BoxDecoration(color: PdfColors.grey200),
+            ),
+            pw.SizedBox(height: 14),
+            pw.Align(
+              alignment: pw.Alignment.centerRight,
+              child: pw.Column(
+                crossAxisAlignment: pw.CrossAxisAlignment.end,
+                children: [
+                  pw.Text('Subtotal: ${money(subtotal, cur: currency)}'),
+                  pw.Text('Discount: ${money(discount, cur: currency)}'),
+                  pw.Text('Net: ${money(net, cur: currency)}'),
+                  pw.Text('VAT ($taxRate%): ${money(tax, cur: currency)}'),
+                  pw.SizedBox(height: 4),
+                  pw.Text(
+                    'Total: ${money(total, cur: currency)}',
+                    style: pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    final bytes = await doc.save();
+    await Printing.sharePdf(bytes: bytes, filename: 'invoice_$invoiceNumber.pdf');
+  }
+
+  /// Exports an executive financial summary PDF with scannable QR Code + Code 128 Barcode.
+  static Future<File> exportQrCodeSummaryPdf({
+    required AccountingBooks books,
+    required String currency,
+    String companyName = '',
+    String companyTaxId = '',
+  }) async {
+    final kpis = buildDashboardMetrics(books: books, invoices: const []);
+    final safeCompany = BayanSmartAiEngine.sanitizeInput(companyName, maxLen: 80);
+    final safeTax = BayanSmartAiEngine.sanitizeInput(companyTaxId, maxLen: 40);
+    final payload = jsonEncode({
+      'app': 'Bayan Pro',
+      'company': safeCompany.isEmpty ? 'Bayan Company' : safeCompany,
+      if (safeTax.isNotEmpty) 'tax_id': safeTax,
+      'currency': currency,
+      'date': DateTime.now().toIso8601String().substring(0, 10),
+      'cash': double.parse(kpis.cashBalance.toStringAsFixed(2)),
+      'revenue': double.parse(kpis.totalRevenue.toStringAsFixed(2)),
+      'expenses': double.parse(kpis.totalExpenses.toStringAsFixed(2)),
+      'net_profit': double.parse(kpis.netProfit.toStringAsFixed(2)),
+      'entries': books.entries.length,
+    });
+    final refCode =
+        'BAYAN-${DateTime.now().toIso8601String().substring(0, 10).replaceAll('-', '')}-${books.entries.length}';
+
+    final pdfTheme = await loadPdfTheme();
+    final doc = pw.Document(theme: pdfTheme);
+    doc.addPage(
+      pw.Page(
+        pageFormat: PdfPageFormat.a4,
+        margin: const pw.EdgeInsets.all(28),
+        build: (ctx) => pw.Column(
+          crossAxisAlignment: pw.CrossAxisAlignment.start,
+          children: [
+            pw.Text(
+              companyName.isEmpty ? 'Bayan Pro - Executive QR Summary' : '$companyName - Executive QR Summary',
+              style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold),
+            ),
+            if (companyTaxId.isNotEmpty) pw.Text('VAT/Tax ID: $companyTaxId'),
+            pw.Text('Date: ${DateTime.now().toIso8601String().substring(0, 10)} | Currency: $currency'),
+            pw.SizedBox(height: 16),
+            pw.Divider(),
+            pw.SizedBox(height: 12),
+            pw.Row(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                pw.BarcodeWidget(
+                  barcode: pw.Barcode.qrCode(),
+                  data: payload,
+                  width: 170,
+                  height: 170,
+                ),
+                pw.SizedBox(width: 24),
+                pw.Expanded(
+                  child: pw.Column(
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                    children: [
+                      pw.Text('Cash & Bank: ${money(kpis.cashBalance, cur: currency)}'),
+                      pw.SizedBox(height: 6),
+                      pw.Text('Total Revenue: ${money(kpis.totalRevenue, cur: currency)}'),
+                      pw.SizedBox(height: 6),
+                      pw.Text('Total Expenses: ${money(kpis.totalExpenses, cur: currency)}'),
+                      pw.SizedBox(height: 6),
+                      pw.Text(
+                        'Net Profit: ${money(kpis.netProfit, cur: currency)}',
+                        style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 14),
+                      ),
+                      pw.SizedBox(height: 6),
+                      pw.Text('Journal Entries: ${books.entries.length}'),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            pw.SizedBox(height: 24),
+            pw.Text('Reference Barcode (Code 128):', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+            pw.SizedBox(height: 8),
+            pw.BarcodeWidget(
+              barcode: pw.Barcode.code128(),
+              data: refCode,
+              width: 280,
+              height: 64,
+            ),
+          ],
+        ),
+      ),
+    );
+    final bytes = await doc.save();
+    return saveExportBytes('bayan_summary_qr.pdf', bytes);
+  }
+
+  /// Exports a printable Code 128 Barcode labels sheet PDF (Inventory SKUs or Chart of Accounts).
+  static Future<File> exportBarcodeSheetPdf({
+    required AccountingBooks books,
+    required List<InventoryItem> items,
+    required String currency,
+    String companyName = '',
+  }) async {
+    final labels = <(String code, String title, String sub)>[
+      if (items.isNotEmpty)
+        for (final it in items.take(40))
+          () {
+            final rawSku = it.sku.trim().replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '-');
+            final safeSku = rawSku.replaceAll(RegExp(r'-+'), '-').replaceAll(RegExp(r'^-|-$'), '');
+            final code = safeSku.isEmpty ? 'SKU-${it.id}' : (safeSku.length > 32 ? safeSku.substring(0, 32) : safeSku);
+            return (code, BayanSmartAiEngine.sanitizeInput(it.name, maxLen: 40), money(it.sellPrice, cur: currency));
+          }()
+      else
+        for (final acct in books.sortedAccounts().take(40))
+          () {
+            final safeCode = acct.code.replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '-');
+            return (safeCode.isEmpty ? 'ACC' : safeCode, BayanSmartAiEngine.sanitizeInput(acct.name, maxLen: 40), acct.type);
+          }(),
+    ];
+
+    final pdfTheme = await loadPdfTheme();
+    final doc = pw.Document(theme: pdfTheme);
+    doc.addPage(
+      pw.MultiPage(
+        pageFormat: PdfPageFormat.a4,
+        margin: const pw.EdgeInsets.all(20),
+        build: (ctx) => [
+          pw.Text(
+            companyName.isEmpty ? 'Bayan Pro - Barcode Labels (Code 128)' : '$companyName - Barcode Labels (Code 128)',
+            style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold),
+          ),
+          pw.SizedBox(height: 12),
+          pw.Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: labels.map((lbl) {
+              return pw.Container(
+                width: 245,
+                padding: const pw.EdgeInsets.all(8),
+                decoration: pw.BoxDecoration(
+                  border: pw.Border.all(color: PdfColors.grey400),
+                  borderRadius: const pw.BorderRadius.all(pw.Radius.circular(4)),
+                ),
+                child: pw.Column(
+                  crossAxisAlignment: pw.CrossAxisAlignment.center,
+                  children: [
+                    pw.Text(
+                      lbl.$2,
+                      maxLines: 1,
+                      style: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10),
+                    ),
+                    pw.SizedBox(height: 4),
+                    pw.BarcodeWidget(
+                      barcode: pw.Barcode.code128(),
+                      data: lbl.$1,
+                      width: 200,
+                      height: 46,
+                    ),
+                    pw.SizedBox(height: 2),
+                    pw.Text(lbl.$3, style: const pw.TextStyle(fontSize: 9)),
+                  ],
+                ),
+              );
+            }).toList(),
+          ),
+        ],
+      ),
+    );
+    final bytes = await doc.save();
+    return saveExportBytes('bayan_barcodes.pdf', bytes);
+  }
+
+  /// Exports a real-data Executive Smart Health & Audit PDF report.
+  static Future<File> exportSmartHealthReportPdf({
+    required SmartHealthReport report,
+    required String currency,
+    String companyName = '',
+  }) async {
+    final pdfTheme = await loadPdfTheme();
+    final doc = pw.Document(theme: pdfTheme);
+    doc.addPage(
+      pw.MultiPage(
+        pageFormat: PdfPageFormat.a4,
+        margin: const pw.EdgeInsets.all(24),
+        build: (ctx) => [
+          pw.Text(
+            companyName.isEmpty
+                ? 'Bayan Pro - Executive Health & Audit Report'
+                : '$companyName - Executive Health & Audit Report',
+            style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold),
+          ),
+          pw.Text('Generated: ${DateTime.now().toIso8601String().substring(0, 10)} | Currency: $currency'),
+          pw.SizedBox(height: 10),
+          pw.Divider(),
+          pw.SizedBox(height: 8),
+          pw.Text(
+            'Financial Health Score: ${report.score}/100',
+            style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold),
+          ),
+          pw.SizedBox(height: 6),
+          pw.Text('Cash & Bank: ${money(report.cashTotal, cur: currency)}'),
+          pw.Text('Total Revenue: ${money(report.revenueTotal, cur: currency)}'),
+          pw.Text('Total Expenses: ${money(report.expenseTotal, cur: currency)}'),
+          pw.Text('Net Profit: ${money(report.netProfit, cur: currency)}'),
+          if (report.runwayMonths > 0)
+            pw.Text('Cash Runway: ${report.runwayMonths.toStringAsFixed(1)} months'),
+          if (report.topExpenses.isNotEmpty) ...[
+            pw.SizedBox(height: 14),
+            pw.Text('Top Expense Drivers:', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+            pw.SizedBox(height: 4),
+            ...report.topExpenses.map(
+              (e) => pw.Text('• ${e.code} ${e.name}: ${money(e.amount, cur: currency)} (${e.sharePct.toStringAsFixed(1)}%)'),
+            ),
+          ],
+          if (report.forecast.isNotEmpty) ...[
+            pw.SizedBox(height: 14),
+            pw.Text('OLS Linear Regression Forecast:', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+            pw.SizedBox(height: 4),
+            ...report.forecast.map(
+              (f) => pw.Text(
+                '• ${f.labelEn}: Rev ${money(f.projectedRevenue, cur: currency)} | Exp ${money(f.projectedExpenses, cur: currency)} | Net ${money(f.projectedNet, cur: currency)}',
+              ),
+            ),
+          ],
+          if (report.insights.isNotEmpty) ...[
+            pw.SizedBox(height: 14),
+            pw.Text('Audit & Risk Insights:', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+            pw.SizedBox(height: 4),
+            ...report.insights.map(
+              (i) => pw.Text('• [${i.severity.toUpperCase()}] ${i.titleEn}: ${i.detailEn}'),
+            ),
+          ],
+        ],
+      ),
+    );
+    final bytes = await doc.save();
+    return saveExportBytes('bayan_smart_report.pdf', bytes);
   }
 }

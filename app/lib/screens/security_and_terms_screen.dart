@@ -1,4 +1,6 @@
+import 'package:bayan_core/bayan_core.dart';
 import 'package:flutter/material.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/app_providers.dart';
@@ -12,7 +14,35 @@ class PinLockScreen extends ConsumerStatefulWidget {
 
 class _PinLockScreenState extends ConsumerState<PinLockScreen> {
   final _pinCtrl = TextEditingController();
+  final _auth = LocalAuthentication();
   String _err = '';
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && ref.read(settingsProvider).biometricEnabled) {
+        _tryBiometric();
+      }
+    });
+  }
+
+  Future<void> _tryBiometric() async {
+    try {
+      final can = await _auth.canCheckBiometrics || await _auth.isDeviceSupported();
+      if (!can) return;
+      final isAr = ref.read(settingsProvider).isAr;
+      final ok = await _auth.authenticate(
+        localizedReason: isAr ? 'فتح قفل بيان برو بالبصمة' : 'Unlock Bayan Pro with biometrics',
+        options: const AuthenticationOptions(biometricOnly: true, stickyAuth: true),
+      );
+      if (ok && mounted) {
+        ref.read(settingsProvider.notifier).unlock();
+      }
+    } catch (_) {
+      // Fallback safely to PIN on unsupported platforms/tests
+    }
+  }
 
   @override
   void dispose() {
@@ -20,12 +50,38 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen> {
     super.dispose();
   }
 
-  void _verify() {
+  Future<void> _verify() async {
     final settings = ref.read(settingsProvider);
-    if (_pinCtrl.text.trim() == settings.pinCode) {
-      ref.read(settingsProvider.notifier).unlock();
+    final now = DateTime.now();
+    final lockUntil = settings.pinLockoutUntil;
+    if (lockUntil != null && now.isBefore(lockUntil)) {
+      final secs = lockUntil.difference(now).inSeconds + 1;
+      setState(() => _err = settings.isAr
+          ? 'محاولات كثيرة — انتظر $secs ثانية'
+          : 'Too many attempts — wait ${secs}s');
+      return;
+    }
+    final entered = _pinCtrl.text.trim();
+    if (BackupCrypto.verifyPin(entered, settings.pinCode)) {
+      await ref.read(settingsProvider.notifier).resetPinFailures();
+      if (!settings.pinCode.startsWith('PIN_V1:')) {
+        await ref.read(settingsProvider.notifier).setPin(entered);
+      }
+      if (mounted) ref.read(settingsProvider.notifier).unlock();
     } else {
-      setState(() => _err = settings.isAr ? 'رمز المرور غير صحيح' : 'Incorrect PIN');
+      await ref.read(settingsProvider.notifier).recordPinFailure();
+      if (!mounted) return;
+      final updated = ref.read(settingsProvider);
+      if (updated.pinLockoutUntil != null && DateTime.now().isBefore(updated.pinLockoutUntil!)) {
+        setState(() => _err = settings.isAr
+            ? 'تم قفل الإدخال 30 ثانية لكثرة المحاولات'
+            : 'Locked for 30s after 5 failed attempts');
+      } else {
+        final left = 5 - updated.pinFailedAttempts;
+        setState(() => _err = settings.isAr
+            ? 'رمز المرور غير صحيح ($left محاولات متبقية)'
+            : 'Incorrect PIN ($left attempts left)');
+      }
     }
   }
 
@@ -79,6 +135,17 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen> {
                       child: Text(isAr ? 'فتح القفل' : 'Unlock'),
                     ),
                   ),
+                  if (ref.watch(settingsProvider).biometricEnabled) ...[
+                    const SizedBox(height: 10),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        onPressed: _tryBiometric,
+                        icon: const Icon(Icons.fingerprint),
+                        label: Text(isAr ? 'الفتح بالبصمة / Face ID' : 'Unlock with Biometrics'),
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),

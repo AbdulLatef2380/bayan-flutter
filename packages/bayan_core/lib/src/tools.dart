@@ -152,7 +152,7 @@ List<List<dynamic>> toolDep(Map<String, dynamic> v, {String cur = 'SAR'}) {
     throw const CalcException(CalcError.invalid, 'Invalid number');
   }
   final base = cost - salv;
-  List<double> units = [];
+  final units = <double>[];
   double total = 0;
   int years;
 

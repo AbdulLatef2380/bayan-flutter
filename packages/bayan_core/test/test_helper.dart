@@ -24,7 +24,7 @@ CalcError mapPythonError(String pyError) {
         msg.contains('factorial') ||
         msg.contains('undefined tangent') ||
         msg.contains('too large')) {
-      return CalcError.domain;
+      return CalcError.invalid;
     }
     return CalcError.invalid;
   }

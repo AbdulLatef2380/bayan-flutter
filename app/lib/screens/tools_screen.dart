@@ -6,7 +6,9 @@ import 'package:share_plus/share_plus.dart';
 
 import '../providers/app_providers.dart';
 import '../services/export_service.dart';
+import '../widgets/bayan_ui.dart';
 import '../widgets/rows_result_view.dart';
+import 'command_palette_and_help.dart';
 
 class ToolFieldSpec {
   final String key;
@@ -198,9 +200,17 @@ class _ToolsHubScreenState extends ConsumerState<ToolsHubScreen> {
   String _cat = 'ALL';
   String _query = '';
 
+  String _catKeyFor(String toolKey) {
+    for (final e in _toolCategories.entries) {
+      if (e.value.contains(toolKey)) return e.key;
+    }
+    return 'UTIL';
+  }
+
   @override
   Widget build(BuildContext context) {
     final isAr = ref.watch(settingsProvider).isAr;
+    final cs = Theme.of(context).colorScheme;
     final q = _query.trim().toLowerCase();
     final filtered = allToolSpecs.where((t) {
       if (_cat != 'ALL' && !(_toolCategories[_cat]?.contains(t.key) ?? false)) {
@@ -220,77 +230,106 @@ class _ToolsHubScreenState extends ConsumerState<ToolsHubScreen> {
       ('UTIL', isAr ? 'أدوات مساعدة' : 'Utilities'),
     ];
 
+    String catLabel(String key) =>
+        cats.firstWhere((c) => c.$1 == key, orElse: () => cats.first).$2;
+
+    final accents = <String, Color>{
+      'SALES': cs.primary,
+      'FIN': cs.secondary,
+      'CAP': Color.lerp(cs.primary, cs.secondary, 0.5) ?? cs.primary,
+      'UTIL': Color.lerp(cs.secondary, cs.primary, 0.25) ?? cs.secondary,
+    };
+
     return Scaffold(
-      appBar: AppBar(title: Text(isAr ? 'الأدوات المالية (21)' : 'Financial Tools (21)')),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
-            child: TextField(
-              decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search),
-                hintText: isAr ? 'ابحث عن أداة...' : 'Search tools...',
-                isDense: true,
-              ),
-              onChanged: (v) => setState(() => _query = v),
-            ),
+      appBar: AppBar(
+        title: Text(
+          isAr
+              ? 'الأدوات المالية (${allToolSpecs.length})'
+              : 'Financial Tools (${allToolSpecs.length})',
+        ),
+        actions: [
+          IconButton(
+            tooltip: isAr ? 'الأوامر والبحث (Ctrl+K)' : 'Command Palette (Ctrl+K)',
+            icon: const Icon(Icons.manage_search_rounded),
+            onPressed: () => showCommandPalette(context, ref),
           ),
-          SizedBox(
-            height: 44,
-            child: ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              scrollDirection: Axis.horizontal,
-              itemCount: cats.length,
-              separatorBuilder: (_, __) => const SizedBox(width: 6),
-              itemBuilder: (_, i) {
-                final (id, label) = cats[i];
-                return FilterChip(
-                  label: Text(label),
-                  selected: _cat == id,
-                  onSelected: (_) => setState(() => _cat = id),
-                );
-              },
-            ),
-          ),
-          Expanded(
-            child: GridView.builder(
-              padding: const EdgeInsets.all(12),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                mainAxisSpacing: 10,
-                crossAxisSpacing: 10,
-                childAspectRatio: 1.55,
-              ),
-              itemCount: filtered.length,
-              itemBuilder: (ctx, i) {
-                final t = filtered[i];
-                return InkWell(
-                  borderRadius: BorderRadius.circular(14),
-                  onTap: () => context.go('/tools/${t.key}'),
-                  child: Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(t.icon, color: Theme.of(context).colorScheme.primary),
-                          const SizedBox(height: 8),
-                          Text(
-                            isAr ? t.titleAr : t.titleEn,
-                            textAlign: TextAlign.center,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
+          IconButton(
+            tooltip: isAr ? 'الإعدادات' : 'Settings',
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => context.push('/settings'),
           ),
         ],
+      ),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 900),
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(14, 6, 14, 6),
+                child: TextField(
+                  textInputAction: TextInputAction.search,
+                  decoration: InputDecoration(
+                    prefixIcon: const Icon(Icons.search_rounded),
+                    hintText: isAr ? 'ابحث عن أداة...' : 'Search tools...',
+                    isDense: true,
+                  ),
+                  onChanged: (v) => setState(() => _query = v),
+                ),
+              ),
+              SizedBox(
+                height: 46,
+                child: ListView.separated(
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  scrollDirection: Axis.horizontal,
+                  itemCount: cats.length,
+                  separatorBuilder: (_, __) => const SizedBox(width: 6),
+                  itemBuilder: (_, i) {
+                    final (id, label) = cats[i];
+                    return ChoiceChip(
+                      label: Text(label),
+                      selected: _cat == id,
+                      showCheckmark: false,
+                      onSelected: (_) => setState(() => _cat = id),
+                    );
+                  },
+                ),
+              ),
+              Expanded(
+                child: filtered.isEmpty
+                    ? EmptyState(
+                        icon: Icons.search_off_rounded,
+                        title: isAr ? 'لا توجد أداة بهذا الاسم' : 'No tool found',
+                        message: isAr
+                            ? 'جرّب كلمة أخرى أو اختر تصنيفاً مختلفاً.'
+                            : 'Try another word or pick a different category.',
+                      )
+                    : GridView.builder(
+                        padding: const EdgeInsets.fromLTRB(14, 8, 14, 20),
+                        gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                          maxCrossAxisExtent: 300,
+                          mainAxisSpacing: 12,
+                          crossAxisSpacing: 12,
+                          mainAxisExtent: FeatureTile.extentFor(context),
+                        ),
+                        itemCount: filtered.length,
+                        itemBuilder: (ctx, i) {
+                          final t = filtered[i];
+                          final ck = _catKeyFor(t.key);
+                          return FeatureTile(
+                            index: i,
+                            icon: t.icon,
+                            title: isAr ? t.titleAr : t.titleEn,
+                            subtitle: catLabel(ck),
+                            accent: accents[ck],
+                            onTap: () => context.go('/tools/${t.key}'),
+                          );
+                        },
+                      ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

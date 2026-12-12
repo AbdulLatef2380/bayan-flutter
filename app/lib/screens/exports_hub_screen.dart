@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:bayan_core/bayan_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
@@ -37,7 +38,8 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
   Future<void> _exportAll(bool isAr) async {
     setState(() => _busy = true);
     try {
-      final books = ref.read(booksProvider).valueOrNull ?? await ref.read(databaseProvider).loadAccountingBooks();
+      final books = ref.read(booksProvider).valueOrNull ??
+          await ref.read(databaseProvider).loadAccountingBooks();
       final s = ref.read(settingsProvider);
       final files = await BayanExportService.exportAllAccounting(
         books: books,
@@ -46,6 +48,15 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
         companyName: s.companyName,
         companyTaxId: s.companyTaxId,
       );
+      final user = ref.read(activeUserProvider);
+      await ref.read(databaseProvider).addAuditLog(
+            actorName: user.name,
+            actorRole: user.role,
+            action: 'EXPORT_ALL_TABULAR',
+            entityType: 'export',
+            entityId: '0',
+            summary: '${files.length} CSV/XLSX files',
+          );
       await _refresh();
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -62,10 +73,22 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
   }
 
   Future<void> _exportZip(bool isAr) async {
+    if (!RolePermissions.canManageUsers(ref.read(activeUserProvider).role)) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+              content: Text(isAr
+                  ? 'صلاحية المالك مطلوبة لتصدير الأرشيف الكامل'
+                  : 'Owner permission required for full backup ZIP')),
+        );
+      }
+      return;
+    }
     setState(() => _busy = true);
     try {
       final db = ref.read(databaseProvider);
-      final books = ref.read(booksProvider).valueOrNull ?? await ref.read(databaseProvider).loadAccountingBooks();
+      final books = ref.read(booksProvider).valueOrNull ??
+          await ref.read(databaseProvider).loadAccountingBooks();
       final s = ref.read(settingsProvider);
       final jsonBackup = await BayanProImporter.exportJson(db);
       final zipFile = await BayanExportService.writeExportZip(
@@ -77,13 +100,84 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
         companyTaxId: s.companyTaxId,
       );
       await _refresh();
-      await Share.shareXFiles([XFile(zipFile.path)], subject: 'Bayan Pro Archive');
+      await Share.shareXFiles([XFile(zipFile.path)],
+          subject: 'Bayan Pro Archive');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _exportQrPdf(bool isAr) async {
+    setState(() => _busy = true);
+    try {
+      final books = ref.read(booksProvider).valueOrNull ??
+          await ref.read(databaseProvider).loadAccountingBooks();
+      final s = ref.read(settingsProvider);
+      final file = await BayanExportService.exportQrCodeSummaryPdf(
+        books: books,
+        currency: s.cur,
+        companyName: s.companyName,
+        companyTaxId: s.companyTaxId,
+      );
+      final user = ref.read(activeUserProvider);
+      await ref.read(databaseProvider).addAuditLog(
+            actorName: user.name,
+            actorRole: user.role,
+            action: 'EXPORT_QR_PDF',
+            entityType: 'export',
+            entityId: '0',
+            summary: 'bayan_summary_qr.pdf',
+          );
+      await _refresh();
+      await Share.shareXFiles([XFile(file.path)],
+          subject: 'Bayan Pro QR Summary');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _exportBarcodePdf(bool isAr) async {
+    setState(() => _busy = true);
+    try {
+      final books = ref.read(booksProvider).valueOrNull ??
+          await ref.read(databaseProvider).loadAccountingBooks();
+      final items = ref.read(inventoryItemsProvider);
+      final s = ref.read(settingsProvider);
+      final file = await BayanExportService.exportBarcodeSheetPdf(
+        books: books,
+        items: items,
+        currency: s.cur,
+        companyName: s.companyName,
+      );
+      final user = ref.read(activeUserProvider);
+      await ref.read(databaseProvider).addAuditLog(
+            actorName: user.name,
+            actorRole: user.role,
+            action: 'EXPORT_BARCODE_PDF',
+            entityType: 'export',
+            entityId: '0',
+            summary: 'bayan_barcodes.pdf',
+          );
+      await _refresh();
+      await Share.shareXFiles([XFile(file.path)],
+          subject: 'Bayan Pro Barcode Labels');
     } finally {
       if (mounted) setState(() => _busy = false);
     }
   }
 
   Future<void> _importTabular(bool isAr) async {
+    if (!RolePermissions.canPost(ref.read(activeUserProvider).role)) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+              content: Text(isAr
+                  ? 'دورك للقراءة فقط لا يسمح بالاستيراد'
+                  : 'Read-only role cannot import rows')),
+        );
+      }
+      return;
+    }
     setState(() => _busy = true);
     try {
       final res = await FilePicker.pickFiles(
@@ -94,7 +188,8 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
       final picked = res.first;
       if (picked.path == null) return;
       final bytes = await File(picked.path!).readAsBytes();
-      final rows = BayanImportBackupService.readTabularBytes(picked.name, bytes);
+      final rows =
+          BayanImportBackupService.readTabularBytes(picked.name, bytes);
       final db = ref.read(databaseProvider);
 
       int count = 0;
@@ -112,14 +207,17 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(isAr ? 'تم استيراد $count سجل بنجاح' : 'Imported $count records'),
+            content: Text(isAr
+                ? 'تم استيراد $count سجل بنجاح'
+                : 'Imported $count records'),
           ),
         );
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(isAr ? 'فشل الاستيراد: $e' : 'Import failed: $e')),
+          SnackBar(
+              content: Text(isAr ? 'فشل الاستيراد: $e' : 'Import failed: $e')),
         );
       }
     } finally {
@@ -134,7 +232,8 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
       csv.codeUnits,
     );
     await _refresh();
-    await Share.shareXFiles([XFile(file.path)], text: 'Bayan Pro Template ($_importKind)');
+    await Share.shareXFiles([XFile(file.path)],
+        text: 'Bayan Pro Template ($_importKind)');
   }
 
   @override
@@ -156,7 +255,8 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
                 children: [
                   Text(
                     isAr ? 'تصدير الدفاتر الشامل' : 'Export All Accounting',
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold, fontSize: 15),
                   ),
                   const SizedBox(height: 8),
                   Row(
@@ -165,7 +265,8 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
                         child: FilledButton.icon(
                           onPressed: _busy ? null : () => _exportAll(isAr),
                           icon: const Icon(Icons.table_chart_outlined),
-                          label: Text(isAr ? 'تصدير CSV + Excel' : 'Export CSV + XLSX'),
+                          label: Text(
+                              isAr ? 'تصدير CSV + Excel' : 'Export CSV + XLSX'),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -173,7 +274,49 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
                         child: OutlinedButton.icon(
                           onPressed: _busy ? null : () => _exportZip(isAr),
                           icon: const Icon(Icons.folder_zip_outlined),
-                          label: Text(isAr ? 'حزمة ZIP كاملة' : 'Full ZIP Bundle'),
+                          label:
+                              Text(isAr ? 'حزمة ZIP كاملة' : 'Full ZIP Bundle'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    isAr
+                        ? 'تصدير المستندات الرقمية'
+                        : 'QR Code & Barcode Export',
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold, fontSize: 15),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: FilledButton.icon(
+                          onPressed: _busy ? null : () => _exportQrPdf(isAr),
+                          icon: const Icon(Icons.qr_code_2),
+                          label: Text(isAr ? 'تصدير QR Code' : 'Export QR PDF'),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed:
+                              _busy ? null : () => _exportBarcodePdf(isAr),
+                          icon: const Icon(Icons.view_week_outlined),
+                          label: Text(isAr
+                              ? 'تصدير باركود (Code 128)'
+                              : 'Export Barcode PDF'),
                         ),
                       ),
                     ],
@@ -191,24 +334,32 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
                 children: [
                   Text(
                     isAr ? 'استيراد CSV / Excel' : 'Import CSV / Excel',
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold, fontSize: 15),
                   ),
                   const SizedBox(height: 8),
                   DropdownButtonFormField<String>(
                     value: _importKind,
-                    decoration: InputDecoration(labelText: isAr ? 'نوع البيانات' : 'Import type'),
+                    decoration: InputDecoration(
+                        labelText: isAr ? 'نوع البيانات' : 'Import type'),
                     items: [
                       DropdownMenuItem(
                         value: 'journal',
-                        child: Text(isAr ? 'قيود اليومية (CSV/XLSX)' : 'Journal Entries (CSV/XLSX)'),
+                        child: Text(isAr
+                            ? 'قيود اليومية (CSV/XLSX)'
+                            : 'Journal Entries (CSV/XLSX)'),
                       ),
                       DropdownMenuItem(
                         value: 'coa',
-                        child: Text(isAr ? 'دليل الحسابات (CSV/XLSX)' : 'Chart of Accounts (CSV/XLSX)'),
+                        child: Text(isAr
+                            ? 'دليل الحسابات (CSV/XLSX)'
+                            : 'Chart of Accounts (CSV/XLSX)'),
                       ),
                       DropdownMenuItem(
                         value: 'debts',
-                        child: Text(isAr ? 'الذمم والديون (CSV/XLSX)' : 'Debts & Balances (CSV/XLSX)'),
+                        child: Text(isAr
+                            ? 'الذمم والديون (CSV/XLSX)'
+                            : 'Debts & Balances (CSV/XLSX)'),
                       ),
                     ],
                     onChanged: (v) {
@@ -222,7 +373,9 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
                         child: FilledButton.icon(
                           onPressed: _busy ? null : () => _importTabular(isAr),
                           icon: const Icon(Icons.upload_file),
-                          label: Text(isAr ? 'اختيار ملف واستيراد' : 'Pick File & Import'),
+                          label: Text(isAr
+                              ? 'اختيار ملف واستيراد'
+                              : 'Pick File & Import'),
                         ),
                       ),
                       const SizedBox(width: 8),
@@ -239,7 +392,9 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
           ),
           const SizedBox(height: 12),
           Text(
-            isAr ? 'الملفات المصدرة (${_files.length})' : 'Exported Files (${_files.length})',
+            isAr
+                ? 'الملفات المصدرة (${_files.length})'
+                : 'Exported Files (${_files.length})',
             style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
           ),
           const SizedBox(height: 6),
@@ -248,7 +403,9 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
               child: Padding(
                 padding: const EdgeInsets.all(20),
                 child: Center(
-                  child: Text(isAr ? 'لا توجد ملفات مصدرة بعد' : 'No exported files yet'),
+                  child: Text(isAr
+                      ? 'لا توجد ملفات مصدرة بعد'
+                      : 'No exported files yet'),
                 ),
               ),
             )
@@ -267,7 +424,8 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
                                 ? Icons.picture_as_pdf
                                 : Icons.description_outlined,
                   ),
-                  title: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  title:
+                      Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
                   subtitle: Text('$sizeKb KB'),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,

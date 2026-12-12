@@ -7,6 +7,8 @@ import 'package:share_plus/share_plus.dart';
 
 import '../providers/app_providers.dart';
 import '../services/export_service.dart';
+import '../widgets/alerts_center_sheet.dart';
+import '../widgets/bayan_ui.dart';
 import '../widgets/rows_result_view.dart';
 import 'command_palette_and_help.dart';
 
@@ -19,15 +21,99 @@ class BooksHubScreen extends ConsumerWidget {
     final isAr = settings.isAr;
     final booksAsync = ref.watch(booksProvider);
     final debts = ref.watch(debtsProvider);
+    final invItems = ref.watch(inventoryItemsProvider);
+    final lowStockCount = invItems.where((it) => it.isLowStock).length;
+    final companiesState = ref.watch(companiesProvider);
     final theme = Theme.of(context);
+    final cs = theme.colorScheme;
 
     final items = [
-      ('/books/journal-entry', Icons.post_add, isAr ? 'قيد يومية' : 'Journal entry'),
-      ('/books/journal', Icons.menu_book, isAr ? 'دفتر اليومية' : 'Journal book'),
-      ('/books/ledger', Icons.account_balance, isAr ? 'الأستاذ وميزان المراجعة' : 'Ledger & trial balance'),
-      ('/books/coa', Icons.folder_open, isAr ? 'دليل الحسابات' : 'Chart of accounts'),
-      ('/books/statements', Icons.assessment, isAr ? 'القوائم المالية' : 'Financial statements'),
-      ('/books/inventory', Icons.inventory_2_outlined, isAr ? 'تقييم المخزون' : 'Inventory valuation'),
+      (
+        '/books/journal-entry',
+        Icons.post_add,
+        isAr ? 'قيد يومية' : 'Journal entry',
+        isAr ? 'سجّل قيداً مزدوجاً متوازناً' : 'Post a balanced double entry',
+        cs.primary,
+      ),
+      (
+        '/books/journal',
+        Icons.menu_book,
+        isAr ? 'دفتر اليومية' : 'Journal book',
+        isAr ? 'استعرض وعدّل القيود المرحّلة' : 'Review and manage entries',
+        cs.secondary,
+      ),
+      (
+        '/books/ledger',
+        Icons.account_balance,
+        isAr ? 'الأستاذ وميزان المراجعة' : 'Ledger & trial balance',
+        isAr ? 'أرصدة وحركة كل حساب' : 'Balances and movements',
+        cs.primary,
+      ),
+      (
+        '/books/coa',
+        Icons.folder_open,
+        isAr ? 'دليل الحسابات' : 'Chart of accounts',
+        isAr ? 'أضف الحسابات وأكوادها' : 'Manage accounts and codes',
+        cs.secondary,
+      ),
+      (
+        '/books/statements',
+        Icons.assessment,
+        isAr ? 'القوائم المالية' : 'Financial statements',
+        isAr ? 'قائمة الدخل والمركز المالي' : 'Income statement & balance sheet',
+        cs.primary,
+      ),
+      (
+        '/books/stock',
+        Icons.warehouse_outlined,
+        isAr ? 'إدارة المخزون الفعلي' : 'Perpetual Inventory',
+        isAr
+            ? '${invItems.length} صنف${lowStockCount > 0 ? ' · $lowStockCount نواقص' : ''}'
+            : '${invItems.length} items${lowStockCount > 0 ? ' · $lowStockCount low' : ''}',
+        cs.primary,
+      ),
+      (
+        '/books/inventory',
+        Icons.inventory_2_outlined,
+        isAr ? 'تقييم المخزون' : 'Inventory valuation',
+        isAr ? 'FIFO و LIFO والمتوسط المرجح' : 'FIFO, LIFO, weighted average',
+        cs.secondary,
+      ),
+      (
+        '/books/periods',
+        Icons.lock_clock_outlined,
+        isAr ? 'الفترات المالية والإقفال' : 'Fiscal Periods & Closing',
+        isAr ? 'إقفال الفترات وترحيل الأرصدة' : 'Lock periods, closing & rollover',
+        cs.primary,
+      ),
+      (
+        '/books/audit',
+        Icons.verified_user_outlined,
+        isAr ? 'سجل التدقيق والصلاحيات' : 'Audit Log & Roles',
+        isAr ? 'من عدّل ماذا ومتى والأدوار' : 'Audit trail & user permissions',
+        cs.secondary,
+      ),
+      (
+        '/books/assets',
+        Icons.precision_manufacturing_outlined,
+        isAr ? 'الأصول الثابتة والإهلاك' : 'Fixed Assets & Depreciation',
+        isAr ? 'سجل الأصول وإهلاك شهري تلقائي' : 'Asset register & monthly depreciation',
+        cs.primary,
+      ),
+      (
+        '/books/budgets',
+        Icons.track_changes_outlined,
+        isAr ? 'الموازنات والرقابة' : 'Budgets vs Actuals',
+        isAr ? 'مقارنة المخطط بالفعلي وتنبيه التجاوز' : 'Planned vs actual with alerts',
+        cs.secondary,
+      ),
+      (
+        '/books/recurring',
+        Icons.repeat_rounded,
+        isAr ? 'القيود الدورية والمستحقات' : 'Recurring & Accruals',
+        isAr ? 'قيود متكررة وتسويات المقدم والمستحق' : 'Auto-repeating & period accruals',
+        cs.primary,
+      ),
     ];
 
     final books = booksAsync.valueOrNull;
@@ -38,51 +124,45 @@ class BooksHubScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        titleSpacing: 12,
+        titleSpacing: 14,
         title: Row(
           children: [
             Flexible(
               child: Text(
                 isAr ? 'الدفاتر' : 'Books',
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontWeight: FontWeight.bold),
+                style: const TextStyle(fontWeight: FontWeight.w800),
               ),
             ),
             const SizedBox(width: 8),
-            InkWell(
-              borderRadius: BorderRadius.circular(20),
+            PillButton(
+              label: isAr ? 'الحاسبة' : 'Calculator',
+              icon: Icons.calculate_outlined,
+              color: cs.secondary,
               onTap: () => context.go('/calc'),
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.secondary.withOpacity(0.14),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: theme.colorScheme.secondary.withOpacity(0.35),
-                  ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(Icons.calculate_outlined, size: 14, color: theme.colorScheme.secondary),
-                    const SizedBox(width: 4),
-                    Text(
-                      isAr ? 'الحاسبة' : 'Calculator',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w600,
-                        color: theme.colorScheme.secondary,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
             ),
           ],
         ),
         actions: [
+          Builder(builder: (ctx) {
+            final alertCount = collectActiveAlerts(ref, isAr: isAr).length;
+            return IconButton(
+              tooltip: isAr ? 'التنبيهات والمهام' : 'Alerts Center',
+              icon: Badge(
+                isLabelVisible: alertCount > 0,
+                label: Text('$alertCount'),
+                child: const Icon(Icons.notifications_outlined),
+              ),
+              onPressed: () => showAlertsCenterSheet(context, ref, isAr: isAr),
+            );
+          }),
           IconButton(
-            tooltip: isAr ? 'الأوامر والبحث' : 'Command Palette',
+            tooltip: isAr ? 'مركز المعالجة الذكية (محلي 100%)' : 'Smart Processing Hub',
+            icon: const Icon(Icons.auto_awesome),
+            onPressed: () => context.go('/business/ai'),
+          ),
+          IconButton(
+            tooltip: isAr ? 'الأوامر والبحث (Ctrl+K)' : 'Command Palette (Ctrl+K)',
             icon: const Icon(Icons.search),
             onPressed: () => showCommandPalette(context, ref),
           ),
@@ -98,114 +178,92 @@ class BooksHubScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(14),
-        children: [
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: _KpiTile(
-                      label: isAr ? 'القيود' : 'Entries',
-                      value: settings.fmtNum('$entryCount'),
-                      color: theme.colorScheme.primary,
+      floatingActionButton: FloatingActionButton.extended(
+        heroTag: null,
+        onPressed: () => context.go('/books/journal-entry'),
+        icon: const Icon(Icons.add_rounded),
+        label: Text(isAr ? 'قيد جديد' : 'New entry'),
+      ),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 900),
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(14, 8, 14, 96),
+            children: [
+              FadeSlideIn(
+                child: HeroCard(
+                  icon: Icons.auto_stories_rounded,
+                  title: isAr ? 'دفاترك المحاسبية' : 'Your accounting books',
+                  subtitle: isAr
+                      ? 'قيد مزدوج دقيق وتقارير جاهزة في ثوانٍ'
+                      : 'Precise double-entry and instant reports',
+                  stats: [
+                    HeroStat(isAr ? 'القيود' : 'Entries', settings.fmtNum('$entryCount')),
+                    HeroStat(isAr ? 'الحسابات' : 'Accounts', settings.fmtNum('$acctCount')),
+                    HeroStat(
+                      isAr ? 'صافي الذمم' : 'Net Debts',
+                      settings.fmtNum(money(netDebts, cur: settings.cur)),
                     ),
-                  ),
-                  Expanded(
-                    child: _KpiTile(
-                      label: isAr ? 'الحسابات' : 'Accounts',
-                      value: settings.fmtNum('$acctCount'),
-                      color: theme.colorScheme.secondary,
-                    ),
-                  ),
-                  Expanded(
-                    child: _KpiTile(
-                      label: isAr ? 'صافي الذمم' : 'Net Debts',
-                      value: settings.fmtNum(money(netDebts, cur: settings.cur)),
-                      color: netDebts >= 0 ? Colors.green : Colors.orange,
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
-              childAspectRatio: 1.35,
-            ),
-            itemCount: items.length,
-            itemBuilder: (ctx, i) {
-              final (route, icon, title) = items[i];
-              return InkWell(
-                borderRadius: BorderRadius.circular(14),
-                onTap: () => context.go(route),
-                child: Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(14),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(icon, size: 32, color: theme.colorScheme.primary),
-                        const SizedBox(height: 10),
-                        Text(
-                          title,
-                          textAlign: TextAlign.center,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontWeight: FontWeight.w600),
-                        ),
-                      ],
+              if (companiesState.companies.length > 1)
+                Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: ActionChip(
+                      avatar: const Icon(Icons.apartment_outlined, size: 16),
+                      label: Text('${companiesState.active.name} · ${settings.cur}'),
+                      onPressed: () => context.push('/settings'),
                     ),
                   ),
                 ),
-              );
-            },
+              if (lowStockCount > 0)
+                Padding(
+                  padding: const EdgeInsets.only(top: 10),
+                  child: Card(
+                    color: Colors.amber.withValues(alpha: 0.14),
+                    child: ListTile(
+                      leading: const Icon(Icons.warning_amber_rounded, color: Colors.amber),
+                      title: Text(
+                        isAr
+                            ? 'تنبيه مخزون: $lowStockCount صنف عند أو تحت الحد الأدنى'
+                            : 'Stock Alert: $lowStockCount item(s) at or below minimum',
+                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => context.go('/books/stock'),
+                    ),
+                  ),
+                ),
+              SectionLabel(isAr ? 'أقسام الدفاتر' : 'Books sections'),
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: 300,
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
+                  mainAxisExtent: FeatureTile.extentFor(context),
+                ),
+                itemCount: items.length,
+                itemBuilder: (ctx, i) {
+                  final (route, icon, title, sub, color) = items[i];
+                  return FeatureTile(
+                    index: i,
+                    icon: icon,
+                    title: title,
+                    subtitle: sub,
+                    accent: color,
+                    onTap: () => context.go(route),
+                  );
+                },
+              ),
+            ],
           ),
-        ],
+        ),
       ),
-    );
-  }
-}
-
-class _KpiTile extends StatelessWidget {
-  final String label;
-  final String value;
-  final Color color;
-
-  const _KpiTile({required this.label, required this.value, required this.color});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(
-          label,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: Theme.of(context).textTheme.labelSmall,
-        ),
-        const SizedBox(height: 4),
-        FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            value,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 15,
-              color: color,
-              fontFeatures: const [FontFeature.tabularFigures()],
-            ),
-          ),
-        ),
-      ],
     );
   }
 }
@@ -222,6 +280,10 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
     text: DateTime.now().toIso8601String().substring(0, 10),
   );
   final _descCtrl = TextEditingController();
+  final _ccCtrl = TextEditingController();
+  final _fxRateCtrl = TextEditingController(text: '1.0');
+  String _entryCurrency = '';
+  int? _attachedReceiptId;
   final List<(String?, TextEditingController, TextEditingController)> _lines = [
     ('1010', TextEditingController(), TextEditingController()),
     ('3010', TextEditingController(), TextEditingController()),
@@ -232,6 +294,8 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
   void dispose() {
     _dateCtrl.dispose();
     _descCtrl.dispose();
+    _ccCtrl.dispose();
+    _fxRateCtrl.dispose();
     for (final l in _lines) {
       l.$2.dispose();
       l.$3.dispose();
@@ -283,10 +347,99 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                 decoration: InputDecoration(labelText: isAr ? 'التاريخ (YYYY-MM-DD)' : 'Date'),
               ),
               const SizedBox(height: 10),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: (isAr
+                        ? ['إيجار', 'رواتب', 'كهرباء', 'مبيعات نقدية', 'تحويل بنكك']
+                        : ['Rent', 'Salaries', 'Electricity', 'Cash sales', 'Bank transfer'])
+                    .map(
+                      (kw) => ActionChip(
+                        label: Text(kw, style: const TextStyle(fontSize: 12)),
+                        onPressed: () {
+                          _descCtrl.text = kw;
+                          setState(() {});
+                        },
+                      ),
+                    )
+                    .toList(),
+              ),
+              const SizedBox(height: 8),
               TextField(
                 controller: _descCtrl,
+                onChanged: (_) => setState(() {}),
                 decoration: InputDecoration(labelText: isAr ? 'البيان' : 'Description'),
               ),
+              Builder(builder: (context) {
+                final draft = BayanSmartAiEngine.parseNaturalLanguageEntry(
+                  _descCtrl.text,
+                  sorted,
+                  books: books,
+                  profile: settings.aiProfile,
+                );
+                if (draft != null) {
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: ActionChip(
+                        avatar: Icon(
+                          draft.learnedFromHistory ? Icons.psychology : Icons.auto_awesome,
+                          size: 16,
+                        ),
+                        label: Text(
+                          isAr
+                              ? 'تعبئة ذكية: ${draft.debitCode} ← ${draft.creditCode}${draft.amount > 0 ? ' (${draft.amount.toStringAsFixed(0)})' : ''} · ${(draft.confidence * 100).round()}%'
+                              : 'AI Fill: Dr ${draft.debitCode} / Cr ${draft.creditCode}${draft.amount > 0 ? ' (${draft.amount.toStringAsFixed(0)})' : ''} · ${(draft.confidence * 100).round()}%',
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            _lines[0] = (draft.debitCode, _lines[0].$2, _lines[0].$3);
+                            if (_lines.length > 1) {
+                              _lines[1] = (draft.creditCode, _lines[1].$2, _lines[1].$3);
+                            }
+                            if (draft.amount > 0) {
+                              final amtStr = draft.amount.toStringAsFixed(2);
+                              _lines[0].$2.text = amtStr;
+                              _lines[0].$3.clear();
+                              if (_lines.length > 1) {
+                                _lines[1].$2.clear();
+                                _lines[1].$3.text = amtStr;
+                              }
+                            }
+                          });
+                        },
+                      ),
+                    ),
+                  );
+                }
+                final suggestion = BayanSmartAiEngine.suggestAccountForDescription(
+                  _descCtrl.text,
+                  sorted,
+                  books: books,
+                  profile: settings.aiProfile,
+                );
+                if (suggestion == null) return const SizedBox.shrink();
+                return Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: ActionChip(
+                      avatar: const Icon(Icons.auto_awesome, size: 16),
+                      label: Text(
+                        isAr
+                            ? 'اقتراح ذكي: ${suggestion.code} ${suggestion.name} (${(suggestion.confidence * 100).round()}%)'
+                            : 'AI Suggest: ${suggestion.code} ${suggestion.name} (${(suggestion.confidence * 100).round()}%)',
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          _lines[0] = (suggestion.code, _lines[0].$2, _lines[0].$3);
+                        });
+                      },
+                    ),
+                  ),
+                );
+              }),
               const SizedBox(height: 14),
               ...List.generate(_lines.length, (i) {
                 final line = _lines[i];
@@ -336,6 +489,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                             Expanded(
                               child: TextField(
                                 controller: line.$2,
+                                onChanged: (_) => setState(() {}),
                                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                                 decoration: InputDecoration(labelText: isAr ? 'مدين' : 'Debit'),
                               ),
@@ -344,6 +498,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                             Expanded(
                               child: TextField(
                                 controller: line.$3,
+                                onChanged: (_) => setState(() {}),
                                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                                 decoration: InputDecoration(labelText: isAr ? 'دائن' : 'Credit'),
                               ),
@@ -355,10 +510,65 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                   ),
                 );
               }),
+              Builder(builder: (context) {
+                var totalDr = 0.0;
+                var totalCr = 0.0;
+                for (final l in _lines) {
+                  totalDr += double.tryParse(l.$2.text.trim()) ?? 0.0;
+                  totalCr += double.tryParse(l.$3.text.trim()) ?? 0.0;
+                }
+                final diff = (totalDr - totalCr).abs();
+                final balanced = diff < 0.005 && totalDr > 0;
+                final cs = Theme.of(context).colorScheme;
+                return Card(
+                  color: balanced
+                      ? Colors.green.withOpacity(0.10)
+                      : (diff > 0.005 ? cs.errorContainer.withOpacity(0.35) : cs.surfaceContainerHighest),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    child: Row(
+                      children: [
+                        Icon(
+                          balanced ? Icons.check_circle_outline : Icons.balance_outlined,
+                          size: 18,
+                          color: balanced ? Colors.green : cs.onSurfaceVariant,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            isAr
+                                ? 'المدين: ${totalDr.toStringAsFixed(2)} | الدائن: ${totalCr.toStringAsFixed(2)} ${balanced ? '· متوازن ✓' : (diff > 0 ? '· الفرق: ${diff.toStringAsFixed(2)}' : '')}'
+                                : 'Dr: ${totalDr.toStringAsFixed(2)} | Cr: ${totalCr.toStringAsFixed(2)} ${balanced ? '· Balanced ✓' : (diff > 0 ? '· Diff: ${diff.toStringAsFixed(2)}' : '')}',
+                            style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                        if (!balanced && diff > 0.005 && _lines.length >= 2)
+                          TextButton(
+                            onPressed: () {
+                              setState(() {
+                                if (totalDr > totalCr) {
+                                  final cur = double.tryParse(_lines.last.$3.text.trim()) ?? 0.0;
+                                  _lines.last.$3.text = (cur + diff).toStringAsFixed(2);
+                                } else {
+                                  final cur = double.tryParse(_lines.last.$2.text.trim()) ?? 0.0;
+                                  _lines.last.$2.text = (cur + diff).toStringAsFixed(2);
+                                }
+                              });
+                            },
+                            child: Text(isAr ? 'موازنة تلقائية' : 'Auto-balance'),
+                          ),
+                      ],
+                    ),
+                  ),
+                );
+              }),
+              const SizedBox(height: 8),
               OutlinedButton.icon(
-                onPressed: () => setState(
-                  () => _lines.add((sorted.first.code, TextEditingController(), TextEditingController())),
-                ),
+                onPressed: sorted.isEmpty
+                    ? null
+                    : () => setState(
+                          () => _lines.add((sorted.first.code, TextEditingController(), TextEditingController())),
+                        ),
                 icon: const Icon(Icons.add),
                 label: Text(isAr ? 'إضافة سطر' : 'Add line'),
               ),
@@ -367,18 +577,122 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(_error, style: TextStyle(color: Theme.of(context).colorScheme.error)),
                 ),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: _ccCtrl,
+                      decoration: InputDecoration(
+                        labelText: isAr ? 'مركز التكلفة / المشروع (اختياري)' : 'Cost Center / Project',
+                        isDense: true,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: DropdownButtonFormField<String>(
+                      value: _entryCurrency,
+                      isExpanded: true,
+                      decoration: InputDecoration(
+                        labelText: isAr ? 'عملة القيد' : 'Currency',
+                        isDense: true,
+                      ),
+                      items: [
+                        DropdownMenuItem(value: '', child: Text(isAr ? 'العملة الأساسية (${settings.cur})' : 'Base (${settings.cur})')),
+                        ...defaultFxRates.keys.map((c) => DropdownMenuItem(value: c, child: Text(c))),
+                      ],
+                      onChanged: (v) {
+                        setState(() {
+                          _entryCurrency = v ?? '';
+                          if (_entryCurrency.isEmpty) {
+                            _fxRateCtrl.text = '1.0';
+                          } else {
+                            final r = ref.read(fxRatesProvider)[_entryCurrency] ?? 1.0;
+                            _fxRateCtrl.text = r.toString();
+                          }
+                        });
+                      },
+                    ),
+                  ),
+                  if (_entryCurrency.isNotEmpty) ...[
+                    const SizedBox(width: 8),
+                    SizedBox(
+                      width: 90,
+                      child: TextField(
+                        controller: _fxRateCtrl,
+                        keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                        decoration: InputDecoration(labelText: isAr ? 'سعر الصرف' : 'FX Rate', isDense: true),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+              const SizedBox(height: 8),
+              Builder(builder: (context) {
+                final receipts = ref.watch(receiptsProvider);
+                if (receipts.isEmpty) return const SizedBox.shrink();
+                return DropdownButtonFormField<int?>(
+                  value: receipts.any((r) => r['id'] == _attachedReceiptId) ? _attachedReceiptId : null,
+                  isExpanded: true,
+                  decoration: InputDecoration(
+                    labelText: isAr ? 'ربط مرفق / صورة إيصال بالقيد (اختياري)' : 'Attach Receipt / Document (Optional)',
+                    isDense: true,
+                    prefixIcon: const Icon(Icons.attach_file, size: 18),
+                  ),
+                  items: [
+                    DropdownMenuItem<int?>(value: null, child: Text(isAr ? 'بدون مرفق' : 'No attachment')),
+                    ...receipts.map((r) => DropdownMenuItem<int?>(
+                          value: (r['id'] as num).toInt(),
+                          child: Text('#${r['id']} · ${(r['note'] ?? '').toString().isEmpty ? r['file_path'] : r['note']}',
+                              overflow: TextOverflow.ellipsis),
+                        )),
+                  ],
+                  onChanged: (v) => setState(() => _attachedReceiptId = v),
+                );
+              }),
               const SizedBox(height: 12),
               FilledButton(
                 onPressed: () async {
                   try {
+                    final rate = _entryCurrency.isEmpty
+                        ? 1.0
+                        : (double.tryParse(a2e(_fxRateCtrl.text).trim()) ?? 1.0);
+                    final cc = _ccCtrl.text.trim();
                     final raw = _lines.map((l) {
                       final code = sorted.any((a) => a.code == l.$1) ? l.$1 : sorted.first.code;
-                      final dr = (parseDecimal(l.$2.text, defaultValue: Decimal.zero) ?? Decimal.zero).toDouble();
-                      final cr = (parseDecimal(l.$3.text, defaultValue: Decimal.zero) ?? Decimal.zero).toDouble();
-                      return [code, dr, cr];
+                      final drF = (parseDecimal(l.$2.text, defaultValue: Decimal.zero) ?? Decimal.zero).toDouble();
+                      final crF = (parseDecimal(l.$3.text, defaultValue: Decimal.zero) ?? Decimal.zero).toDouble();
+                      return [code, drF * rate, crF * rate];
                     }).toList();
-                    final entry = books.validateEntry(_dateCtrl.text, _descCtrl.text, raw);
+                    final validated = books.validateEntry(_dateCtrl.text, _descCtrl.text, raw);
+                    final richLines = <JournalLine>[];
+                    for (var i = 0; i < validated.lines.length; i++) {
+                      final vl = validated.lines[i];
+                      final drF = (parseDecimal(_lines[i].$2.text, defaultValue: Decimal.zero) ?? Decimal.zero).toDouble();
+                      final crF = (parseDecimal(_lines[i].$3.text, defaultValue: Decimal.zero) ?? Decimal.zero).toDouble();
+                      richLines.add(JournalLine(
+                        code: vl.code,
+                        debit: vl.debit,
+                        credit: vl.credit,
+                        costCenter: cc,
+                        currency: _entryCurrency,
+                        fxRate: rate,
+                        foreignAmount: drF > 0 ? drF : crF,
+                      ));
+                    }
+                    final entry = JournalEntry(
+                      id: validated.id,
+                      date: validated.date,
+                      desc: validated.desc,
+                      lines: richLines,
+                      currency: _entryCurrency,
+                      fxRate: rate,
+                    );
                     await ref.read(booksProvider.notifier).postEntry(entry);
+                    if (_attachedReceiptId != null) {
+                      await ref.read(receiptsProvider.notifier).linkToEntry(_attachedReceiptId!, entry.id);
+                    }
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(content: Text(isAr ? 'تم ترحيل القيد #${entry.id}' : 'Entry #${entry.id} posted')),
@@ -503,17 +817,40 @@ class _JournalBookScreenState extends ConsumerState<JournalBookScreen> {
                         title: Text('#${settings.fmtNum(e.id.toString())} · ${settings.fmtDate(e.date)} · ${e.desc}'),
                         subtitle: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
-                          children: e.lines.map((l) {
-                            final acc = books.accountByCode(l.code);
-                            final side = l.debit > Decimal.zero
-                                ? 'Dr ${numfDecimal(l.debit, 2)}'
-                                : 'Cr ${numfDecimal(l.credit, 2)}';
-                            return Text(settings.fmtNum('${l.code} ${acc?.name ?? '?'} — $side'));
-                          }).toList(),
+                          children: [
+                            ...e.lines.map((l) {
+                              final acc = books.accountByCode(l.code);
+                              final side = l.debit > Decimal.zero
+                                  ? 'Dr ${numfDecimal(l.debit, 2)}'
+                                  : 'Cr ${numfDecimal(l.credit, 2)}';
+                              return Text(settings.fmtNum('${l.code} ${acc?.name ?? '?'} — $side'));
+                            }),
+                            Builder(builder: (_) {
+                              final attCount = ref
+                                  .watch(receiptsProvider)
+                                  .where((r) => r['entry_id'] == e.id)
+                                  .length;
+                              if (attCount == 0) return const SizedBox.shrink();
+                              return Text(
+                                isAr ? '📎 مرفقات مرتبطة: $attCount' : '📎 Attachments: $attCount',
+                                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+                              );
+                            }),
+                          ],
                         ),
                         trailing: IconButton(
-                          icon: const Icon(Icons.delete_outline),
-                          onPressed: () => ref.read(booksProvider.notifier).deleteEntry(e.id),
+                          tooltip: isAr ? 'عكس القيد (بدلاً من الحذف)' : 'Reverse Entry',
+                          icon: const Icon(Icons.undo_rounded),
+                          onPressed: () async {
+                            final err = await ref.read(booksProvider.notifier).reverseEntry(e.id);
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(err ?? (isAr ? 'تم عكس القيد #${e.id} بقيد مقابل' : 'Entry #${e.id} reversed')),
+                                ),
+                              );
+                            }
+                          },
                         ),
                       ),
                     );
@@ -891,14 +1228,70 @@ class _FinancialStatementsScreenState extends ConsumerState<FinancialStatementsS
         data: (books) {
           List<List<dynamic>>? rows;
           String? err;
-          try {
-            rows = books.financialStatements(
-              which: _which,
-              period: _period,
-              cur: settings.cur,
+          final todayIso = DateTime.now().toIso8601String().substring(0, 10);
+          final fyStart = _period == 'Current fiscal year' ? fiscalStartIso(fiscalMonth: settings.fiscalMonth) : '1900-01-01';
+          if (_which == 'Cash Flow') {
+            final cf = buildCashFlowStatement(books, fromDate: fyStart, toDate: todayIso);
+            rows = [
+              [isAr ? 'صافي الربح' : 'Net Profit', money(cf.netProfit.toDouble(), cur: settings.cur)],
+              [isAr ? 'التغير في رأس المال العامل' : 'Working Capital Change', money(cf.workingCapitalChange.toDouble(), cur: settings.cur)],
+              [isAr ? 'التدفق النقدي التشغيلي' : 'Operating Cash Flow', money(cf.operatingCashFlow.toDouble(), cur: settings.cur), true],
+              [isAr ? 'التدفق النقدي الاستثماري' : 'Investing Cash Flow', money(cf.investingCashFlow.toDouble(), cur: settings.cur)],
+              [isAr ? 'التدفق النقدي التمويلي' : 'Financing Cash Flow', money(cf.financingCashFlow.toDouble(), cur: settings.cur)],
+              [isAr ? 'صافي التغير في النقد' : 'Net Cash Change', money(cf.netCashChange.toDouble(), cur: settings.cur)],
+              [isAr ? 'النقد الافتتاحي' : 'Opening Cash', money(cf.openingCash.toDouble(), cur: settings.cur)],
+              [isAr ? 'النقد الختامي' : 'Closing Cash', money(cf.closingCash.toDouble(), cur: settings.cur), true],
+            ];
+          } else if (_which == 'Equity Statement') {
+            final eq = buildEquityStatement(books, fromDate: fyStart, toDate: todayIso);
+            rows = [
+              [isAr ? 'حقوق الملكية الافتتاحية' : 'Opening Equity', money(eq.openingEquity.toDouble(), cur: settings.cur)],
+              [isAr ? 'إضافات رأس المال' : 'Capital Contributions', money(eq.capitalContributions.toDouble(), cur: settings.cur)],
+              [isAr ? 'صافي الدخل' : 'Net Income', money(eq.netIncome.toDouble(), cur: settings.cur)],
+              [isAr ? 'المسحوبات' : 'Drawings', money(eq.drawings.toDouble(), cur: settings.cur)],
+              [isAr ? 'حقوق الملكية الختامية' : 'Closing Equity', money(eq.closingEquity.toDouble(), cur: settings.cur), true],
+            ];
+          } else if (_which == 'Comparative Periods') {
+            final yr = DateTime.now().year;
+            final cmp = buildComparativeIncomeStatement(
+              books,
+              p1From: '${yr - 1}-01-01',
+              p1To: '${yr - 1}-12-31',
+              p2From: '$yr-01-01',
+              p2To: '$yr-12-31',
             );
-          } on CalcException catch (e) {
-            err = e.message;
+            rows = [
+              ['TABLE_HEADER', ['Metric', '${yr - 1}', '$yr', 'Variance', '%']],
+              ...cmp.map((r) => [
+                    'TABLE_ROW',
+                    [
+                      r.label,
+                      r.period1.toString(),
+                      r.period2.toString(),
+                      r.variance.toString(),
+                      '${r.variancePct.toStringAsFixed(1)}%',
+                    ],
+                  ]),
+            ];
+          } else if (_which == 'Cost Centers') {
+            final ccs = buildCostCenterReport(books, fromDate: fyStart, toDate: todayIso);
+            rows = [
+              ['TABLE_HEADER', ['Cost Center', 'Revenue', 'Expenses', 'Net Profit']],
+              ...ccs.map((c) => [
+                    'TABLE_ROW',
+                    [c.costCenter, c.revenue.toString(), c.expenses.toString(), c.netProfit.toString()],
+                  ]),
+            ];
+          } else {
+            try {
+              rows = books.financialStatements(
+                which: _which,
+                period: _period,
+                cur: settings.cur,
+              );
+            } on CalcException catch (e) {
+              err = e.message;
+            }
           }
 
           return ListView(
@@ -909,9 +1302,15 @@ class _FinancialStatementsScreenState extends ConsumerState<FinancialStatementsS
                   Expanded(
                     child: DropdownButtonFormField<String>(
                       value: _which,
-                      items: ['Both', 'Income statement', 'Balance sheet']
-                          .map((w) => DropdownMenuItem(value: w, child: Text(w)))
-                          .toList(),
+                      items: [
+                        'Both',
+                        'Income statement',
+                        'Balance sheet',
+                        'Cash Flow',
+                        'Equity Statement',
+                        'Comparative Periods',
+                        'Cost Centers',
+                      ].map((w) => DropdownMenuItem(value: w, child: Text(w))).toList(),
                       onChanged: (v) => setState(() => _which = v ?? 'Both'),
                     ),
                   ),

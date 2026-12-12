@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../providers/app_providers.dart';
+import '../widgets/bayan_ui.dart';
 import 'command_palette_and_help.dart';
 
 class CalculatorScreen extends ConsumerStatefulWidget {
@@ -23,9 +24,94 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
   bool _secondFn = false;
 
   @override
+  void initState() {
+    super.initState();
+    HardwareKeyboard.instance.addHandler(_onHardwareKey);
+  }
+
+  @override
   void dispose() {
+    HardwareKeyboard.instance.removeHandler(_onHardwareKey);
     _convCtrl.dispose();
     super.dispose();
+  }
+
+  /// Physical keyboard entry (desktop / web / tablets with keyboard).
+  /// Ignored while a text field has focus, in converter mode, when another
+  /// tab is showing, or when a page/sheet is open above the calculator.
+  bool _onHardwareKey(KeyEvent event) {
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) return false;
+    if (!mounted || !TickerMode.of(context)) return false;
+    final route = ModalRoute.of(context);
+    if (route != null && !route.isCurrent) return false;
+
+    final kb = HardwareKeyboard.instance;
+    if (kb.isControlPressed || kb.isMetaPressed || kb.isAltPressed) return false;
+
+    final calc = ref.read(calculatorProvider);
+    if (calc.mode == 'converter') return false;
+
+    final focusCtx = FocusManager.instance.primaryFocus?.context;
+    if (focusCtx != null &&
+        (focusCtx.widget is EditableText ||
+            focusCtx.findAncestorWidgetOfExactType<EditableText>() != null)) {
+      return false;
+    }
+
+    final notifier = ref.read(calculatorProvider.notifier);
+    final key = event.logicalKey;
+
+    if (key == LogicalKeyboardKey.backspace) {
+      notifier.backspace();
+      return true;
+    }
+    if (event is KeyRepeatEvent) return false;
+
+    if (key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.numpadEnter) {
+      notifier.evaluate();
+      return true;
+    }
+    if (key == LogicalKeyboardKey.escape || key == LogicalKeyboardKey.delete) {
+      notifier.clear();
+      return true;
+    }
+
+    final ch = event.character;
+    if (ch == null || ch.isEmpty) return false;
+    if (ch == '=') {
+      notifier.evaluate();
+      return true;
+    }
+
+    final isProg = calc.mode == 'programmer';
+    final mapped = switch (ch) {
+      '*' => '×',
+      '/' => '÷',
+      '-' => '−',
+      _ => ch,
+    };
+
+    const common = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '+', '−', '×', '÷', '(', ')', '^'};
+    const sciOnly = {'.', '%', '!'};
+    const progOnly = {'&', '|', '~'};
+    final upper = mapped.toUpperCase();
+    const hex = {'A', 'B', 'C', 'D', 'E', 'F'};
+
+    String? token;
+    if (common.contains(mapped)) {
+      token = mapped;
+    } else if (!isProg && sciOnly.contains(mapped)) {
+      token = mapped;
+    } else if (isProg && progOnly.contains(mapped)) {
+      token = mapped;
+    } else if (isProg && hex.contains(upper)) {
+      token = upper;
+    }
+    if (token == null) return false;
+    if (isProg && !_isDigitAllowed(token, calc.progBase)) return false;
+
+    notifier.append(token);
+    return true;
   }
 
   void _runConvert() {
@@ -53,44 +139,96 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
         builder: (c, sheetRef, _) {
           final hist = sheetRef.watch(calculatorProvider).history;
           final settings = sheetRef.watch(settingsProvider);
-          return Column(
-            children: [
-              ListTile(
-                title: Text(
-                  isAr ? 'السجل (${hist.length})' : 'History (${hist.length})',
-                  style: const TextStyle(fontWeight: FontWeight.bold),
-                ),
-                trailing: TextButton(
-                  onPressed: () => sheetRef.read(calculatorProvider.notifier).clearHistory(),
-                  child: Text(isAr ? 'مسح الكل' : 'Clear all'),
-                ),
-              ),
-              const Divider(height: 1),
-              Expanded(
-                child: hist.isEmpty
-                    ? Center(child: Text(isAr ? 'لا يوجد سجل بعد' : 'No history yet'))
-                    : ListView.builder(
-                        itemCount: hist.length,
-                        itemBuilder: (_, i) {
-                          final (expr, res) = hist[i];
-                          return ListTile(
-                            title: Text(settings.fmtNum(expr)),
-                            trailing: Text(
-                              settings.fmtNum(res),
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontFeatures: [FontFeature.tabularFigures()],
-                              ),
-                            ),
-                            onTap: () {
-                              sheetRef.read(calculatorProvider.notifier).append(res);
-                              Navigator.pop(ctx);
-                            },
-                          );
-                        },
+          final theme = Theme.of(c);
+          return SizedBox(
+            height: MediaQuery.sizeOf(c).height * 0.55,
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 12, 6),
+                  child: Row(
+                    children: [
+                      Icon(Icons.history_rounded, color: theme.colorScheme.primary),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          isAr ? 'السجل (${hist.length})' : 'History (${hist.length})',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w800,
+                            fontSize: 17,
+                          ),
+                        ),
                       ),
-              ),
-            ],
+                      if (hist.isNotEmpty)
+                        TextButton.icon(
+                          onPressed: () =>
+                              sheetRef.read(calculatorProvider.notifier).clearHistory(),
+                          icon: const Icon(Icons.delete_sweep_outlined, size: 18),
+                          label: Text(isAr ? 'مسح الكل' : 'Clear all'),
+                        ),
+                    ],
+                  ),
+                ),
+                const Divider(height: 1),
+                Expanded(
+                  child: hist.isEmpty
+                      ? EmptyState(
+                          icon: Icons.history_toggle_off_rounded,
+                          title: isAr ? 'لا يوجد سجل بعد' : 'No history yet',
+                          message: isAr
+                              ? 'ستظهر هنا عملياتك الحسابية لتعيد استخدامها بلمسة.'
+                              : 'Your calculations will appear here so you can reuse them.',
+                        )
+                      : ListView.builder(
+                          padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+                          itemCount: hist.length,
+                          itemBuilder: (_, i) {
+                            final (expr, res) = hist[i];
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 3),
+                              child: Pressable(
+                                borderRadius: BorderRadius.circular(14),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                  vertical: 10,
+                                ),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(14),
+                                  color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+                                ),
+                                onTap: () {
+                                  sheetRef.read(calculatorProvider.notifier).append(res);
+                                  Navigator.pop(ctx);
+                                },
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        settings.fmtNum(expr),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(color: theme.hintColor),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 10),
+                                    Text(
+                                      settings.fmtNum(res),
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w800,
+                                        fontSize: 16,
+                                        color: theme.colorScheme.primary,
+                                        fontFeatures: const [FontFeature.tabularFigures()],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                ),
+              ],
+            ),
           );
         },
       ),
@@ -104,83 +242,55 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
     final settings = ref.watch(settingsProvider);
     final isAr = settings.isAr;
 
-    return CallbackShortcuts(
-      bindings: {
-        const SingleActivator(LogicalKeyboardKey.keyK, control: true): () =>
-            showCommandPalette(context, ref),
-      },
-      child: Focus(
-        autofocus: false,
-        child: Scaffold(
-          appBar: AppBar(
-            titleSpacing: 12,
-            title: Row(
-              children: [
-                Text(
-                  isAr ? 'بيان برو' : 'Bayan Pro',
-                  style: const TextStyle(fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(width: 8),
-                InkWell(
-                  borderRadius: BorderRadius.circular(20),
-                  onTap: () => context.go('/books'),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.primary.withOpacity(0.14),
-                      borderRadius: BorderRadius.circular(20),
-                      border: Border.all(
-                        color: Theme.of(context).colorScheme.primary.withOpacity(0.35),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.swap_horiz,
-                          size: 14,
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          isAr ? 'المحاسبة' : 'Accounting',
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            color: Theme.of(context).colorScheme.primary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
+    return Scaffold(
+      appBar: AppBar(
+        titleSpacing: 14,
+        title: Row(
+          children: [
+            Flexible(
+              child: Text(
+                isAr ? 'بيان برو' : 'Bayan Pro',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontWeight: FontWeight.w800),
+              ),
             ),
-            actions: [
-              IconButton(
-                tooltip: isAr ? 'الأوامر والبحث (Ctrl+K)' : 'Command Palette (Ctrl+K)',
-                icon: const Icon(Icons.search),
-                onPressed: () => showCommandPalette(context, ref),
-              ),
-              IconButton(
-                tooltip: isAr ? 'السجل' : 'History',
-                icon: const Icon(Icons.history),
-                onPressed: () => _showHistorySheet(context, isAr),
-              ),
-              IconButton(
-                tooltip: isAr ? 'شريط المراجعة' : 'Review Tape',
-                icon: const Icon(Icons.receipt_long_outlined),
-                onPressed: () => context.go('/calc/tape'),
-              ),
-              IconButton(
-                tooltip: isAr ? 'الإعدادات' : 'Settings',
-                icon: const Icon(Icons.settings_outlined),
-                onPressed: () => context.push('/settings'),
-              ),
-            ],
+            const SizedBox(width: 8),
+            PillButton(
+              label: isAr ? 'المحاسبة' : 'Accounting',
+              icon: Icons.swap_horiz,
+              onTap: () => context.go('/books'),
+            ),
+          ],
+        ),
+        actions: [
+          IconButton(
+            tooltip: isAr ? 'الأوامر والبحث (Ctrl+K)' : 'Command Palette (Ctrl+K)',
+            icon: const Icon(Icons.search),
+            onPressed: () => showCommandPalette(context, ref),
           ),
-          body: SafeArea(
-            top: false,
+          IconButton(
+            tooltip: isAr ? 'السجل' : 'History',
+            icon: const Icon(Icons.history),
+            onPressed: () => _showHistorySheet(context, isAr),
+          ),
+          IconButton(
+            tooltip: isAr ? 'شريط المراجعة' : 'Review Tape',
+            icon: const Icon(Icons.receipt_long_outlined),
+            onPressed: () => context.go('/calc/tape'),
+          ),
+          IconButton(
+            tooltip: isAr ? 'الإعدادات (Ctrl+,)' : 'Settings (Ctrl+,)',
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => context.push('/settings'),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        top: false,
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 560),
             child: Column(
               children: [
                 Padding(
@@ -207,14 +317,17 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                         ),
                       ],
                       selected: {calc.mode},
-                      onSelectionChanged: (s) => calcNotif.setMode(s.first),
+                      onSelectionChanged: (s) {
+                        HapticFeedback.selectionClick();
+                        calcNotif.setMode(s.first);
+                      },
                     ),
                   ),
                 ),
                 const SizedBox(height: 6),
                 Expanded(
                   child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 180),
+                    duration: const Duration(milliseconds: 200),
                     child: calc.mode == 'converter'
                         ? _buildConverter(settings)
                         : _buildCalculator(calc, calcNotif, settings),
@@ -230,6 +343,8 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
 
   Widget _buildConverter(SettingsState settings) {
     final isAr = settings.isAr;
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
     final units = unitFactors[_convCat]!.keys.toList();
     final rawResult = _convOut.isEmpty ? numg(convertUnit(_convCat, 1, _convFrom, _convTo)) : _convOut;
 
@@ -237,6 +352,61 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
       key: const ValueKey('converter'),
       padding: const EdgeInsets.all(16),
       children: [
+        FadeSlideIn(
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.fromLTRB(18, 16, 12, 16),
+            decoration: BoxDecoration(
+              gradient: BayanGradients.hero(cs),
+              borderRadius: BorderRadius.circular(24),
+              boxShadow: [
+                BoxShadow(
+                  color: cs.primary.withValues(alpha: 0.26),
+                  blurRadius: 22,
+                  offset: const Offset(0, 9),
+                ),
+              ],
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${isAr ? 'النتيجة' : 'Result'} ($_convTo)',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: cs.onPrimary.withValues(alpha: 0.85),
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: isAr ? 'نسخ' : 'Copy',
+                      icon: Icon(Icons.copy_rounded, size: 20, color: cs.onPrimary),
+                      onPressed: () {
+                        Clipboard.setData(ClipboardData(text: rawResult));
+                        showBayanSnack(context, isAr ? 'تم النسخ' : 'Copied');
+                      },
+                    ),
+                  ],
+                ),
+                SelectableText(
+                  settings.fmtNum(rawResult),
+                  style: theme.textTheme.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    color: cs.onPrimary,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
         DropdownButtonFormField<String>(
           value: _convCat,
           decoration: InputDecoration(labelText: isAr ? 'الفئة' : 'Category'),
@@ -289,11 +459,12 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 6),
               child: IconButton.filledTonal(
                 tooltip: isAr ? 'تبديل' : 'Swap',
                 icon: const Icon(Icons.swap_horiz),
                 onPressed: () {
+                  HapticFeedback.selectionClick();
                   setState(() {
                     final tmp = _convFrom;
                     _convFrom = _convTo;
@@ -320,45 +491,123 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
             ),
           ],
         ),
-        const SizedBox(height: 20),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      '${isAr ? 'النتيجة' : 'Result'} ($_convTo)',
-                      style: Theme.of(context).textTheme.labelMedium,
-                    ),
-                    IconButton(
-                      icon: const Icon(Icons.copy, size: 18),
-                      onPressed: () {
-                        Clipboard.setData(ClipboardData(text: rawResult));
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text(isAr ? 'تم النسخ' : 'Copied')),
-                        );
-                      },
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                SelectableText(
-                  settings.fmtNum(rawResult),
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Theme.of(context).colorScheme.primary,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                      ),
-                ),
-              ],
+      ],
+    );
+  }
+
+  Widget _buildKey(
+    String label,
+    CalculatorState calc,
+    CalculatorNotifier calcNotif,
+    SettingsState settings,
+  ) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final cardColor = theme.cardTheme.color ?? cs.surface;
+    final radius = BorderRadius.circular(16);
+
+    final allowed = calc.mode != 'programmer' || _isDigitAllowed(label, calc.progBase);
+    final displayLabel = label == 'CLR' ? 'C' : label;
+    final isEquals = label == '=';
+    final isClear = label == 'CLR' || label == '⌫';
+    final isOp = const {'÷', '×', '−', '+', '%'}.contains(label);
+    final isDigit = const {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '00'}.contains(label);
+    final isActive2nd = label == '2nd' && _secondFn;
+
+    final BoxDecoration deco;
+    final Color fg;
+    if (isEquals) {
+      deco = BoxDecoration(gradient: BayanGradients.hero(cs), borderRadius: radius);
+      fg = cs.onPrimary;
+    } else if (isActive2nd) {
+      deco = BoxDecoration(
+        color: cs.secondary.withValues(alpha: 0.30),
+        borderRadius: radius,
+        border: Border.all(color: cs.secondary.withValues(alpha: 0.6)),
+      );
+      fg = cs.secondary;
+    } else if (isClear) {
+      deco = BoxDecoration(color: cs.error.withValues(alpha: 0.15), borderRadius: radius);
+      fg = cs.error;
+    } else if (isOp) {
+      deco = BoxDecoration(color: cs.secondary.withValues(alpha: 0.16), borderRadius: radius);
+      fg = cs.secondary;
+    } else if (isDigit) {
+      deco = BoxDecoration(
+        color: cardColor,
+        borderRadius: radius,
+        border: Border.all(color: cs.onSurface.withValues(alpha: 0.07)),
+      );
+      fg = cs.onSurface;
+    } else {
+      deco = BoxDecoration(color: cs.onSurface.withValues(alpha: 0.07), borderRadius: radius);
+      fg = cs.onSurface;
+    }
+
+    void onTap() {
+      if (label == '=') {
+        calcNotif.evaluate();
+      } else if (label == 'CLR') {
+        calcNotif.clear();
+      } else if (label == '⌫') {
+        calcNotif.backspace();
+      } else if (label == '2nd') {
+        setState(() => _secondFn = !_secondFn);
+      } else if (label == 'DEG' || label == 'RAD') {
+        ref.read(settingsProvider.notifier).toggleAngle();
+      } else if (label == '√(') {
+        calcNotif.append('sqrt(');
+      } else {
+        calcNotif.append(label);
+      }
+    }
+
+    Widget key = Pressable(
+      onTap: allowed ? onTap : null,
+      onLongPress: allowed && label == '⌫' ? calcNotif.clear : null,
+      borderRadius: radius,
+      decoration: deco,
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              displayLabel,
+              maxLines: 1,
+              style: TextStyle(
+                fontSize: isDigit || isOp || isEquals ? 21 : 14,
+                fontWeight: isDigit || isEquals ? FontWeight.w800 : FontWeight.w700,
+                color: fg,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
             ),
           ),
         ),
-      ],
+      ),
+    );
+
+    if (isEquals) {
+      key = DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          boxShadow: [
+            BoxShadow(
+              color: cs.primary.withValues(alpha: 0.32),
+              blurRadius: 12,
+              offset: const Offset(0, 4),
+            ),
+          ],
+        ),
+        child: key,
+      );
+    }
+
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.all(2.5),
+        child: Opacity(opacity: allowed ? 1.0 : 0.3, child: key),
+      ),
     );
   }
 
@@ -368,7 +617,9 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
     SettingsState settings,
   ) {
     final theme = Theme.of(context);
+    final cs = theme.colorScheme;
     final isAr = settings.isAr;
+    final cardColor = theme.cardTheme.color ?? cs.surface;
     final sciTopRow = _secondFn
         ? ['asin(', 'acos(', 'atan(', 'exp(', 'cbrt(', 'abs(']
         : ['sin(', 'cos(', 'tan(', 'ln(', 'log(', '√('];
@@ -407,27 +658,30 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                   children: [
                     for (final b in const [16, 10, 8, 2])
                       InkWell(
-                        onTap: () => calcNotif.setProgBase(b),
+                        borderRadius: BorderRadius.circular(8),
+                        onTap: () {
+                          HapticFeedback.selectionClick();
+                          calcNotif.setProgBase(b);
+                        },
                         child: Padding(
                           padding: const EdgeInsets.symmetric(vertical: 2),
                           child: Row(
                             children: [
-                              Container(
-                                width: 42,
-                                padding: const EdgeInsets.symmetric(vertical: 2),
+                              AnimatedContainer(
+                                duration: const Duration(milliseconds: 180),
+                                width: 44,
+                                padding: const EdgeInsets.symmetric(vertical: 3),
                                 decoration: BoxDecoration(
-                                  color: calc.progBase == b
-                                      ? theme.colorScheme.primary
-                                      : Colors.transparent,
-                                  borderRadius: BorderRadius.circular(6),
+                                  color: calc.progBase == b ? cs.primary : Colors.transparent,
+                                  borderRadius: BorderRadius.circular(8),
                                 ),
                                 alignment: Alignment.center,
                                 child: Text(
                                   switch (b) { 10 => 'DEC', 16 => 'HEX', 8 => 'OCT', _ => 'BIN' },
                                   style: TextStyle(
                                     fontSize: 11,
-                                    fontWeight: FontWeight.bold,
-                                    color: calc.progBase == b ? theme.colorScheme.onPrimary : null,
+                                    fontWeight: FontWeight.w800,
+                                    color: calc.progBase == b ? cs.onPrimary : null,
                                   ),
                                 ),
                               ),
@@ -439,7 +693,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
-                                    fontSize: 12,
+                                    fontSize: 12.5,
                                     fontFeatures: [FontFeature.tabularFigures()],
                                   ),
                                 ),
@@ -453,15 +707,26 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
               ),
             ),
           ),
-        // Display Card
+        // Display
         Container(
           width: double.infinity,
           margin: const EdgeInsets.fromLTRB(12, 6, 12, 8),
           padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
           decoration: BoxDecoration(
-            color: theme.cardTheme.color ?? theme.colorScheme.surface,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: theme.colorScheme.outline.withOpacity(0.16)),
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: cs.primary.withValues(alpha: 0.22)),
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [cs.primary.withValues(alpha: 0.13), cardColor],
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: cs.primary.withValues(alpha: 0.10),
+                blurRadius: 18,
+                offset: const Offset(0, 6),
+              ),
+            ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -469,69 +734,75 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    children: [
-                      if (calc.mode == 'scientific')
-                        InkWell(
+                  Expanded(
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          if (calc.mode == 'scientific')
+                        _MiniChip(
+                          label: settings.angle,
+                          color: cs.secondary,
                           onTap: () => ref.read(settingsProvider.notifier).toggleAngle(),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                            decoration: BoxDecoration(
-                              color: theme.colorScheme.secondary.withOpacity(0.16),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Text(
-                              settings.angle,
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.bold,
-                                color: theme.colorScheme.secondary,
-                              ),
-                            ),
-                          ),
                         ),
                       const SizedBox(width: 6),
                       if (calc.result.isNotEmpty && calc.error.isEmpty)
-                        InkWell(
+                        _MiniChip(
+                          label: isAr ? '+ شريط' : '+ Tape',
+                          color: cs.primary,
                           onTap: () {
                             ref.read(tapeProvider.notifier).addItem('+', calc.result, rate: settings.taxRate);
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(isAr ? 'أُضيف إلى شريط المراجعة' : 'Added to Review Tape'),
-                                duration: const Duration(seconds: 1),
-                              ),
+                            showBayanSnack(
+                              context,
+                              isAr ? 'أُضيف إلى شريط المراجعة' : 'Added to Review Tape',
+                              icon: Icons.receipt_long_rounded,
+                              duration: const Duration(seconds: 1),
                             );
                           },
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                            decoration: BoxDecoration(
-                              color: theme.colorScheme.primary.withOpacity(0.14),
-                              borderRadius: BorderRadius.circular(8),
-                            ),
-                            child: Text(
-                              isAr ? '+ شريط' : '+ Tape',
-                              style: TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                                color: theme.colorScheme.primary,
-                              ),
-                            ),
-                          ),
                         ),
-                    ],
+                      if (calc.mode == 'scientific' && calc.result.isNotEmpty && calc.error.isEmpty) ...[
+                        const SizedBox(width: 6),
+                        _MiniChip(
+                          label: '+VAT',
+                          color: cs.tertiary,
+                          onTap: () => calcNotif.applyTax(add: true),
+                        ),
+                        const SizedBox(width: 4),
+                        _MiniChip(
+                          label: '-VAT',
+                          color: cs.secondary,
+                          onTap: () => calcNotif.applyTax(add: false),
+                        ),
+                      ],
+                      if (calc.memory != 0) ...[
+                        const SizedBox(width: 6),
+                        _MiniChip(
+                          label: 'M=${settings.fmtNum(calc.memory == calc.memory.roundToDouble() ? calc.memory.toInt().toString() : calc.memory.toStringAsFixed(2))}',
+                          color: cs.primary,
+                          onTap: calcNotif.memoryRecall,
+                        ),
+                      ],
+                        ],
+                      ),
+                    ),
                   ),
                   if (calc.result.isNotEmpty)
-                    InkWell(
+                    InkResponse(
+                      radius: 20,
                       onTap: () {
+                        HapticFeedback.selectionClick();
                         Clipboard.setData(ClipboardData(text: calc.result));
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text(isAr ? 'تم النسخ: ${calc.result}' : 'Copied: ${calc.result}'),
-                            duration: const Duration(seconds: 1),
-                          ),
+                        showBayanSnack(
+                          context,
+                          isAr ? 'تم النسخ: ${calc.result}' : 'Copied: ${calc.result}',
+                          icon: Icons.copy_rounded,
+                          duration: const Duration(seconds: 1),
                         );
                       },
-                      child: Icon(Icons.copy, size: 16, color: theme.hintColor),
+                      child: Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: Icon(Icons.copy_rounded, size: 17, color: theme.hintColor),
+                      ),
                     ),
                 ],
               ),
@@ -556,114 +827,104 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                       ? calc.error
                       : settings.fmtNum(calc.result.isEmpty ? '0' : calc.result),
                   style: theme.textTheme.headlineLarge?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: calc.error.isNotEmpty
-                        ? theme.colorScheme.error
-                        : theme.colorScheme.primary,
+                    fontWeight: FontWeight.w800,
+                    color: calc.error.isNotEmpty ? cs.error : cs.primary,
                     fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
               ),
+              if (calc.error.isEmpty && calc.livePreview.isNotEmpty && calc.livePreview != calc.result)
+                Padding(
+                  padding: const EdgeInsets.only(top: 2),
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: Text(
+                      '= ${settings.fmtNum(calc.livePreview)}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: cs.secondary,
+                        fontWeight: FontWeight.w700,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ),
+                ),
             ],
           ),
         ),
+        if (calc.mode == 'scientific')
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 6),
+            child: Row(
+              children: [
+                for (final item in [
+                  ('MC', () => calcNotif.memoryClear()),
+                  ('MR', () => calcNotif.memoryRecall()),
+                  ('M+', () => calcNotif.memoryAdd(double.tryParse(calc.result.replaceAll(',', '')) ?? 0.0)),
+                  ('M-', () => calcNotif.memoryAdd(-(double.tryParse(calc.result.replaceAll(',', '')) ?? 0.0))),
+                ])
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 2.5),
+                      child: _MiniChip(
+                        label: item.$1,
+                        color: cs.onSurface.withValues(alpha: 0.72),
+                        onTap: item.$2,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
         // Keypad
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
+            padding: const EdgeInsets.fromLTRB(9, 0, 9, 8),
             child: Column(
-              children: keys.map((row) {
-                return Expanded(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: row.map((label) {
-                      final allowed = calc.mode != 'programmer' || _isDigitAllowed(label, calc.progBase);
-                      final displayLabel = label == 'CLR' ? 'C' : label;
-                      final isEquals = label == '=';
-                      final isClear = label == 'CLR' || label == '⌫';
-                      final isOp = const {'÷', '×', '−', '+', '%'}.contains(label);
-                      final isDigit = const {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '00'}.contains(label);
-                      final isActive2nd = label == '2nd' && _secondFn;
-
-                      final Color bg = isEquals
-                          ? theme.colorScheme.primary
-                          : isActive2nd
-                              ? theme.colorScheme.secondary.withOpacity(0.32)
-                              : isClear
-                                  ? theme.colorScheme.error.withOpacity(0.16)
-                                  : isOp
-                                      ? theme.colorScheme.secondary.withOpacity(0.16)
-                                      : isDigit
-                                          ? (theme.cardTheme.color ?? theme.colorScheme.surface)
-                                          : theme.colorScheme.surfaceContainerHighest.withOpacity(0.55);
-
-                      final Color fg = isEquals
-                          ? theme.colorScheme.onPrimary
-                          : isClear
-                              ? theme.colorScheme.error
-                              : isOp
-                                  ? theme.colorScheme.secondary
-                                  : theme.colorScheme.onSurface;
-
-                      return Expanded(
-                        flex: label == '0' && calc.mode == 'scientific' ? 1 : 1,
-                        child: Padding(
-                          padding: const EdgeInsets.all(3),
-                          child: Material(
-                            color: allowed ? bg : bg.withOpacity(0.35),
-                            borderRadius: BorderRadius.circular(14),
-                            child: InkWell(
-                              borderRadius: BorderRadius.circular(14),
-                              onTap: !allowed
-                                  ? null
-                                  : () {
-                                      HapticFeedback.selectionClick();
-                                      if (label == '=') {
-                                        calcNotif.evaluate();
-                                      } else if (label == 'CLR') {
-                                        calcNotif.clear();
-                                      } else if (label == '⌫') {
-                                        calcNotif.backspace();
-                                      } else if (label == '2nd') {
-                                        setState(() => _secondFn = !_secondFn);
-                                      } else if (label == 'DEG' || label == 'RAD') {
-                                        ref.read(settingsProvider.notifier).toggleAngle();
-                                      } else if (label == '√(') {
-                                        calcNotif.append('sqrt(');
-                                      } else {
-                                        calcNotif.append(label);
-                                      }
-                                    },
-                              child: Center(
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                                  child: FittedBox(
-                                    fit: BoxFit.scaleDown,
-                                    child: Text(
-                                      displayLabel,
-                                      maxLines: 1,
-                                      style: TextStyle(
-                                        fontSize: isDigit || isOp || isEquals ? 19 : 13.5,
-                                        fontWeight: isDigit || isEquals ? FontWeight.w700 : FontWeight.w600,
-                                        color: allowed ? fg : fg.withOpacity(0.3),
-                                        fontFeatures: const [FontFeature.tabularFigures()],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      );
-                    }).toList(),
+              children: [
+                for (final row in keys)
+                  Expanded(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final label in row) _buildKey(label, calc, calcNotif, settings),
+                      ],
+                    ),
                   ),
-                );
-              }).toList(),
+              ],
             ),
           ),
         ),
       ],
+    );
+  }
+}
+
+class _MiniChip extends StatelessWidget {
+  const _MiniChip({required this.label, required this.color, required this.onTap});
+
+  final String label;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Pressable(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(10),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Text(
+        label,
+        textAlign: TextAlign.center,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: color),
+      ),
     );
   }
 }
@@ -685,80 +946,143 @@ class _TapeScreenState extends ConsumerState<TapeScreen> {
     super.dispose();
   }
 
+  void _add(SettingsState settings) {
+    final v = _valCtrl.text.trim();
+    if (v.isEmpty && _op != 'TAX+' && _op != 'TAX-') return;
+    HapticFeedback.selectionClick();
+    ref.read(tapeProvider.notifier).addItem(
+          _op,
+          v.isEmpty ? '0' : v,
+          rate: settings.taxRate,
+        );
+    _valCtrl.clear();
+  }
+
   @override
   Widget build(BuildContext context) {
     final items = ref.watch(tapeProvider);
     final settings = ref.watch(settingsProvider);
     final isAr = settings.isAr;
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
     final (rows, total) = recalcTapeItems(items, defaultTaxRate: settings.taxRate);
+    const ops = ['=', '+', '−', '×', '÷', 'TAX+', 'TAX-'];
+    final totalText = settings.fmtNum(money(total, cur: settings.cur));
 
     return Scaffold(
       appBar: AppBar(
         title: Text(isAr ? 'شريط المراجعة' : 'Review Tape'),
         actions: [
           IconButton(
+            tooltip: isAr ? 'مسح الشريط' : 'Clear tape',
             icon: const Icon(Icons.delete_outline),
-            onPressed: () => ref.read(tapeProvider.notifier).clear(),
+            onPressed: rows.isEmpty
+                ? null
+                : () => ref.read(tapeProvider.notifier).clear(),
           ),
         ],
       ),
       body: Column(
         children: [
+          SizedBox(
+            height: 46,
+            child: ListView.separated(
+              padding: const EdgeInsets.fromLTRB(12, 6, 12, 0),
+              scrollDirection: Axis.horizontal,
+              itemCount: ops.length,
+              separatorBuilder: (_, __) => const SizedBox(width: 6),
+              itemBuilder: (_, i) => ChoiceChip(
+                label: Text(ops[i]),
+                selected: _op == ops[i],
+                showCheckmark: false,
+                onSelected: (_) => setState(() => _op = ops[i]),
+              ),
+            ),
+          ),
           Padding(
             padding: const EdgeInsets.all(12),
             child: Row(
               children: [
-                DropdownButton<String>(
-                  value: _op,
-                  items: ['=', '+', '−', '×', '÷', 'TAX+', 'TAX-']
-                      .map((o) => DropdownMenuItem(value: o, child: Text(o)))
-                      .toList(),
-                  onChanged: (v) => setState(() => _op = v ?? '+'),
-                ),
-                const SizedBox(width: 8),
                 Expanded(
                   child: TextField(
                     controller: _valCtrl,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                    textInputAction: TextInputAction.done,
+                    onSubmitted: (_) => _add(settings),
                     decoration: InputDecoration(
                       hintText: isAr ? 'القيمة' : 'Amount',
                     ),
                   ),
                 ),
                 const SizedBox(width: 8),
-                FilledButton(
-                  onPressed: () {
-                    final v = _valCtrl.text.trim();
-                    if (v.isEmpty && _op != 'TAX+' && _op != 'TAX-') return;
-                    ref.read(tapeProvider.notifier).addItem(
-                          _op,
-                          v.isEmpty ? '0' : v,
-                          rate: settings.taxRate,
-                        );
-                    _valCtrl.clear();
-                  },
-                  child: Text(isAr ? 'إضافة' : 'Add'),
+                FilledButton.icon(
+                  onPressed: () => _add(settings),
+                  icon: const Icon(Icons.add_rounded),
+                  label: Text(isAr ? 'إضافة' : 'Add'),
                 ),
               ],
             ),
           ),
           Expanded(
             child: rows.isEmpty
-                ? Center(child: Text(isAr ? 'الشريط فارغ' : 'Tape is empty'))
+                ? EmptyState(
+                    icon: Icons.receipt_long_outlined,
+                    title: isAr ? 'الشريط فارغ' : 'Tape is empty',
+                    message: isAr
+                        ? 'أضف أرقامك هنا أو من زر «+ شريط» في الحاسبة.'
+                        : 'Add numbers here or use the “+ Tape” chip on the calculator.',
+                  )
                 : ListView.builder(
+                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
                     itemCount: rows.length,
                     itemBuilder: (ctx, i) {
                       final r = rows[i];
-                      return ListTile(
-                        leading: Chip(
-                          label: Text('${r.item['op']}', style: const TextStyle(fontWeight: FontWeight.bold)),
-                        ),
-                        title: Text(settings.fmtNum('${r.item['val']}')),
-                        trailing: Text(
-                          settings.fmtNum(numf(r.running)),
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontFeatures: [FontFeature.tabularFigures()],
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 3),
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                          decoration: BoxDecoration(
+                            color: theme.cardTheme.color ?? cs.surface,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: cs.onSurface.withValues(alpha: 0.07)),
+                          ),
+                          child: Row(
+                            children: [
+                              Container(
+                                width: 40,
+                                height: 36,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: cs.secondary.withValues(alpha: 0.16),
+                                  borderRadius: BorderRadius.circular(11),
+                                ),
+                                child: Text(
+                                  '${r.item['op']}',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w800,
+                                    color: cs.secondary,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Text(
+                                  settings.fmtNum('${r.item['val']}'),
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 15,
+                                  ),
+                                ),
+                              ),
+                              Text(
+                                settings.fmtNum(numf(r.running)),
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                  color: cs.primary,
+                                  fontFeatures: const [FontFeature.tabularFigures()],
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       );
@@ -767,11 +1091,50 @@ class _TapeScreenState extends ConsumerState<TapeScreen> {
           ),
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.all(16),
-            color: Theme.of(context).colorScheme.primary.withOpacity(0.12),
-            child: Text(
-              settings.fmtNum('${isAr ? 'الإجمالي' : 'Total'}: ${money(total, cur: settings.cur)}'),
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+            padding: const EdgeInsets.fromLTRB(18, 14, 10, 14),
+            decoration: BoxDecoration(
+              gradient: BayanGradients.hero(cs),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+            ),
+            child: SafeArea(
+              top: false,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          isAr ? 'الإجمالي' : 'Total',
+                          style: TextStyle(
+                            color: cs.onPrimary.withValues(alpha: 0.85),
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            totalText,
+                            style: theme.textTheme.headlineSmall?.copyWith(
+                              fontWeight: FontWeight.w800,
+                              color: cs.onPrimary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: isAr ? 'نسخ الإجمالي' : 'Copy total',
+                    icon: Icon(Icons.copy_rounded, color: cs.onPrimary),
+                    onPressed: () {
+                      Clipboard.setData(ClipboardData(text: totalText));
+                      showBayanSnack(context, isAr ? 'تم نسخ الإجمالي' : 'Total copied');
+                    },
+                  ),
+                ],
+              ),
             ),
           ),
         ],

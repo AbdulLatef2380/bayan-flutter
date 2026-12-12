@@ -142,20 +142,20 @@ class CalculatorEngine {
         return r.abs() < 1e-12 ? 0.0 : r;
       case 'tan':
         if (deg && (x % 180.0).abs() == 90.0) {
-          throw const CalcException(CalcError.domain, 'Undefined');
+          throw const CalcException(CalcError.invalid, 'Undefined');
         }
         final rad = deg ? x * math.pi / 180.0 : x;
         final r = math.tan(rad);
         return r.abs() < 1e-12 ? 0.0 : r;
       case 'asin':
         if (x < -1.0 || x > 1.0) {
-          throw const CalcException(CalcError.domain, 'Math domain error');
+          throw const CalcException(CalcError.invalid, 'Math domain error');
         }
         final r = math.asin(x);
         return deg ? r * 180.0 / math.pi : r;
       case 'acos':
         if (x < -1.0 || x > 1.0) {
-          throw const CalcException(CalcError.domain, 'Math domain error');
+          throw const CalcException(CalcError.invalid, 'Math domain error');
         }
         final r = math.acos(x);
         return deg ? r * 180.0 / math.pi : r;
@@ -174,16 +174,16 @@ class CalculatorEngine {
         return _chk(math.exp(x));
       case 'ln':
         if (x <= 0)
-          throw const CalcException(CalcError.domain, 'Invalid logarithm');
+          throw const CalcException(CalcError.invalid, 'Invalid logarithm');
         return math.log(x);
       case 'log':
         if (x <= 0)
-          throw const CalcException(CalcError.domain, 'Invalid logarithm');
+          throw const CalcException(CalcError.invalid, 'Invalid logarithm');
         return math.log(x) / math.ln10;
       case 'sqrt':
         if (x < 0)
           throw const CalcException(
-              CalcError.domain, 'Square root of negative');
+              CalcError.invalid, 'Square root of negative');
         return math.sqrt(x);
       case 'cbrt':
         final mag = math.pow(x.abs(), 1.0 / 3.0).toDouble();
@@ -192,7 +192,7 @@ class CalculatorEngine {
         return x.abs();
       case 'fact':
         if (x != x.truncateToDouble() || x < 0 || x > 170) {
-          throw const CalcException(CalcError.domain, 'Invalid factorial');
+          throw const CalcException(CalcError.invalid, 'Invalid factorial');
         }
         var res = 1.0;
         for (var k = 2; k <= x.toInt(); k++) {
@@ -259,7 +259,13 @@ class CalculatorEngine {
     }
     // Match Python's f"{x:.{prec}g}"
     var s = x.toStringAsPrecision(prec);
-    if (s.contains('e') || s.contains('E')) {
+    if (s.contains('e') ||
+        s.contains('E') ||
+        x.abs() < 1e-4 ||
+        x.abs() >= 1e15) {
+      if (!s.contains('e') && !s.contains('E')) {
+        s = x.toStringAsExponential(prec - 1);
+      }
       final parts = s.toLowerCase().split('e');
       var mant = parts[0];
       if (mant.contains('.')) {
@@ -344,7 +350,7 @@ class _FloatParser {
       pos++;
       final exp = _unary();
       if (exp.abs() > 1000) {
-        throw const CalcException(CalcError.domain, 'Exponent too large');
+        throw const CalcException(CalcError.invalid, 'Exponent too large');
       }
       final res = math.pow(base, exp).toDouble();
       return CalculatorEngine._chk(res);
@@ -443,7 +449,7 @@ class _IntParser {
       pos++;
       final right = _add();
       if (right < 0 || right > 64) {
-        throw const CalcException(CalcError.domain, 'Invalid shift');
+        throw const CalcException(CalcError.invalid, 'Invalid shift');
       }
       left = op == '<<' ? (left << right) : (left >> right);
     }
@@ -498,7 +504,7 @@ class _IntParser {
   int _primary() {
     if (cur.type == _TokType.num) {
       if (cur.text.contains('.')) {
-        throw const CalcException(CalcError.domain, 'Integers only');
+        throw const CalcException(CalcError.invalid, 'Integers only');
       }
       final v = int.tryParse(cur.text);
       if (v == null)

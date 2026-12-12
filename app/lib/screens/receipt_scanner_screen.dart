@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:bayan_core/bayan_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
@@ -51,6 +52,14 @@ class _ReceiptScannerScreenState extends ConsumerState<ReceiptScannerScreen> {
   }
 
   Future<void> _capture(ImageSource source, bool isAr) async {
+    if (!RolePermissions.canPost(ref.read(activeUserProvider).role)) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(isAr ? 'دورك للقراءة فقط لا يسمح بإضافة إيصالات' : 'Read-only role cannot add receipts')),
+        );
+      }
+      return;
+    }
     setState(() => _busy = true);
     try {
       String? srcPath;
@@ -99,7 +108,7 @@ class _ReceiptScannerScreenState extends ConsumerState<ReceiptScannerScreen> {
             if (file.existsSync())
               ConstrainedBox(
                 constraints: const BoxConstraints(maxHeight: 420),
-                child: Image.file(file, fit: BoxFit.contain),
+                child: Image.file(file, fit: BoxFit.contain, cacheWidth: 1080, errorBuilder: (_, __, ___) => const Icon(Icons.broken_image_outlined, size: 48)),
               )
             else
               Padding(
@@ -205,7 +214,7 @@ class _ReceiptScannerScreenState extends ConsumerState<ReceiptScannerScreen> {
                           leading: ClipRRect(
                             borderRadius: BorderRadius.circular(8),
                             child: file.existsSync()
-                                ? Image.file(file, width: 48, height: 48, fit: BoxFit.cover)
+                                ? Image.file(file, width: 48, height: 48, fit: BoxFit.cover, cacheWidth: 144, errorBuilder: (_, __, ___) => const Icon(Icons.receipt_outlined))
                                 : const Icon(Icons.receipt_outlined, size: 36),
                           ),
                           title: Text(
@@ -227,6 +236,12 @@ class _ReceiptScannerScreenState extends ConsumerState<ReceiptScannerScreen> {
                               IconButton(
                                 icon: const Icon(Icons.delete_outline),
                                 onPressed: () async {
+                                  if (!RolePermissions.canPost(ref.read(activeUserProvider).role)) {
+                                    ScaffoldMessenger.of(context).showSnackBar(
+                                      SnackBar(content: Text(isAr ? 'دورك للقراءة فقط لا يسمح بالحذف' : 'Read-only role cannot delete receipts')),
+                                    );
+                                    return;
+                                  }
                                   await ref.read(databaseProvider).deleteReceipt(item['id'] as int);
                                   if (file.existsSync()) {
                                     try {

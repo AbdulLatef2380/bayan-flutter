@@ -21,8 +21,10 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>يستخدم بيان برو الكاميرا لتصوير الفواتير والإيصالات وحفظها في الدفاتر.</string>
+	<string>يستخدم بيان برو الكاميرا لمسح الباركود في نقطة البيع وتصوير الفواتير والإيصالات وحفظها في الدفاتر.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>يستخدم بيان برو مكتبة الصور لإرفاق صور الفواتير والإيصالات.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>يستخدم بيان برو البصمة أو Face ID لفتح قفل التطبيق بسرعة وأمان.</string>
 </dict>
 </plist>
