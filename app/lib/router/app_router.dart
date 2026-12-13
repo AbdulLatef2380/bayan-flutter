@@ -222,6 +222,8 @@ class _MainShell extends ConsumerStatefulWidget {
 }
 
 class _MainShellState extends ConsumerState<_MainShell> {
+  DateTime? _lastBackPress;
+
   @override
   void initState() {
     super.initState();
@@ -283,6 +285,47 @@ class _MainShellState extends ConsumerState<_MainShell> {
     return false;
   }
 
+  void _exitApp() {
+    _lastBackPress = null;
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    SystemNavigator.pop();
+  }
+
+  void _handleBackAttempt() {
+    final now = DateTime.now();
+    final previous = _lastBackPress;
+    if (previous != null && now.difference(previous) <= const Duration(milliseconds: 1400)) {
+      _exitApp();
+      return;
+    }
+
+    _lastBackPress = now;
+    final isAr = ref.read(settingsProvider).isAr;
+    final messenger = ScaffoldMessenger.of(context);
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(isAr ? 'اضغط الرجوع مرة أخرى للخروج' : 'Press back again to exit'),
+          duration: const Duration(milliseconds: 1400),
+          action: SnackBarAction(
+            label: isAr ? 'خروج' : 'Exit',
+            onPressed: _exitApp,
+          ),
+        ),
+      );
+  }
+
+  Widget _withExitGuard(Widget child) {
+    return PopScope<void>(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) _handleBackAttempt();
+      },
+      child: child,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final isAr = ref.watch(settingsProvider).isAr;
@@ -315,7 +358,7 @@ class _MainShellState extends ConsumerState<_MainShell> {
     final wide = width >= 840;
 
     if (wide) {
-      return Scaffold(
+      return _withExitGuard(Scaffold(
         body: Row(
           children: [
             BayanSideRail(
@@ -333,16 +376,16 @@ class _MainShellState extends ConsumerState<_MainShell> {
             Expanded(child: shell),
           ],
         ),
-      );
+      ));
     }
 
-    return Scaffold(
+    return _withExitGuard(Scaffold(
       body: shell,
       bottomNavigationBar: BayanBottomBar(
         items: items,
         index: shell.currentIndex,
         onSelect: _goBranch,
       ),
-    );
+    ));
   }
 }
