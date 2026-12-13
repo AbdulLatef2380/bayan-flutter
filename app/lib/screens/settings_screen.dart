@@ -7,6 +7,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:local_auth/local_auth.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../data/bayan_pro_importer.dart';
@@ -17,6 +18,39 @@ import '../services/import_backup_service.dart';
 import '../services/app_icon_service.dart';
 import '../services/sync_backup_service.dart';
 import '../theme/bayan_theme.dart';
+
+Future<void> _changeBiometricSetting(
+  BuildContext context,
+  WidgetRef ref,
+  bool enabled,
+) async {
+  final notifier = ref.read(settingsProvider.notifier);
+  if (!enabled) {
+    await notifier.setBiometric(false);
+    return;
+  }
+
+  try {
+    final auth = LocalAuthentication();
+    if (!await auth.isDeviceSupported()) {
+      throw StateError('unsupported');
+    }
+    // Do not call getAvailableBiometrics here: on Android versions before Q
+    // it only reports fingerprint hardware and can hide a supported face unlock.
+    // authenticate() will show the platform enrollment flow when needed.
+    await notifier.setBiometric(true);
+  } catch (_) {
+    if (!context.mounted) return;
+    final isAr = ref.read(settingsProvider).isAr;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(isAr
+            ? 'سجّل بصمة أو Face ID على الجهاز أولاً ثم أعد المحاولة.'
+            : 'Set up a fingerprint or Face ID on the device first.'),
+      ),
+    );
+  }
+}
 
 
 class SettingsScreen extends ConsumerWidget {
@@ -487,7 +521,7 @@ class SettingsScreen extends ConsumerWidget {
               onChanged: (v) {
                 if (RolePermissions.canManageUsers(
                     ref.read(activeUserProvider).role))
-                  notifier.setBiometric(v);
+                  _changeBiometricSetting(context, ref, v);
               },
             ),
     ];
@@ -1039,7 +1073,7 @@ class SettingsScreen extends ConsumerWidget {
       onTap: () => _showPinDialog(context, ref, settings.pinEnabled, isAr),
     ),
     if (settings.pinEnabled) ListTile(leading: const Icon(Icons.phone_locked), title: Text(isAr ? 'قفل التطبيق الآن' : 'Lock App Now'), onTap: () => ref.read(settingsProvider.notifier).lockApp()),
-    if (settings.pinEnabled) SwitchListTile(secondary: const Icon(Icons.fingerprint), title: Text(isAr ? 'فتح القفل بالبصمة / Face ID' : 'Biometric Unlock'), value: settings.biometricEnabled, onChanged: ref.read(settingsProvider.notifier).setBiometric),
+    if (settings.pinEnabled) SwitchListTile(secondary: const Icon(Icons.fingerprint), title: Text(isAr ? 'فتح القفل بالبصمة / Face ID' : 'Biometric Unlock'), value: settings.biometricEnabled, onChanged: (v) => _changeBiometricSetting(context, ref, v)),
     ListTile(leading: const Icon(Icons.gavel_outlined), title: Text(isAr ? 'شروط الاستخدام والخصوصية' : 'Terms of Use & Privacy'), onTap: () => showTermsDialog(context, isAr)),
     ];
   }

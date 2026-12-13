@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:bayan_core/bayan_core.dart';
 import 'package:flutter/material.dart';
 import 'package:local_auth/local_auth.dart';
@@ -12,40 +14,91 @@ class PinLockScreen extends ConsumerStatefulWidget {
   ConsumerState<PinLockScreen> createState() => _PinLockScreenState();
 }
 
-class _PinLockScreenState extends ConsumerState<PinLockScreen> {
+class _PinLockScreenState extends ConsumerState<PinLockScreen> with WidgetsBindingObserver {
   final _pinCtrl = TextEditingController();
   final _auth = LocalAuthentication();
   String _err = '';
+  bool _authInProgress = false;
+  bool _automaticAttempted = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && ref.read(settingsProvider).biometricEnabled) {
-        _tryBiometric();
+        unawaited(_tryBiometric(automatic: true));
       }
     });
   }
 
-  Future<void> _tryBiometric() async {
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
+      // Allow a fresh automatic attempt after returning from another app.
+      if (!_authInProgress) _automaticAttempted = false;
+    } else if (state == AppLifecycleState.resumed &&
+        !_authInProgress &&
+        !_automaticAttempted &&
+        mounted &&
+        ref.read(settingsProvider).biometricEnabled) {
+      unawaited(_tryBiometric(automatic: true));
+    }
+  }
+
+  Future<void> _tryBiometric({bool automatic = false}) async {
+    if (!mounted || _authInProgress) return;
+    if (automatic) {
+      if (_automaticAttempted) return;
+      _automaticAttempted = true;
+    }
+    _authInProgress = true;
     try {
-      final can = await _auth.canCheckBiometrics || await _auth.isDeviceSupported();
-      if (!can) return;
+      final supported = await _auth.isDeviceSupported();
+      if (!supported) {
+        if (mounted && !automatic) {
+          setState(() => _err = ref.read(settingsProvider).isAr
+              ? 'المقاييس الحيوية غير متاحة على هذا الجهاز'
+              : 'Biometrics are not available on this device');
+        }
+        return;
+      }
       final isAr = ref.read(settingsProvider).isAr;
       final ok = await _auth.authenticate(
         localizedReason: isAr ? 'فتح قفل بيان برو بالبصمة' : 'Unlock Bayan Pro with biometrics',
-        options: const AuthenticationOptions(biometricOnly: true, stickyAuth: true),
+        options: const AuthenticationOptions(
+          biometricOnly: true,
+          stickyAuth: true,
+          useErrorDialogs: true,
+          sensitiveTransaction: true,
+        ),
       );
       if (ok && mounted) {
+        await ref.read(settingsProvider.notifier).resetPinFailures();
         ref.read(settingsProvider.notifier).unlock();
+        return;
+      }
+      if (mounted && !automatic) {
+        setState(() => _err = isAr
+            ? 'لم تنجح المصادقة. يمكنك استخدام رمز PIN.'
+            : 'Authentication failed. You can use your PIN.');
       }
     } catch (_) {
-      // Fallback safely to PIN on unsupported platforms/tests
+      // Keep PIN available when the platform cancels or interrupts the prompt.
+      if (mounted && !automatic) {
+        final isAr = ref.read(settingsProvider).isAr;
+        setState(() => _err = isAr
+            ? 'تعذّر تشغيل المقاييس الحيوية. استخدم رمز PIN.'
+            : 'Biometric prompt unavailable. Use your PIN.');
+      }
+    } finally {
+      _authInProgress = false;
     }
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _pinCtrl.dispose();
     super.dispose();
   }
@@ -140,7 +193,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen> {
                     SizedBox(
                       width: double.infinity,
                       child: OutlinedButton.icon(
-                        onPressed: _tryBiometric,
+                        onPressed: _authInProgress ? null : () => _tryBiometric(),
                         icon: const Icon(Icons.fingerprint),
                         label: Text(isAr ? 'الفتح بالبصمة / Face ID' : 'Unlock with Biometrics'),
                       ),

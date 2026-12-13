@@ -84,7 +84,7 @@ class _BayanProAppState extends ConsumerState<BayanProApp> with WidgetsBindingOb
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused) {
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.hidden) {
       final st = ref.read(settingsProvider);
       if (st.pinEnabled && st.unlocked) {
         ref.read(settingsProvider.notifier).lockApp();

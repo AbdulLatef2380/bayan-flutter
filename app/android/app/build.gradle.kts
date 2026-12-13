@@ -63,6 +63,10 @@ extensions.configure<ApplicationExtension> {
     }
 }
 
+dependencies {
+    implementation("androidx.appcompat:appcompat:1.7.0")
+}
+
 kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_17)
