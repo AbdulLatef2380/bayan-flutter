@@ -35,11 +35,12 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-      - working-directory: app
+
+      - name: Require production signing configuration
+        if: ${{ env.ANDROID_SIGNING_CONFIGURED != 'true' }}
         run: |
-          flutter pub get
-          flutter analyze --no-fatal-infos
-          flutter test
+          echo "Production Android signing is required. Configure all four repository secrets before building."
+          exit 1
 
       - name: Configure Android production signing
         if: ${{ env.ANDROID_SIGNING_CONFIGURED == 'true' }}
@@ -51,6 +52,7 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/bayan-upload-keystore.jks
+          test -s android/bayan-upload-keystore.jks
           cat > android/key.properties <<EOF
           storePassword=$ANDROID_KEYSTORE_PASSWORD
           keyPassword=$ANDROID_KEY_PASSWORD
@@ -58,29 +60,57 @@ jobs:
           storeFile=$GITHUB_WORKSPACE/app/android/bayan-upload-keystore.jks
           EOF
 
+      - name: Run Flutter tests and analysis
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+
       - name: Build signed Android App Bundle
-        if: ${{ env.ANDROID_SIGNING_CONFIGURED == 'true' }}
         working-directory: app
         run: flutter build appbundle --release
 
       - name: Build signed Android APK
-        if: ${{ env.ANDROID_SIGNING_CONFIGURED == 'true' }}
         working-directory: app
         run: flutter build apk --release
 
-      - name: Upload release artifacts
-        if: ${{ env.ANDROID_SIGNING_CONFIGURED == 'true' }}
+      - name: Verify release signatures
+        working-directory: app
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          APK=build/app/outputs/flutter-apk/app-release.apk
+          AAB=build/app/outputs/bundle/release/app-release.aab
+          test -s "$APK"
+          test -s "$AAB"
+          APKSIGNER=$(find "$ANDROID_SDK_ROOT/build-tools" -type f -name apksigner | sort -V | tail -n 1)
+          test -x "$APKSIGNER"
+          "$APKSIGNER" verify --verbose "$APK"
+          "$APKSIGNER" verify --print-certs "$APK" | tee /tmp/apk-cert.txt
+          jarsigner -verify -strict "$AAB" >/tmp/aab-signature.txt
+          grep -q 'jar verified' /tmp/aab-signature.txt
+          keytool -list -v \
+            -keystore android/bayan-upload-keystore.jks \
+            -alias "$ANDROID_KEY_ALIAS" \
+            -storepass "$ANDROID_KEYSTORE_PASSWORD" \
+            | grep 'SHA256:' | head -n 1 | tr -d ':' | tr '[:lower:]' '[:upper:]' > /tmp/upload-cert.txt
+          grep -E 'Signer #1 certificate SHA-256 digest:' /tmp/apk-cert.txt \
+            | awk '{print $NF}' | tr -d ':' | tr '[:lower:]' '[:upper:]' > /tmp/apk-cert-normalized.txt
+          test "$(cat /tmp/upload-cert.txt)" = "$(cat /tmp/apk-cert-normalized.txt)"
+          echo "APK certificate matches the configured upload keystore."
+
+      - name: Upload signed release artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: bayan-release-android
+          name: bayan-release-android-${{ github.sha }}
           path: |
             app/build/app/outputs/bundle/release/app-release.aab
             app/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
-
-      - name: Report missing production signing configuration
-        if: ${{ env.ANDROID_SIGNING_CONFIGURED != 'true' }}
-        run: echo "Android release artifacts skipped: configure all four production signing secrets before a release build."
+          retention-days: 30
 
       - name: Cleanup signing files
         if: ${{ always() }}
