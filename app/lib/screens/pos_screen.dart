@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:bayan_core/bayan_core.dart';
 import 'package:flutter/material.dart';
@@ -560,25 +561,64 @@ class _PosBarcodeScannerSheet extends StatefulWidget {
   State<_PosBarcodeScannerSheet> createState() => _PosBarcodeScannerSheetState();
 }
 
-class _PosBarcodeScannerSheetState extends State<_PosBarcodeScannerSheet> {
+class _PosBarcodeScannerSheetState extends State<_PosBarcodeScannerSheet>
+    with WidgetsBindingObserver {
   late final MobileScannerController _controller;
   bool _continuous = false;
   bool _torchOn = false;
+  bool _starting = false;
+  String? _cameraError;
   String? _lastCode;
   DateTime _lastScanAt = DateTime.fromMillisecondsSinceEpoch(0);
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _controller = MobileScannerController(
+      autoStart: false,
       detectionSpeed: DetectionSpeed.normal,
       facing: CameraFacing.back,
     );
+    WidgetsBinding.instance.addPostFrameCallback((_) => _startCamera());
+  }
+
+  Future<void> _startCamera() async {
+    if (!mounted || _starting) return;
+    _starting = true;
+    try {
+      await _controller.start();
+      if (mounted) setState(() => _cameraError = null);
+    } catch (error) {
+      if (mounted) {
+        setState(() => _cameraError = error.toString());
+      }
+    } finally {
+      _starting = false;
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (!mounted || _starting) return;
+    switch (state) {
+      case AppLifecycleState.resumed:
+        if (_controller.value.hasCameraPermission) {
+          unawaited(_startCamera());
+        }
+        break;
+      case AppLifecycleState.inactive:
+      case AppLifecycleState.hidden:
+      case AppLifecycleState.paused:
+      case AppLifecycleState.detached:
+        unawaited(_controller.stop());
+    }
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    WidgetsBinding.instance.removeObserver(this);
+    unawaited(_controller.dispose());
     super.dispose();
   }
 
@@ -651,12 +691,33 @@ class _PosBarcodeScannerSheetState extends State<_PosBarcodeScannerSheet> {
                   errorBuilder: (ctx, error, child) => Center(
                     child: Padding(
                       padding: const EdgeInsets.all(24),
-                      child: Text(
-                        isAr
-                            ? 'تعذّر تشغيل الكاميرا. تأكد من منح صلاحية الكاميرا للتطبيق.'
-                            : 'Unable to start camera. Please grant camera permission.',
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(color: Colors.white70),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            isAr
+                                ? 'تعذّر تشغيل الكاميرا. تأكد من منح صلاحية الكاميرا للتطبيق.'
+                                : 'Unable to start camera. Please grant camera permission.',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(color: Colors.white70),
+                          ),
+                          if (_cameraError != null) ...[
+                            const SizedBox(height: 8),
+                            Text(
+                              _cameraError!,
+                              textAlign: TextAlign.center,
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(color: Colors.white38, fontSize: 11),
+                            ),
+                          ],
+                          const SizedBox(height: 16),
+                          OutlinedButton.icon(
+                            onPressed: _starting ? null : _startCamera,
+                            icon: const Icon(Icons.refresh),
+                            label: Text(isAr ? 'إعادة المحاولة' : 'Retry'),
+                          ),
+                        ],
                       ),
                     ),
                   ),
