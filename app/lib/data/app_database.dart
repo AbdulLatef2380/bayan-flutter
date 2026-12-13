@@ -28,7 +28,7 @@ class AppDatabase extends GeneratedDatabase {
   factory AppDatabase.inMemory() => AppDatabase(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   Iterable<TableInfo<Table, dynamic>> get allTables => const [];
@@ -141,6 +141,17 @@ class AppDatabase extends GeneratedDatabase {
               qty_on_hand REAL NOT NULL DEFAULT 0,
               min_stock REAL NOT NULL DEFAULT 0,
               created_at TEXT NOT NULL
+            );
+          ''');
+          await customStatement('''
+            CREATE TABLE IF NOT EXISTS barcode_scan_history (
+              id INTEGER PRIMARY KEY AUTOINCREMENT,
+              barcode TEXT NOT NULL,
+              item_id INTEGER,
+              item_name TEXT NOT NULL DEFAULT '',
+              source TEXT NOT NULL DEFAULT 'camera',
+              company_id TEXT NOT NULL DEFAULT 'default',
+              scanned_at TEXT NOT NULL
             );
           ''');
           await customStatement('''
@@ -546,6 +557,19 @@ class AppDatabase extends GeneratedDatabase {
                 net_pay REAL NOT NULL DEFAULT 0,
                 pay_account TEXT NOT NULL DEFAULT '1020',
                 journal_entry_id INTEGER
+              );
+            ''');
+          }
+          if (from < 7) {
+            await customStatement('''
+              CREATE TABLE IF NOT EXISTS barcode_scan_history (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                barcode TEXT NOT NULL,
+                item_id INTEGER,
+                item_name TEXT NOT NULL DEFAULT '',
+                source TEXT NOT NULL DEFAULT 'camera',
+                company_id TEXT NOT NULL DEFAULT 'default',
+                scanned_at TEXT NOT NULL
               );
             ''');
           }
@@ -1774,6 +1798,63 @@ class AppDatabase extends GeneratedDatabase {
     await customUpdate('DELETE FROM recurring_entries WHERE id = ?', variables: [Variable.withInt(id)]);
   }
 
+  // ---- Local Barcode Scan History ----
+  Future<List<Map<String, dynamic>>> loadBarcodeScanHistory({
+    String companyId = 'default',
+    int limit = 50,
+  }) async {
+    final rows = await customSelect(
+      'SELECT id, barcode, item_id, item_name, source, company_id, scanned_at '
+      'FROM barcode_scan_history WHERE company_id = ? ORDER BY id DESC LIMIT ?',
+      variables: [
+        Variable.withString(companyId),
+        Variable.withInt(limit.clamp(1, 200).toInt()),
+      ],
+    ).get();
+    return rows
+        .map((row) => <String, dynamic>{
+              'id': row.read<int>('id'),
+              'barcode': row.read<String>('barcode'),
+              'item_id': row.readNullable<int>('item_id'),
+              'item_name': row.read<String>('item_name'),
+              'source': row.read<String>('source'),
+              'company_id': row.read<String>('company_id'),
+              'scanned_at': row.read<String>('scanned_at'),
+            })
+        .toList();
+  }
+
+  Future<int> addBarcodeScanHistory({
+    required String barcode,
+    int? itemId,
+    String itemName = '',
+    String source = 'camera',
+    String companyId = 'default',
+  }) async {
+    final value = barcode.trim();
+    if (value.isEmpty) return 0;
+    return customInsert(
+      'INSERT INTO barcode_scan_history '
+      '(barcode, item_id, item_name, source, company_id, scanned_at) '
+      'VALUES (?, ?, ?, ?, ?, ?)',
+      variables: [
+        Variable.withString(value),
+        itemId == null ? const Variable(null) : Variable.withInt(itemId),
+        Variable.withString(itemName.trim()),
+        Variable.withString(source),
+        Variable.withString(companyId),
+        Variable.withString(DateTime.now().toIso8601String()),
+      ],
+    );
+  }
+
+  Future<void> clearBarcodeScanHistory({String companyId = 'default'}) async {
+    await customUpdate(
+      'DELETE FROM barcode_scan_history WHERE company_id = ?',
+      variables: [Variable.withString(companyId)],
+    );
+  }
+
   // ---- Employees & Payroll ----
   Future<List<Map<String, dynamic>>> loadEmployees() async {
     final rows = await customSelect(
@@ -1922,6 +2003,7 @@ class AppDatabase extends GeneratedDatabase {
     await customUpdate('DELETE FROM recurring_entries');
     await customUpdate('DELETE FROM payroll_runs');
     await customUpdate('DELETE FROM employees');
+    await customUpdate('DELETE FROM barcode_scan_history');
     await customUpdate('DELETE FROM app_users');
     await customUpdate('DELETE FROM app_settings');
     await _seedDefaultAccounts();

@@ -102,4 +102,31 @@ void main() {
     items = (await db.loadItems()).map(InventoryItem.fromMap).toList();
     expect(items.first.qtyOnHand, 5);
   });
+
+  test('Barcode scan history persists locally and is isolated by company', () async {
+    final db = AppDatabase.inMemory();
+    addTearDown(db.close);
+
+    await db.addBarcodeScanHistory(
+      barcode: '890123',
+      companyId: 'company-a',
+    );
+    await db.addBarcodeScanHistory(
+      barcode: '890125',
+      companyId: 'company-a',
+    );
+    await db.addBarcodeScanHistory(
+      barcode: '890124',
+      companyId: 'company-b',
+    );
+
+    final companyA = await db.loadBarcodeScanHistory(companyId: 'company-a');
+    expect(companyA, hasLength(2));
+    expect(companyA[0]['barcode'], '890125');
+    expect(companyA[1]['barcode'], '890123');
+
+    await db.clearBarcodeScanHistory(companyId: 'company-a');
+    expect(await db.loadBarcodeScanHistory(companyId: 'company-a'), isEmpty);
+    expect(await db.loadBarcodeScanHistory(companyId: 'company-b'), hasLength(1));
+  });
 }

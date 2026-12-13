@@ -8,6 +8,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 
+import '../data/app_database.dart';
 import '../providers/app_providers.dart';
 import '../services/export_service.dart';
 import '../widgets/bayan_ui.dart';
@@ -72,6 +73,8 @@ class _PosScreenState extends ConsumerState<PosScreen> {
       backgroundColor: Colors.black,
       builder: (ctx) => _PosBarcodeScannerSheet(
         isAr: isAr,
+        database: ref.read(databaseProvider),
+        companyId: ref.read(companiesProvider).active.id,
         onCodeDetected: (code) {
           final q = code.trim().toLowerCase();
           if (q.isEmpty) return false;
@@ -551,10 +554,14 @@ class _PosScreenState extends ConsumerState<PosScreen> {
 class _PosBarcodeScannerSheet extends StatefulWidget {
   const _PosBarcodeScannerSheet({
     required this.isAr,
+    required this.database,
+    required this.companyId,
     required this.onCodeDetected,
   });
 
   final bool isAr;
+  final AppDatabase database;
+  final String companyId;
   final bool Function(String code) onCodeDetected;
 
   @override
@@ -568,6 +575,8 @@ class _PosBarcodeScannerSheetState extends State<_PosBarcodeScannerSheet>
   bool _torchOn = false;
   bool _starting = false;
   String? _cameraError;
+  bool _historyLoading = true;
+  List<Map<String, dynamic>> _history = const [];
   String? _lastCode;
   DateTime _lastScanAt = DateTime.fromMillisecondsSinceEpoch(0);
 
@@ -580,7 +589,39 @@ class _PosBarcodeScannerSheetState extends State<_PosBarcodeScannerSheet>
       detectionSpeed: DetectionSpeed.normal,
       facing: CameraFacing.back,
     );
+    _loadHistory();
     WidgetsBinding.instance.addPostFrameCallback((_) => _startCamera());
+  }
+
+  Future<void> _loadHistory() async {
+    try {
+      final history = await widget.database.loadBarcodeScanHistory(
+        companyId: widget.companyId,
+        limit: 8,
+      );
+      if (mounted) {
+        setState(() {
+          _history = history;
+          _historyLoading = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) setState(() => _historyLoading = false);
+    }
+  }
+
+  Future<void> _saveScan(String code) async {
+    await widget.database.addBarcodeScanHistory(
+      barcode: code,
+      companyId: widget.companyId,
+      source: 'camera',
+    );
+    await _loadHistory();
+  }
+
+  Future<void> _clearHistory() async {
+    await widget.database.clearBarcodeScanHistory(companyId: widget.companyId);
+    if (mounted) setState(() => _history = const []);
   }
 
   Future<void> _startCamera() async {
@@ -632,6 +673,7 @@ class _PosBarcodeScannerSheetState extends State<_PosBarcodeScannerSheet>
       }
       _lastCode = raw;
       _lastScanAt = now;
+      unawaited(_saveScan(raw));
       final matched = widget.onCodeDetected(raw);
       if (mounted) {
         setState(() {});
@@ -643,137 +685,270 @@ class _PosBarcodeScannerSheetState extends State<_PosBarcodeScannerSheet>
     }
   }
 
+  String _scanTime(Object? value) {
+    final raw = value?.toString() ?? '';
+    if (raw.length >= 16) return raw.substring(11, 16);
+    return raw;
+  }
+
   @override
   Widget build(BuildContext context) {
     final isAr = widget.isAr;
-    return SizedBox(
-      height: MediaQuery.of(context).size.height * 0.78,
-      child: Column(
-        children: [
-          Container(
-            color: Colors.black87,
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            child: Row(
-              children: [
-                IconButton(
-                  icon: const Icon(Icons.close, color: Colors.white),
-                  onPressed: () => Navigator.of(context).pop(),
-                ),
-                Expanded(
-                  child: Text(
-                    isAr ? 'ماسح الباركود بالكاميرا' : 'Camera Barcode Scanner',
-                    style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+    final colors = Theme.of(context).colorScheme;
+    return SafeArea(
+      child: Container(
+        height: MediaQuery.of(context).size.height * 0.84,
+        decoration: BoxDecoration(
+          color: colors.surface,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+        ),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 10, 10),
+              child: Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: colors.primary.withOpacity(0.14),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Icon(Icons.qr_code_scanner, color: colors.primary),
                   ),
-                ),
-                IconButton(
-                  tooltip: isAr ? 'الفلاش' : 'Torch',
-                  icon: Icon(_torchOn ? Icons.flash_on : Icons.flash_off, color: Colors.white),
-                  onPressed: () async {
-                    await _controller.toggleTorch();
-                    if (mounted) setState(() => _torchOn = !_torchOn);
-                  },
-                ),
-                IconButton(
-                  tooltip: isAr ? 'تبديل الكاميرا' : 'Switch Camera',
-                  icon: const Icon(Icons.cameraswitch_outlined, color: Colors.white),
-                  onPressed: () => _controller.switchCamera(),
-                ),
-              ],
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          isAr ? 'مسح باركود الصنف' : 'Scan Item Barcode',
+                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
+                        ),
+                        Text(
+                          isAr ? 'وجّه الكاميرا نحو الرمز' : 'Point the camera at a code',
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: isAr ? 'إغلاق' : 'Close',
+                    icon: const Icon(Icons.close),
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                ],
+              ),
             ),
-          ),
-          Expanded(
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                MobileScanner(
-                  controller: _controller,
-                  onDetect: _handleCapture,
-                  errorBuilder: (ctx, error, child) => Center(
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            isAr
-                                ? 'تعذّر تشغيل الكاميرا. تأكد من منح صلاحية الكاميرا للتطبيق.'
-                                : 'Unable to start camera. Please grant camera permission.',
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(color: Colors.white70),
+            Expanded(
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(22),
+                    child: MobileScanner(
+                      controller: _controller,
+                      onDetect: _handleCapture,
+                      errorBuilder: (ctx, error, child) => Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(24),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(Icons.no_photography_outlined, color: Colors.white70, size: 42),
+                              const SizedBox(height: 12),
+                              Text(
+                                isAr
+                                    ? 'تعذّر تشغيل الكاميرا. تأكد من منح الصلاحية.'
+                                    : 'Unable to start the camera. Check permission.',
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(color: Colors.white70),
+                              ),
+                              if (_cameraError != null) ...[
+                                const SizedBox(height: 8),
+                                Text(
+                                  _cameraError!,
+                                  textAlign: TextAlign.center,
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(color: Colors.white38, fontSize: 11),
+                                ),
+                              ],
+                              const SizedBox(height: 14),
+                              OutlinedButton.icon(
+                                onPressed: _starting ? null : _startCamera,
+                                icon: const Icon(Icons.refresh),
+                                label: Text(isAr ? 'إعادة المحاولة' : 'Retry'),
+                              ),
+                            ],
                           ),
-                          if (_cameraError != null) ...[
-                            const SizedBox(height: 8),
-                            Text(
-                              _cameraError!,
-                              textAlign: TextAlign.center,
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(color: Colors.white38, fontSize: 11),
-                            ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  IgnorePointer(
+                    child: Center(
+                      child: Container(
+                        width: 248,
+                        height: 156,
+                        decoration: BoxDecoration(
+                          border: Border.all(color: colors.primary, width: 2.5),
+                          borderRadius: BorderRadius.circular(18),
+                          boxShadow: [
+                            BoxShadow(color: colors.primary.withOpacity(0.24), blurRadius: 18),
                           ],
-                          const SizedBox(height: 16),
-                          OutlinedButton.icon(
-                            onPressed: _starting ? null : _startCamera,
-                            icon: const Icon(Icons.refresh),
-                            label: Text(isAr ? 'إعادة المحاولة' : 'Retry'),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    top: 14,
+                    left: 14,
+                    right: 14,
+                    child: _historyCard(context, colors, isAr),
+                  ),
+                  Positioned(
+                    left: 14,
+                    right: 14,
+                    bottom: 14,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: Colors.black.withOpacity(0.72),
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: Colors.white24),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              _lastCode == null
+                                  ? (isAr ? 'وجّه الكاميرا نحو باركود الصنف' : 'Point the camera at an item barcode')
+                                  : (isAr ? 'آخر مسح: $_lastCode' : 'Last scan: $_lastCode'),
+                              style: const TextStyle(color: Colors.white, fontSize: 13),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(isAr ? 'متواصل' : 'Continuous', style: const TextStyle(color: Colors.white70, fontSize: 12)),
+                          Switch(
+                            value: _continuous,
+                            onChanged: (v) => setState(() => _continuous = v),
                           ),
                         ],
                       ),
                     ),
                   ),
-                ),
-                Center(
-                  child: Container(
-                    width: 250,
-                    height: 160,
-                    decoration: BoxDecoration(
-                      border: Border.all(color: Colors.greenAccent, width: 2.5),
-                      borderRadius: BorderRadius.circular(14),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () async {
+                        await _controller.toggleTorch();
+                        if (mounted) setState(() => _torchOn = !_torchOn);
+                      },
+                      icon: Icon(_torchOn ? Icons.flash_on : Icons.flash_off),
+                      label: Text(isAr ? 'الفلاش' : 'Torch'),
                     ),
                   ),
-                ),
-                Positioned(
-                  left: 16,
-                  right: 16,
-                  bottom: 16,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withOpacity(0.72),
-                      borderRadius: BorderRadius.circular(12),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: () => _controller.switchCamera(),
+                      icon: const Icon(Icons.cameraswitch_outlined),
+                      label: Text(isAr ? 'تبديل الكاميرا' : 'Switch'),
                     ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _historyCard(BuildContext context, ColorScheme colors, bool isAr) {
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+      decoration: BoxDecoration(
+        color: Colors.black.withOpacity(0.72),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.white24),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(Icons.history, color: Colors.white70, size: 18),
+              const SizedBox(width: 7),
+              Expanded(
+                child: Text(
+                  isAr ? 'آخر عمليات المسح' : 'Recent scans',
+                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
+                ),
+              ),
+              if (_history.isNotEmpty)
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  tooltip: isAr ? 'مسح السجل' : 'Clear history',
+                  icon: const Icon(Icons.delete_outline, color: Colors.white70, size: 18),
+                  onPressed: _clearHistory,
+                ),
+            ],
+          ),
+          if (_historyLoading)
+            const LinearProgressIndicator(minHeight: 2)
+          else if (_history.isEmpty)
+            Text(
+              isAr ? 'سيظهر هنا آخر باركود تم مسحه' : 'Your recent scans will appear here',
+              style: const TextStyle(color: Colors.white60, fontSize: 11),
+            )
+          else
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: 108),
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: _history.length,
+                itemBuilder: (context, index) {
+                  final entry = _history[index];
+                  final itemName = entry['item_name']?.toString() ?? '';
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 2),
                     child: Row(
                       children: [
+                        const Icon(Icons.qr_code_2, color: Colors.white60, size: 16),
+                        const SizedBox(width: 7),
                         Expanded(
                           child: Text(
-                            _lastCode == null
-                                ? (isAr ? 'وجّه الكاميرا نحو باركود الصنف (SKU)' : 'Point camera at item barcode (SKU)')
-                                : (isAr ? 'آخر مسح: $_lastCode' : 'Last scan: $_lastCode'),
-                            style: const TextStyle(color: Colors.white, fontSize: 13),
+                            itemName.isEmpty ? entry['barcode'].toString() : itemName,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(color: Colors.white, fontSize: 11),
                           ),
                         ),
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              isAr ? 'مسح متواصل' : 'Continuous',
-                              style: const TextStyle(color: Colors.white70, fontSize: 12),
-                            ),
-                            Switch(
-                              value: _continuous,
-                              onChanged: (v) => setState(() => _continuous = v),
-                            ),
-                          ],
+                        Text(
+                          _scanTime(entry['scanned_at']),
+                          style: const TextStyle(color: Colors.white54, fontSize: 10),
                         ),
                       ],
                     ),
-                  ),
-                ),
-              ],
+                  );
+                },
+              ),
             ),
-          ),
         ],
       ),
     );
   }
+
 }
