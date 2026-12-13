@@ -73,10 +73,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('الشركة النشطة'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.textContaining('نسخ احتياطي تلقائي مشفّر'),
-      300,
-    );
+    expect(find.textContaining('النسخ الاحتياطي والترحيل'), findsOneWidget);
+    await tester.tap(find.textContaining('النسخ الاحتياطي والترحيل').first);
+    await tester.pumpAndSettle();
     expect(find.textContaining('نسخ احتياطي تلقائي مشفّر'), findsOneWidget);
     expect(find.textContaining('.bayanbak'), findsWidgets);
   });

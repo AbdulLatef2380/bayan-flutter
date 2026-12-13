@@ -18,99 +18,98 @@ import '../services/app_icon_service.dart';
 import '../services/sync_backup_service.dart';
 import '../theme/bayan_theme.dart';
 
+
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
+
+  static const _categories = <_SettingsCategory>[
+    _SettingsCategory('appearance', Icons.palette_outlined, 'المظهر والأيقونة', 'Appearance & App Icon'),
+    _SettingsCategory('security', Icons.security_outlined, 'الأمان', 'Security'),
+    _SettingsCategory('companies', Icons.apartment_outlined, 'الشركات', 'Companies'),
+    _SettingsCategory('language', Icons.language_outlined, 'اللغة والتنسيق', 'Language & Formatting'),
+    _SettingsCategory('calculator', Icons.calculate_outlined, 'الحاسبة والمحاسبة', 'Calculator & Accounting'),
+    _SettingsCategory('companyProfile', Icons.business_outlined, 'بيانات المنشأة', 'Company Profile'),
+    _SettingsCategory('mainCompanies', Icons.domain_outlined, 'الشركات الرئيسية', 'Main Companies'),
+    _SettingsCategory('securityTerms', Icons.gavel_outlined, 'الأمان وشروط الاستخدام', 'Security & Terms'),
+    _SettingsCategory('smart', Icons.auto_awesome, 'المعالجة الذكية المحلية', 'Local Smart Processing'),
+    _SettingsCategory('backup', Icons.backup_outlined, 'النسخ الاحتياطي والترحيل', 'Backup & Migration'),
+    _SettingsCategory('reset', Icons.restart_alt, 'إعادة التعيين', 'Reset Data'),
+  ];
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(settingsProvider);
-    final notifier = ref.read(settingsProvider.notifier);
-    final companiesState = ref.watch(companiesProvider);
     final isAr = settings.isAr;
-
-    final kAppearance = GlobalKey();
-    final kSecurity = GlobalKey();
-    final kSmart = GlobalKey();
-    final kBackup = GlobalKey();
-    final kCompany = GlobalKey();
-
-    void jumpTo(GlobalKey key) {
-      final ctx = key.currentContext;
-      if (ctx != null) {
-        Scrollable.ensureVisible(
-          ctx,
-          duration: const Duration(milliseconds: 320),
-          curve: Curves.easeOutCubic,
-        );
-      }
-    }
-
-    Widget sectionHeader(String title, {Key? key}) => Padding(
-          key: key,
-          padding: const EdgeInsets.fromLTRB(16, 18, 16, 6),
-          child: Text(
-            title,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  color: Theme.of(context).colorScheme.primary,
-                  fontWeight: FontWeight.bold,
-                ),
-          ),
-        );
+    final companies = ref.watch(companiesProvider);
+    final activeSubtitle = isAr
+        ? '${companies.active.name} · ${companies.companies.length} شركات'
+        : '${companies.active.name} · ${companies.companies.length} companies';
 
     return Scaffold(
-      appBar: AppBar(
-          title:
-              Text(isAr ? 'الإعدادات والتخصيص' : 'Settings & Customization')),
-      body: ListView(
-        children: [
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.fromLTRB(14, 10, 14, 4),
-            child: Row(
-              children: [
-                ActionChip(
-                  avatar: const Icon(Icons.palette_outlined, size: 16),
-                  label: Text(isAr ? 'المظهر' : 'Theme'),
-                  onPressed: () => jumpTo(kAppearance),
+      appBar: AppBar(title: Text(isAr ? 'الإعدادات' : 'Settings')),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final columns = constraints.maxWidth >= 900 ? 3 : constraints.maxWidth >= 560 ? 2 : 1;
+          final gap = 12.0;
+          final cardWidth = columns == 1
+              ? constraints.maxWidth - 32
+              : (constraints.maxWidth - 32 - gap * (columns - 1)) / columns;
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
+            children: [
+              Card(
+                child: ListTile(
+                  leading: CircleAvatar(child: Icon(Icons.tune_outlined, color: Theme.of(context).colorScheme.primary)),
+                  title: Text(isAr ? 'خصص تجربتك' : 'Customize your experience', style: const TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text(isAr ? 'اختر قسمًا للوصول إلى إعداداته فقط' : 'Choose a category to access only its settings'),
                 ),
-                const SizedBox(width: 8),
-                ActionChip(
-                  avatar: const Icon(Icons.lock_outline, size: 16),
-                  label: Text(isAr ? 'الأمان' : 'Security'),
-                  onPressed: () => jumpTo(kSecurity),
+              ),
+              const SizedBox(height: 12),
+              if (companies.companies.isNotEmpty)
+                Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.apartment_outlined),
+                    title: Text(isAr ? 'الشركة النشطة' : 'Active company'),
+                    subtitle: Text(activeSubtitle),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => _openCategory(context, ref, 'companies'),
+                  ),
                 ),
-                const SizedBox(width: 8),
-                ActionChip(
-                  avatar: const Icon(Icons.auto_awesome, size: 16),
-                  label: Text(isAr ? 'المعالجة الذكية' : 'Smart Engine'),
-                  onPressed: () => jumpTo(kSmart),
-                ),
-                const SizedBox(width: 8),
-                ActionChip(
-                  avatar: const Icon(Icons.backup_outlined, size: 16),
-                  label: Text(isAr ? 'النسخ الاحتياطي' : 'Backup'),
-                  onPressed: () => jumpTo(kBackup),
-                ),
-                const SizedBox(width: 8),
-                ActionChip(
-                  avatar: const Icon(Icons.apartment_outlined, size: 16),
-                  label: Text(isAr ? 'الشركات' : 'Companies'),
-                  onPressed: () => jumpTo(kCompany),
-                ),
-              ],
-            ),
-          ),
-          ListTile(
-            leading: const Icon(Icons.apartment_outlined),
-            title: Text(isAr
-                ? 'الشركة النشطة (تعدد الشركات)'
-                : 'Active Company (Multi-Company)'),
-            subtitle: Text(
-                '${companiesState.active.name} (${companiesState.companies.length})'),
-            onTap: () => jumpTo(kCompany),
-          ),
-          sectionHeader(isAr ? 'المظهر والأيقونة' : 'Appearance & App Icon',
-              key: kAppearance),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: gap,
+                runSpacing: gap,
+                children: [
+                  for (final category in _categories)
+                    SizedBox(
+                      width: cardWidth,
+                      child: _CategoryCard(
+                        category: category,
+                        isAr: isAr,
+                        onTap: () => _openCategory(context, ref, category.id),
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+
+  void _openCategory(BuildContext context, WidgetRef ref, String id) {
+    final category = _categories.firstWhere((item) => item.id == id);
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => _SettingsSectionPage(category: category),
+      ),
+    );
+  }
+
+  List<Widget> _buildAppearance(BuildContext context, WidgetRef ref, SettingsState settings, bool isAr) {
+    final notifier = ref.read(settingsProvider.notifier);
+    return [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             child: Wrap(
@@ -251,8 +250,12 @@ class SettingsScreen extends ConsumerWidget {
               ],
             ),
           ),
-          const Divider(),
-          sectionHeader(isAr ? 'اللغة والتنسيق' : 'Language & Formatting'),
+    ];
+  }
+
+  List<Widget> _buildLanguage(BuildContext context, WidgetRef ref, SettingsState settings, bool isAr) {
+    final notifier = ref.read(settingsProvider.notifier);
+    return [
           SwitchListTile(
             title: Text(isAr ? 'اللغة العربية' : 'Arabic Language'),
             subtitle: Text(isAr ? 'العربية' : 'English'),
@@ -297,8 +300,12 @@ class SettingsScreen extends ConsumerWidget {
               },
             ),
           ),
-          const Divider(),
-          sectionHeader(isAr ? 'الحاسبة والمحاسبة' : 'Calculator & Accounting'),
+    ];
+  }
+
+  List<Widget> _buildCalculator(BuildContext context, WidgetRef ref, SettingsState settings, bool isAr) {
+    final notifier = ref.read(settingsProvider.notifier);
+    return [
           ListTile(
             title: Text(isAr ? 'العملة الافتراضية' : 'Default Currency'),
             trailing: DropdownButton<String>(
@@ -401,17 +408,14 @@ class SettingsScreen extends ConsumerWidget {
               },
             ),
           ),
-          ListTile(
-            leading: const Icon(Icons.business_outlined),
-            title: Text(isAr ? 'بيانات المنشأة' : 'Company Profile'),
-            subtitle: Text(
-              settings.companyName.isEmpty
-                  ? (isAr ? 'غير محدد' : 'Not set')
-                  : '${settings.companyName} (${settings.companyTaxId})',
-            ),
-            onTap: () => _showCompanyDialog(context, ref, settings, isAr),
-          ),
-          ListTile(
+    ];
+  }
+
+  List<Widget> _buildCompanies(BuildContext context, WidgetRef ref, SettingsState settings, bool isAr) {
+    final notifier = ref.read(settingsProvider.notifier);
+    final companiesState = ref.watch(companiesProvider);
+    return [
+    ListTile(
             leading: const Icon(Icons.apartment_outlined),
             title: Text(isAr
                 ? 'الشركة النشطة (تعدد الشركات)'
@@ -448,8 +452,12 @@ class SettingsScreen extends ConsumerWidget {
                 isAr ? 'إضافة شركة جديدة مستقلة' : 'Add New Isolated Company'),
             onTap: () => _showAddCompanyDialog(context, ref, isAr),
           ),
-          const Divider(),
-          sectionHeader(isAr ? 'الأمان وشروط الاستخدام' : 'Security & Terms'),
+    ];
+  }
+
+  List<Widget> _buildSecurity(BuildContext context, WidgetRef ref, SettingsState settings, bool isAr) {
+    final notifier = ref.read(settingsProvider.notifier);
+    return [
           ListTile(
             leading: Icon(settings.pinEnabled ? Icons.lock : Icons.lock_open),
             title: Text(isAr ? 'قفل التطبيق برمز PIN' : 'App PIN Lock'),
@@ -488,12 +496,12 @@ class SettingsScreen extends ConsumerWidget {
                 isAr ? 'شروط الاستخدام والخصوصية' : 'Terms of Use & Privacy'),
             onTap: () => showTermsDialog(context, isAr),
           ),
-          const Divider(),
-          sectionHeader(
-              isAr
-                  ? 'المعالجة الذكية المحلية وتخصيصها'
-                  : 'Local Smart Processing & Personalization',
-              key: kSmart),
+    ];
+  }
+
+  List<Widget> _buildSmart(BuildContext context, WidgetRef ref, SettingsState settings, bool isAr) {
+    final notifier = ref.read(settingsProvider.notifier);
+    return [
           ListTile(
             leading: const Icon(Icons.verified_user_outlined),
             title: Text(isAr
@@ -834,10 +842,13 @@ class SettingsScreen extends ConsumerWidget {
               },
             ),
           ],
-          const Divider(),
-          sectionHeader(
-              isAr ? 'النسخ الاحتياطي والترحيل' : 'Backup & Migration',
-              key: kBackup),
+    ];
+  }
+
+  List<Widget> _buildBackup(BuildContext context, WidgetRef ref, SettingsState settings, bool isAr) {
+    final notifier = ref.read(settingsProvider.notifier);
+    final companiesState = ref.watch(companiesProvider);
+    return [
           ListTile(
             leading: const Icon(Icons.folder_open),
             title: Text(isAr
@@ -961,26 +972,83 @@ class SettingsScreen extends ConsumerWidget {
             title: Text(isAr ? 'عرض جولة الترحيب' : 'Show Welcome Tour'),
             onTap: () => context.push('/onboarding'),
           ),
-          const Divider(),
-          sectionHeader(isAr ? 'إعادة التعيين' : 'Reset Data'),
-          ListTile(
-            leading: const Icon(Icons.restart_alt, color: Colors.orange),
-            title: Text(isAr
-                ? 'بدء دفاتر جديدة (تصفير القيود)'
-                : 'Start Fresh Books (Clear Entries)'),
-            onTap: () => _confirmReset(context, ref, isAr, fullErase: false),
-          ),
-          ListTile(
-            leading:
-                const Icon(Icons.delete_forever_outlined, color: Colors.red),
-            title: Text(isAr
-                ? 'مسح كافة البيانات (ضبط المصنع)'
-                : 'Erase All Data (Factory Reset)'),
-            onTap: () => _confirmReset(context, ref, isAr, fullErase: true),
-          ),
-        ],
+    ];
+  }
+
+  List<Widget> _buildReset(BuildContext context, WidgetRef ref, SettingsState settings, bool isAr) {
+    return [
+      ListTile(
+        leading: const Icon(Icons.restart_alt, color: Colors.orange),
+        title: Text(isAr ? 'بدء دفاتر جديدة (تصفير القيود)' : 'Start Fresh Books (Clear Entries)'),
+        onTap: () => _confirmReset(context, ref, isAr, fullErase: false),
       ),
-    );
+      ListTile(
+        leading: const Icon(Icons.delete_forever_outlined, color: Colors.red),
+        title: Text(isAr ? 'مسح كافة البيانات (ضبط المصنع)' : 'Erase All Data (Factory Reset)'),
+        onTap: () => _confirmReset(context, ref, isAr, fullErase: true),
+      ),
+    ];
+  }
+
+  List<Widget> _buildCompanyProfile(BuildContext context, WidgetRef ref, SettingsState settings, bool isAr) {
+    final notifier = ref.read(settingsProvider.notifier);
+    return [
+    ListTile(
+      leading: const Icon(Icons.business_outlined),
+      title: Text(isAr ? 'بيانات المنشأة' : 'Company Profile'),
+      subtitle: Text(settings.companyName.isEmpty ? (isAr ? 'غير محدد' : 'Not set') : '${settings.companyName} (${settings.companyTaxId})'),
+      onTap: () => _showCompanyDialog(context, ref, settings, isAr),
+    ),
+    ];
+  }
+
+  List<Widget> _buildMainCompanies(BuildContext context, WidgetRef ref, SettingsState settings, bool isAr) {
+    final notifier = ref.read(settingsProvider.notifier);
+    return [
+    ListTile(
+      leading: const Icon(Icons.apartment_outlined),
+      title: Text(isAr ? 'الشركة النشطة (تعدد الشركات)' : 'Active Company (Multi-Company)'),
+      subtitle: Text('${ref.watch(companiesProvider).active.name} (${ref.watch(companiesProvider).companies.length})'),
+      onTap: () => _showAddCompanyDialog(context, ref, isAr),
+    ),
+    ListTile(
+      leading: const Icon(Icons.add_business_outlined),
+      title: Text(isAr ? 'إضافة شركة جديدة مستقلة' : 'Add New Isolated Company'),
+      onTap: () => _showAddCompanyDialog(context, ref, isAr),
+    ),
+    ];
+  }
+
+  List<Widget> _buildSecurityTerms(BuildContext context, WidgetRef ref, SettingsState settings, bool isAr) {
+    final notifier = ref.read(settingsProvider.notifier);
+    return [
+    ListTile(
+      leading: Icon(settings.pinEnabled ? Icons.lock : Icons.lock_open),
+      title: Text(isAr ? 'قفل التطبيق برمز PIN' : 'App PIN Lock'),
+      subtitle: Text(settings.pinEnabled ? (isAr ? 'مفعّل' : 'Enabled') : (isAr ? 'معطّل' : 'Disabled')),
+      onTap: () => _showPinDialog(context, ref, settings.pinEnabled, isAr),
+    ),
+    if (settings.pinEnabled) ListTile(leading: const Icon(Icons.phone_locked), title: Text(isAr ? 'قفل التطبيق الآن' : 'Lock App Now'), onTap: () => ref.read(settingsProvider.notifier).lockApp()),
+    if (settings.pinEnabled) SwitchListTile(secondary: const Icon(Icons.fingerprint), title: Text(isAr ? 'فتح القفل بالبصمة / Face ID' : 'Biometric Unlock'), value: settings.biometricEnabled, onChanged: ref.read(settingsProvider.notifier).setBiometric),
+    ListTile(leading: const Icon(Icons.gavel_outlined), title: Text(isAr ? 'شروط الاستخدام والخصوصية' : 'Terms of Use & Privacy'), onTap: () => showTermsDialog(context, isAr)),
+    ];
+  }
+
+  List<Widget> _widgetsFor(BuildContext context, WidgetRef ref, SettingsState settings, bool isAr, String id) {
+    switch (id) {
+      case 'appearance': return _buildAppearance(context, ref, settings, isAr);
+      case 'security': return _buildSecurity(context, ref, settings, isAr);
+      case 'companies': return _buildCompanies(context, ref, settings, isAr);
+      case 'language': return _buildLanguage(context, ref, settings, isAr);
+      case 'calculator': return _buildCalculator(context, ref, settings, isAr);
+      case 'companyProfile': return _buildCompanyProfile(context, ref, settings, isAr);
+      case 'mainCompanies': return _buildMainCompanies(context, ref, settings, isAr);
+      case 'securityTerms': return _buildSecurityTerms(context, ref, settings, isAr);
+      case 'smart': return _buildSmart(context, ref, settings, isAr);
+      case 'backup': return _buildBackup(context, ref, settings, isAr);
+      case 'reset': return _buildReset(context, ref, settings, isAr);
+      default: return const [];
+    }
   }
 
   Future<void> _showCompanyDialog(
@@ -1568,4 +1636,50 @@ class SettingsScreen extends ConsumerWidget {
       }
     }
   }
+}
+}
+
+class _SettingsSectionPage extends ConsumerWidget {
+  const _SettingsSectionPage({required this.category});
+  final _SettingsCategory category;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final settings = ref.watch(settingsProvider);
+    final isAr = settings.isAr;
+    final content = SettingsScreen()._widgetsFor(context, ref, settings, isAr, category.id);
+    return Scaffold(
+      appBar: AppBar(title: Text(isAr ? category.titleAr : category.titleEn)),
+      body: ListView(padding: const EdgeInsets.only(bottom: 28), children: [
+        Padding(padding: const EdgeInsets.fromLTRB(16, 16, 16, 4), child: Row(children: [Icon(category.icon, color: Theme.of(context).colorScheme.primary), const SizedBox(width: 10), Expanded(child: Text(isAr ? 'إعدادات ${category.titleAr}' : '${category.titleEn} settings', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)))])),
+        const Divider(height: 20),
+        ...content,
+      ]),
+    );
+  }
+}
+
+class _CategoryCard extends StatelessWidget {
+  const _CategoryCard({required this.category, required this.isAr, required this.onTap});
+  final _SettingsCategory category;
+  final bool isAr;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) => Card(
+    clipBehavior: Clip.antiAlias,
+    child: InkWell(onTap: onTap, child: Padding(padding: const EdgeInsets.all(16), child: Row(children: [
+      CircleAvatar(child: Icon(category.icon)),
+      const SizedBox(width: 14),
+      Expanded(child: Text(isAr ? category.titleAr : category.titleEn, style: const TextStyle(fontWeight: FontWeight.w600))),
+      const Icon(Icons.chevron_right),
+    ]))),
+  );
+}
+
+class _SettingsCategory {
+  const _SettingsCategory(this.id, this.icon, this.titleAr, this.titleEn);
+  final String id;
+  final IconData icon;
+  final String titleAr;
+  final String titleEn;
 }
