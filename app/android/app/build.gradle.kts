@@ -19,7 +19,7 @@ extensions.configure<ApplicationExtension> {
     namespace = "com.bayanpro.app"
     compileSdk = 36
     // Pin the NDK so CI does not depend on Flutter's rolling default version.
-    ndkVersion = "27.0.12077973"
+    ndkVersion = "28.2.13676358"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

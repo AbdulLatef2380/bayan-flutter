@@ -15,7 +15,6 @@ Future<bool?> showReportProblemSheet(BuildContext context, {required bool isAr})
     barrierLabel: isAr ? 'إغلاق الإبلاغ' : 'Close report',
     barrierColor: Colors.black54,
     transitionDuration: const Duration(milliseconds: 360),
-    reverseTransitionDuration: const Duration(milliseconds: 240),
     pageBuilder: (dialogContext, animation, secondaryAnimation) {
       return Align(
         alignment: Alignment.bottomCenter,
