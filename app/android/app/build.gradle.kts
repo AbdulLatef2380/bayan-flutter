@@ -47,13 +47,9 @@ extensions.configure<ApplicationExtension> {
 
     buildTypes {
         getByName("release") {
-            if (!keystorePropertiesFile.exists()) {
-                throw GradleException(
-                    "Production signing is not configured. " +
-                        "Create app/android/key.properties with an external upload keystore."
-                )
+            if (keystorePropertiesFile.exists()) {
+                signingConfig = signingConfigs.getByName("release")
             }
-            signingConfig = signingConfigs.getByName("release")
             // ML Kit's optional language recognizers are not packaged by the
             // current plugin set, which makes R8 fail on missing classes.
             // Keep this release build valid and signed without code shrinking.

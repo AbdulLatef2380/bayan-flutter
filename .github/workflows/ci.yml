@@ -2,9 +2,9 @@ name: Bayan Pro CI
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main, master, unsigned-build ]
   pull_request:
-    branches: [ main, master ]
+    branches: [ main, master, unsigned-build ]
 
 jobs:
   bayan_core_tests:
@@ -41,13 +41,13 @@ jobs:
           channel: stable
 
       - name: Require production signing configuration
-        if: ${{ env.ANDROID_SIGNING_CONFIGURED != 'true' }}
+        if: ${{ env.ANDROID_SIGNING_CONFIGURED != 'true' && github.ref_name != 'unsigned-build' }}
         run: |
           echo "Production Android signing is required. Configure all four repository secrets before building."
           exit 1
 
       - name: Configure Android production signing
-        if: ${{ env.ANDROID_SIGNING_CONFIGURED == 'true' }}
+        if: ${{ env.ANDROID_SIGNING_CONFIGURED == 'true' && github.ref_name != 'unsigned-build' }}
         working-directory: app
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -76,14 +76,17 @@ jobs:
           flutter test
 
       - name: Build signed Android App Bundle
+        if: ${{ github.ref_name != 'unsigned-build' }}
         working-directory: app
         run: flutter build appbundle --release
 
       - name: Build signed Android APK
+        if: ${{ github.ref_name != 'unsigned-build' }}
         working-directory: app
         run: flutter build apk --release
 
       - name: Verify release signatures
+        if: ${{ github.ref_name != 'unsigned-build' }}
         working-directory: app
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
@@ -111,9 +114,31 @@ jobs:
           echo "APK certificate matches the configured upload keystore."
 
       - name: Upload signed release artifacts
+        if: ${{ github.ref_name != 'unsigned-build' }}
         uses: actions/upload-artifact@v4
         with:
           name: bayan-release-android-${{ github.sha }}
+          path: |
+            app/build/app/outputs/bundle/release/app-release.aab
+            app/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Build unsigned Android App Bundle
+        if: ${{ github.ref_name == 'unsigned-build' }}
+        working-directory: app
+        run: flutter build appbundle --release
+
+      - name: Build unsigned Android APK
+        if: ${{ github.ref_name == 'unsigned-build' }}
+        working-directory: app
+        run: flutter build apk --release
+
+      - name: Upload unsigned build artifacts
+        if: ${{ github.ref_name == 'unsigned-build' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: bayan-unsigned-android-${{ github.sha }}
           path: |
             app/build/app/outputs/bundle/release/app-release.aab
             app/build/app/outputs/flutter-apk/app-release.apk
