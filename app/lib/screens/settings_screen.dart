@@ -72,7 +72,7 @@ class SettingsScreen extends ConsumerWidget {
                     title: Text(isAr ? 'الشركة النشطة' : 'Active company'),
                     subtitle: Text(activeSubtitle),
                     trailing: const Icon(Icons.chevron_right),
-                    onTap: () => _openCategory(context, ref, 'companies'),
+                    onTap: () => _openCategory(context, 'companies'),
                   ),
                 ),
               const SizedBox(height: 8),
@@ -86,7 +86,7 @@ class SettingsScreen extends ConsumerWidget {
                       child: _CategoryCard(
                         category: category,
                         isAr: isAr,
-                        onTap: () => _openCategory(context, ref, category.id),
+                        onTap: () => _openCategory(context, category.id),
                       ),
                     ),
                 ],
@@ -98,7 +98,7 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
-  void _openCategory(BuildContext context, WidgetRef ref, String id) {
+  void _openCategory(BuildContext context, String id) {
     final category = _categories.firstWhere((item) => item.id == id);
     Navigator.of(context).push(
       MaterialPageRoute(
@@ -490,12 +490,6 @@ class SettingsScreen extends ConsumerWidget {
                   notifier.setBiometric(v);
               },
             ),
-          ListTile(
-            leading: const Icon(Icons.gavel_outlined),
-            title: Text(
-                isAr ? 'شروط الاستخدام والخصوصية' : 'Terms of Use & Privacy'),
-            onTap: () => showTermsDialog(context, isAr),
-          ),
     ];
   }
 
@@ -991,7 +985,6 @@ class SettingsScreen extends ConsumerWidget {
   }
 
   List<Widget> _buildCompanyProfile(BuildContext context, WidgetRef ref, SettingsState settings, bool isAr) {
-    final notifier = ref.read(settingsProvider.notifier);
     return [
     ListTile(
       leading: const Icon(Icons.business_outlined),
@@ -1003,24 +996,41 @@ class SettingsScreen extends ConsumerWidget {
   }
 
   List<Widget> _buildMainCompanies(BuildContext context, WidgetRef ref, SettingsState settings, bool isAr) {
-    final notifier = ref.read(settingsProvider.notifier);
+    final companiesState = ref.watch(companiesProvider);
     return [
-    ListTile(
-      leading: const Icon(Icons.apartment_outlined),
-      title: Text(isAr ? 'الشركة النشطة (تعدد الشركات)' : 'Active Company (Multi-Company)'),
-      subtitle: Text('${ref.watch(companiesProvider).active.name} (${ref.watch(companiesProvider).companies.length})'),
-      onTap: () => _showAddCompanyDialog(context, ref, isAr),
-    ),
-    ListTile(
-      leading: const Icon(Icons.add_business_outlined),
-      title: Text(isAr ? 'إضافة شركة جديدة مستقلة' : 'Add New Isolated Company'),
-      onTap: () => _showAddCompanyDialog(context, ref, isAr),
-    ),
+      ListTile(
+        leading: const Icon(Icons.domain_outlined),
+        title: Text(isAr ? 'الشركة الرئيسية الحالية' : 'Current Main Company'),
+        subtitle: Text(
+          '${companiesState.active.name} (${companiesState.companies.length})',
+        ),
+        trailing: DropdownButton<String>(
+          value: companiesState.companies
+                  .any((company) => company.id == companiesState.active.id)
+              ? companiesState.active.id
+              : companiesState.companies.first.id,
+          items: companiesState.companies
+              .map((company) => DropdownMenuItem(
+                    value: company.id,
+                    child: Text(company.name),
+                  ))
+              .toList(),
+          onChanged: (id) async {
+            if (id == null || id == companiesState.active.id) return;
+            await ref.read(companiesProvider.notifier).switchCompany(id);
+            await _reloadAll(ref);
+          },
+        ),
+      ),
+      ListTile(
+        leading: const Icon(Icons.add_business_outlined),
+        title: Text(isAr ? 'إضافة شركة جديدة مستقلة' : 'Add New Isolated Company'),
+        onTap: () => _showAddCompanyDialog(context, ref, isAr),
+      ),
     ];
   }
 
   List<Widget> _buildSecurityTerms(BuildContext context, WidgetRef ref, SettingsState settings, bool isAr) {
-    final notifier = ref.read(settingsProvider.notifier);
     return [
     ListTile(
       leading: Icon(settings.pinEnabled ? Icons.lock : Icons.lock_open),
@@ -1636,7 +1646,6 @@ class SettingsScreen extends ConsumerWidget {
       }
     }
   }
-}
 }
 
 class _SettingsSectionPage extends ConsumerWidget {
