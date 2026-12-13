@@ -13,6 +13,7 @@ import 'package:share_plus/share_plus.dart';
 import '../data/bayan_pro_importer.dart';
 import '../providers/app_providers.dart';
 import '../screens/security_and_terms_screen.dart';
+import '../screens/report_problem_screen.dart';
 import '../screens/command_palette_and_help.dart';
 import '../services/import_backup_service.dart';
 import '../services/app_icon_service.dart';
@@ -524,6 +525,27 @@ class SettingsScreen extends ConsumerWidget {
                   _changeBiometricSetting(context, ref, v);
               },
             ),
+          const Divider(height: 24),
+          ListTile(
+            leading: const Icon(Icons.report_problem_outlined),
+            title: Text(isAr ? 'الإبلاغ عن مشكلة' : 'Report a problem'),
+            subtitle: Text(isAr
+                ? 'أرسل وصفًا للمشكلة أو اقتراحًا للتحسين'
+                : 'Send an issue description or improvement suggestion'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () async {
+              final submitted = await showReportProblemSheet(context, isAr: isAr);
+              if (submitted == true && context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(isAr
+                        ? 'تم تجهيز البلاغ في تطبيق البريد.'
+                        : 'The report was prepared in your email app.'),
+                  ),
+                );
+              }
+            },
+          ),
     ];
   }
 
