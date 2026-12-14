@@ -59,7 +59,9 @@ jobs:
           test -s android/bayan-upload-keystore.jks
           cat > android/key.properties <<EOF
           storePassword=$ANDROID_KEYSTORE_PASSWORD
-          keyPassword=$ANDROID_KEY_PASSWORD
+          # The upload keystore is PKCS12; Android's PKCS12 implementation
+          # requires the key password to match the store password.
+          keyPassword=$ANDROID_KEYSTORE_PASSWORD
           keyAlias=$ANDROID_KEY_ALIAS
           storeFile=$GITHUB_WORKSPACE/app/android/bayan-upload-keystore.jks
           EOF

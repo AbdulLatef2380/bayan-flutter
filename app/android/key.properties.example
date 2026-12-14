@@ -1,5 +1,6 @@
 # Copy this file to key.properties locally; never commit the copy.
 storePassword=YOUR_KEYSTORE_PASSWORD
-keyPassword=YOUR_KEY_PASSWORD
+# PKCS12 upload keystores require the key password to match the store password.
+keyPassword=YOUR_KEYSTORE_PASSWORD
 keyAlias=bayan_upload
 storeFile=/absolute/path/to/bayan-upload-keystore.jks
