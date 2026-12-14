@@ -96,6 +96,10 @@ jobs:
           AAB=build/app/outputs/bundle/release/app-release.aab
           test -s "$APK"
           test -s "$AAB"
+          # AAB files are for Google Play and cannot be installed directly.
+          # Validate the file delivered for sideloading as a complete APK.
+          unzip -t "$APK" >/tmp/apk-zip-test.txt
+          unzip -Z1 "$APK" | grep -qx 'AndroidManifest.xml'
           APKSIGNER=$(find "$ANDROID_SDK_ROOT/build-tools" -type f -name apksigner | sort -V | tail -n 1)
           test -x "$APKSIGNER"
           "$APKSIGNER" verify --verbose "$APK"
@@ -114,13 +118,24 @@ jobs:
           test "$(cat /tmp/upload-cert.txt)" = "$(cat /tmp/apk-cert-normalized.txt)"
           echo "APK certificate matches the configured upload keystore."
 
-      - name: Upload signed release artifacts
+          rm -rf build/release-artifacts
+          mkdir -p build/release-artifacts
+          cp "$APK" build/release-artifacts/BayanPro-release.apk
+          cp "$AAB" build/release-artifacts/BayanPro-release.aab
+
+      - name: Upload installable signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: bayan-release-android-${{ github.sha }}
-          path: |
-            app/build/app/outputs/bundle/release/app-release.aab
-            app/build/app/outputs/flutter-apk/app-release.apk
+          name: bayan-release-apk-${{ github.sha }}
+          path: app/build/release-artifacts/BayanPro-release.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload signed Android App Bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: bayan-release-aab-${{ github.sha }}
+          path: app/build/release-artifacts/BayanPro-release.aab
           if-no-files-found: error
           retention-days: 30
 
