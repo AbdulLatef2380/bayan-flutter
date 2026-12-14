@@ -107,8 +107,8 @@ jobs:
             -alias "$ANDROID_KEY_ALIAS" \
             -storepass "$ANDROID_KEYSTORE_PASSWORD" \
             | grep 'SHA256:' | head -n 1 | tr -d ':' | tr '[:lower:]' '[:upper:]' > /tmp/upload-cert.txt
-          grep -E 'Signer #1 certificate SHA-256 digest:' /tmp/apk-cert.txt \
-            | awk '{print $NF}' | tr -d ':' | tr '[:lower:]' '[:upper:]' > /tmp/apk-cert-normalized.txt
+          awk -F': ' '/certificate SHA-256 digest:/ {print $2; exit}' /tmp/apk-cert.txt \
+            | tr -d ':' | tr '[:lower:]' '[:upper:]' > /tmp/apk-cert-normalized.txt
           test "$(cat /tmp/upload-cert.txt)" = "$(cat /tmp/apk-cert-normalized.txt)"
           echo "APK certificate matches the configured upload keystore."
 
