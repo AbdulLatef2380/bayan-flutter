@@ -107,7 +107,7 @@ jobs:
             -keystore android/bayan-upload-keystore.jks \
             -alias "$ANDROID_KEY_ALIAS" \
             -storepass "$ANDROID_KEYSTORE_PASSWORD" \
-            | awk -F': ' '/^SHA256:/ {print $2; exit}' \
+            | awk -F': ' '/^[[:space:]]*SHA256:/ {print $2; exit}' \
             | tr -d ':' | tr '[:lower:]' '[:upper:]' > /tmp/upload-cert.txt
           awk '/certificate SHA-256 digest:/ {print $NF; exit}' /tmp/apk-cert.txt \
             | tr -d ':' | tr '[:lower:]' '[:upper:]' > /tmp/apk-cert-normalized.txt
