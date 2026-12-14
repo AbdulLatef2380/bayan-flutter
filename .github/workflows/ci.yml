@@ -100,10 +100,9 @@ jobs:
           test -x "$APKSIGNER"
           "$APKSIGNER" verify --verbose "$APK"
           "$APKSIGNER" verify --print-certs "$APK" | tee /tmp/apk-cert.txt
-          # jarsigner may return 4 for non-fatal strict-policy warnings on a
-          # valid Android App Bundle; the output must still prove it is signed.
-          jarsigner -verify "$AAB" >/tmp/aab-signature.txt 2>&1 || true
-          grep -q 'jar verified' /tmp/aab-signature.txt
+          # Use jarsigner's non-strict verification status: strict mode can
+          # reject a valid Android App Bundle for policy warnings.
+          jarsigner -verify "$AAB" >/tmp/aab-signature.txt 2>&1
           keytool -list -v \
             -keystore android/bayan-upload-keystore.jks \
             -alias "$ANDROID_KEY_ALIAS" \
