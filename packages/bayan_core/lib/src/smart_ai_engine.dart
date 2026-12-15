@@ -399,12 +399,9 @@ class BayanSmartAiEngine {
 
   /// Strips control characters and bounds input length to prevent DoS or injection.
   static String sanitizeInput(String raw, {int maxLen = 300}) {
-    final cleaned = raw
-        .replaceAll(RegExp(r'[\x00-\x1F\x7F]'), ' ')
-        .replaceAll(RegExp(r'\s+'), ' ')
-        .trim();
-    if (cleaned.length <= maxLen) return cleaned;
-    return cleaned.substring(0, maxLen);
+    var cleaned = raw.replaceAll(RegExp(r'[\x00-\x1F\x7F]'), ' ').trim();
+    if (cleaned.length > maxLen) cleaned = cleaned.substring(0, maxLen);
+    return cleaned.replaceAll(RegExp(r'\s+'), ' ').trim();
   }
 
   /// Normalizes Arabic & English text for resilient matching and tokenization.

@@ -81,6 +81,11 @@ void main() {
     );
     await tester.tap(find.textContaining('النسخ الاحتياطي والترحيل').first);
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.textContaining('نسخ احتياطي تلقائي مشفّر'),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
     expect(find.textContaining('نسخ احتياطي تلقائي مشفّر'), findsOneWidget);
     expect(find.textContaining('.bayanbak'), findsWidgets);
   });
