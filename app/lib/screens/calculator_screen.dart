@@ -642,7 +642,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
             ['0', '.', '00', '+'],
           ];
 
-    final pv = calc.progValue ?? 0;
+    final pv = calc.progValue ?? BigInt.zero;
 
     return Column(
       key: ValueKey(calc.mode),

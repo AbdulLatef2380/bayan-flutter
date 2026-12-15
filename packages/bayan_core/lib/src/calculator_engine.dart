@@ -218,13 +218,15 @@ class CalculatorEngine {
     return format(res, prec: prec ?? CalculatorEngine.prec);
   }
 
-  static int calculateProg(String expr, {required int base}) {
+  static BigInt calculateProg(String expr, {required int base}) {
     var s =
         expr.replaceAll('÷', '//').replaceAll('×', '*').replaceAll('−', '-');
     s = s.replaceAllMapped(RegExp(r'[0-9A-F]+'), (m) {
       final token = m.group(0)!;
-      final parsed = int.tryParse(token, radix: base);
-      if (parsed == null) {
+      late final BigInt parsed;
+      try {
+        parsed = BigInt.parse(token, radix: base);
+      } catch (_) {
         throw const CalcException(CalcError.invalid, 'Invalid digit for base');
       }
       return parsed.toString();
@@ -233,14 +235,14 @@ class CalculatorEngine {
     final parser = _IntParser(toks);
     final r = parser.parse();
     final limit = BigInt.one << 64;
-    if (BigInt.from(r).abs() >= limit) {
+    if (r.abs() >= limit) {
       throw const CalcException(CalcError.overflow, 'Out of 64-bit range');
     }
     return r;
   }
 
-  static String toBase(int n, int base) {
-    final neg = n < 0;
+  static String toBase(BigInt n, int base) {
+    final neg = n < BigInt.zero;
     final mag = n.abs();
     final s = switch (base) {
       10 => mag.toString(),
@@ -407,7 +409,7 @@ class _IntParser {
 
   _Tok get cur => toks[pos];
 
-  int parse() {
+  BigInt parse() {
     final v = _bitor();
     if (cur.type != _TokType.eof) {
       throw const CalcException(CalcError.syntax, 'Unexpected token');
@@ -415,7 +417,7 @@ class _IntParser {
     return v;
   }
 
-  int _bitor() {
+  BigInt _bitor() {
     var left = _bitxor();
     while (cur.type == _TokType.op && cur.text == '|') {
       pos++;
@@ -424,7 +426,7 @@ class _IntParser {
     return left;
   }
 
-  int _bitxor() {
+  BigInt _bitxor() {
     var left = _bitand();
     while (cur.type == _TokType.op && cur.text == '^') {
       pos++;
@@ -433,7 +435,7 @@ class _IntParser {
     return left;
   }
 
-  int _bitand() {
+  BigInt _bitand() {
     var left = _shift();
     while (cur.type == _TokType.op && cur.text == '&') {
       pos++;
@@ -442,21 +444,21 @@ class _IntParser {
     return left;
   }
 
-  int _shift() {
+  BigInt _shift() {
     var left = _add();
     while (cur.type == _TokType.op && (cur.text == '<<' || cur.text == '>>')) {
       final op = cur.text;
       pos++;
       final right = _add();
-      if (right < 0 || right > 64) {
+      if (right < BigInt.zero || right > BigInt.fromInt(64)) {
         throw const CalcException(CalcError.invalid, 'Invalid shift');
       }
-      left = op == '<<' ? (left << right) : (left >> right);
+      left = op == '<<' ? (left << right.toInt()) : (left >> right.toInt());
     }
     return left;
   }
 
-  int _add() {
+  BigInt _add() {
     var left = _mul();
     while (cur.type == _TokType.op && (cur.text == '+' || cur.text == '-')) {
       final op = cur.text;
@@ -467,14 +469,14 @@ class _IntParser {
     return left;
   }
 
-  int _mul() {
+  BigInt _mul() {
     var left = _unary();
     while (cur.type == _TokType.op &&
         (cur.text == '*' || cur.text == '//' || cur.text == '%')) {
       final op = cur.text;
       pos++;
       final right = _unary();
-      if ((op == '//' || op == '%') && right == 0) {
+      if ((op == '//' || op == '%') && right == BigInt.zero) {
         throw const CalcException(CalcError.divZero, 'Cannot divide by zero');
       }
       left = op == '*'
@@ -486,7 +488,7 @@ class _IntParser {
     return left;
   }
 
-  int _unary() {
+  BigInt _unary() {
     if (cur.type == _TokType.op &&
         (cur.text == '+' || cur.text == '-' || cur.text == '~')) {
       final op = cur.text;
@@ -501,14 +503,17 @@ class _IntParser {
     return _primary();
   }
 
-  int _primary() {
+  BigInt _primary() {
     if (cur.type == _TokType.num) {
       if (cur.text.contains('.')) {
         throw const CalcException(CalcError.invalid, 'Integers only');
       }
-      final v = int.tryParse(cur.text);
-      if (v == null)
+      late final BigInt v;
+      try {
+        v = BigInt.parse(cur.text);
+      } catch (_) {
         throw const CalcException(CalcError.syntax, 'Invalid integer');
+      }
       pos++;
       return v;
     }

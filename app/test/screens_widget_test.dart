@@ -74,6 +74,11 @@ void main() {
 
     expect(find.textContaining('الشركة النشطة'), findsOneWidget);
     expect(find.textContaining('النسخ الاحتياطي والترحيل'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.textContaining('النسخ الاحتياطي والترحيل').first,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.textContaining('النسخ الاحتياطي والترحيل').first);
     await tester.pumpAndSettle();
     expect(find.textContaining('نسخ احتياطي تلقائي مشفّر'), findsOneWidget);
@@ -125,6 +130,11 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('شروط استخدام المعالجة الذكية المحلية'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.textContaining('موافقة وتفعيل المعالجة المحلية'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.textContaining('موافقة وتفعيل المعالجة المحلية'));
     await tester.pumpAndSettle();
 

@@ -661,7 +661,7 @@ class CalculatorState {
   final String error;
   final String mode;
   final int progBase;
-  final int? progValue;
+  final BigInt? progValue;
   final List<(String, String)> history;
 
   const CalculatorState({
@@ -686,7 +686,7 @@ class CalculatorState {
     String? error,
     String? mode,
     int? progBase,
-    int? progValue,
+    BigInt? progValue,
     List<(String, String)>? history,
   }) {
     return CalculatorState(
@@ -765,7 +765,7 @@ class CalculatorNotifier extends StateNotifier<CalculatorState> {
   }
 
   void clear() {
-    state = state.copyWith(expr: '', result: '0', livePreview: '', error: '', progValue: 0);
+    state = state.copyWith(expr: '', result: '0', livePreview: '', error: '', progValue: BigInt.zero);
   }
 
   Future<void> memoryClear() async {

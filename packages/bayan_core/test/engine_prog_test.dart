@@ -15,8 +15,8 @@ void main() {
       test('case $i: "$expr" (base=$base)', () {
         if (c['ok'] == true) {
           final actual = CalculatorEngine.calculateProg(expr, base: base);
-          expect(actual, equals(c['out']));
           final toBaseMap = c['to_base'] as Map<String, dynamic>;
+          expect(actual.toString(), equals(toBaseMap['10']));
           for (final entry in toBaseMap.entries) {
             expect(
               CalculatorEngine.toBase(actual, int.parse(entry.key)),

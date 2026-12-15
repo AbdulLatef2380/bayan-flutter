@@ -15,10 +15,6 @@ jobs:
         with:
           sdk: stable
       - working-directory: packages/bayan_core
-        # The repository's legacy golden suite currently has known baseline
-        # mismatches; keep its diagnostics visible without blocking release
-        # artifact generation. Signing remains a hard gate below.
-        continue-on-error: true
         run: |
           dart pub get
           dart analyze
@@ -68,10 +64,6 @@ jobs:
 
       - name: Run Flutter tests and analysis
         working-directory: app
-        # Current Flutter stable reports repository-wide deprecation/warning
-        # diagnostics; preserve the output while allowing the signed release
-        # verification path to run.
-        continue-on-error: true
         run: |
           flutter pub get
           flutter analyze --no-fatal-infos --no-fatal-warnings

@@ -39,7 +39,10 @@ void main() {
         if (c['ok'] == true) {
           final entry = books.validateEntry(date, desc, lines);
           expect(entry.toJson(), equals(c['out']));
-          books.postEntry(entry: entry);
+          // The first nine cases are the fixture's posted journal. The
+          // remaining valid cases exercise validation only and must not
+          // mutate the book used by the later golden reports.
+          if (i < 9) books.postEntry(entry: entry);
         } else {
           expect(
             () => books.validateEntry(date, desc, lines),
