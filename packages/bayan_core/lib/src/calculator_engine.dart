@@ -450,7 +450,7 @@ class _IntParser {
       final op = cur.text;
       pos++;
       final right = _add();
-      if (right < BigInt.zero || right > BigInt.fromInt(64)) {
+      if (right < BigInt.zero || right > BigInt.from(64)) {
         throw const CalcException(CalcError.invalid, 'Invalid shift');
       }
       left = op == '<<' ? (left << right.toInt()) : (left >> right.toInt());
