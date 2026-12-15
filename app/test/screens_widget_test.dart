@@ -74,19 +74,15 @@ void main() {
 
     expect(find.textContaining('الشركة النشطة'), findsOneWidget);
     expect(find.textContaining('النسخ الاحتياطي والترحيل'), findsOneWidget);
-    await tester.scrollUntilVisible(
-      find.textContaining('النسخ الاحتياطي والترحيل').first,
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.tap(find.textContaining('النسخ الاحتياطي والترحيل').first);
+    final backupCategory = find.textContaining('النسخ الاحتياطي والترحيل').first;
+    await tester.ensureVisible(backupCategory);
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.textContaining('نسخ احتياطي تلقائي مشفّر'),
-      300,
-      scrollable: find.byType(Scrollable).last,
-    );
-    expect(find.textContaining('نسخ احتياطي تلقائي مشفّر'), findsOneWidget);
+    await tester.tap(backupCategory);
+    await tester.pumpAndSettle();
+    final encryptedAutoBackup = find.textContaining('نسخ احتياطي تلقائي مشفّر');
+    await tester.ensureVisible(encryptedAutoBackup);
+    await tester.pumpAndSettle();
+    expect(encryptedAutoBackup, findsOneWidget);
     expect(find.textContaining('.bayanbak'), findsWidgets);
   });
 
