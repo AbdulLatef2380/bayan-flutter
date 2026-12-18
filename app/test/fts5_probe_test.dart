@@ -1,5 +1,5 @@
 import 'package:bayan_pro/data/app_database.dart';
-import 'package:drift/drift.dart';
+import 'package:drift/drift.dart' hide isNotNull;
 import 'package:flutter_test/flutter_test.dart';
 
 // Test-only: v1 ships no FTS index (see LocalSearch), so the probe lives with
