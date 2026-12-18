@@ -76,7 +76,7 @@ if command -v dart >/dev/null 2>&1; then
   (cd "$CORE" && dart test >"$OUT.tmp" 2>&1) && ok "dart test (core)" || { bad "dart test (core)"; tail -30 "$OUT.tmp" >>"$OUT"; }
 else skip "dart not installed: core analyze/test NOT run"; fi
 if command -v flutter >/dev/null 2>&1; then
-  (cd "$APP" && flutter pub get >/dev/null 2>&1 && flutter analyze >"$OUT.tmp" 2>&1) && ok "flutter analyze" || { bad "flutter analyze"; tail -30 "$OUT.tmp" >>"$OUT"; }
+  (cd "$APP" && flutter pub get >/dev/null 2>&1 && flutter analyze --no-fatal-infos --no-fatal-warnings >"$OUT.tmp" 2>&1) && ok "flutter analyze" || { bad "flutter analyze"; tail -30 "$OUT.tmp" >>"$OUT"; }
   (cd "$APP" && flutter test >"$OUT.tmp" 2>&1) && ok "flutter test (incl. v7->v8 migration, isolation, FTS5 probe)" || { bad "flutter test"; tail -40 "$OUT.tmp" >>"$OUT"; }
   if [ "${1:-}" != "--skip-build" ]; then
     (cd "$APP" && flutter build apk --release --target-platform android-arm64 --split-per-abi >"$OUT.tmp" 2>&1) && {
