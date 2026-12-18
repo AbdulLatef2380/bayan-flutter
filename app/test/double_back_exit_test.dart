@@ -78,7 +78,7 @@ void main() {
     await pumpGuard(tester);
     await back(tester);
     tab.value = 1;
-    await tester.pump();
+    await tester.pumpAndSettle();
     expect(find.text(_msg), findsNothing);
     await back(tester);
     expect(exits, 0);
