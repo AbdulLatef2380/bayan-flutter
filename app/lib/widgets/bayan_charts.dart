@@ -139,7 +139,8 @@ class _DonutChartPainter extends CustomPainter {
       old.slices != slices || old.total != total;
 }
 
-/// 3-Month AI Forecast Line Chart with shaded confidence band.
+/// 3-month revenue/expense projection chart; the shaded range is drawn only
+/// when it was sized and coverage-tested from past errors.
 class ForecastLineChart extends StatelessWidget {
   final List<SmartForecastPoint> points;
   final bool isAr;
@@ -165,7 +166,13 @@ class ForecastLineChart extends StatelessWidget {
           children: [
             _LegendDot(color: cs.primary, label: isAr ? 'الإيرادات المتوقعة' : 'Projected Revenue'),
             _LegendDot(color: sem.warning, label: isAr ? 'المصروفات المتوقعة' : 'Projected Expenses'),
-            _LegendDot(color: cs.primary.withOpacity(0.25), label: isAr ? 'نطاق الثقة' : 'Confidence Band'),
+            if (points.every((p) => p.hasBand))
+              _LegendDot(
+                color: cs.primary.withOpacity(0.25),
+                label: isAr
+                    ? 'نطاق ${(points.first.bandLevel * 100).toStringAsFixed(0)}% (من أخطاء تاريخية)'
+                    : '${(points.first.bandLevel * 100).toStringAsFixed(0)}% range (from past errors)',
+              ),
           ],
         ),
         const SizedBox(height: 10),
@@ -214,7 +221,10 @@ class _ForecastChartPainter extends CustomPainter {
 
     var maxVal = 1.0;
     for (final p in points) {
-      maxVal = math.max(maxVal, math.max(p.confidenceHigh, p.projectedExpenses));
+      maxVal = math.max(
+          maxVal,
+          math.max(math.max(p.hasBand ? p.confidenceHigh : 0.0, p.projectedRevenue),
+              p.projectedExpenses));
     }
 
     double xAt(int i) => points.length == 1
@@ -231,8 +241,8 @@ class _ForecastChartPainter extends CustomPainter {
       canvas.drawLine(Offset(leftPad, y), Offset(size.width - rightPad, y), gridPaint);
     }
 
-    // Confidence band polygon
-    if (points.length >= 2) {
+    // Range polygon — only when every point has a measured range.
+    if (points.length >= 2 && points.every((p) => p.hasBand)) {
       final bandPath = Path()..moveTo(xAt(0), yAt(points[0].confidenceHigh));
       for (var i = 1; i < points.length; i++) {
         bandPath.lineTo(xAt(i), yAt(points[i].confidenceHigh));

@@ -12,6 +12,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../data/bayan_pro_importer.dart';
 import '../providers/app_providers.dart';
+import '../widgets/ai_training_settings.dart';
 import '../screens/security_and_terms_screen.dart';
 import '../screens/report_problem_screen.dart';
 import '../screens/command_palette_and_help.dart';
@@ -664,6 +665,7 @@ class SettingsScreen extends ConsumerWidget {
                 notifier.setAiAllowAutoPosting(v);
               },
             ),
+            AiTrainingSettings(isAr: isAr),
             ListTile(
               leading: const Icon(Icons.speed_outlined),
               title: Text(isAr

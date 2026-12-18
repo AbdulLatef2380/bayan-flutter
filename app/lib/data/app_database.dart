@@ -28,7 +28,7 @@ class AppDatabase extends GeneratedDatabase {
   factory AppDatabase.inMemory() => AppDatabase(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   Iterable<TableInfo<Table, dynamic>> get allTables => const [];
@@ -339,6 +339,8 @@ class AppDatabase extends GeneratedDatabase {
             );
           ''');
 
+          await _createAiTables();
+
           await _seedDefaultAccounts();
           await _seedDefaultOwner();
         },
@@ -572,6 +574,9 @@ class AppDatabase extends GeneratedDatabase {
                 scanned_at TEXT NOT NULL
               );
             ''');
+          }
+          if (from < 8) {
+            await _createAiTables();
           }
         },
         beforeOpen: (details) async {
@@ -1972,8 +1977,53 @@ class AppDatabase extends GeneratedDatabase {
     );
   }
 
+  /// Creates the Phase 2 AI tables (idempotent). Shared by onCreate and the
+  /// v7 -> v8 upgrade so the two schemas cannot drift apart.
+  Future<void> _createAiTables() async {
+    await customStatement('''
+    CREATE TABLE IF NOT EXISTS ai_feedback_examples (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      task_type TEXT NOT NULL,
+      feature_schema_version INTEGER NOT NULL,
+      normalizer_version INTEGER NOT NULL,
+      features_blob BLOB NOT NULL,
+      input_fingerprint TEXT NOT NULL,
+      suggested_account_code TEXT,
+      target_account_code TEXT,
+      feedback_kind TEXT NOT NULL,
+      source_entry_id INTEGER,
+      created_at TEXT NOT NULL
+    );
+    ''');
+    await customStatement('''
+    CREATE TABLE IF NOT EXISTS ai_models (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      task_type TEXT NOT NULL,
+      model_version TEXT NOT NULL,
+      feature_schema_version INTEGER NOT NULL,
+      artifact_blob BLOB NOT NULL,
+      sha256 TEXT NOT NULL,
+      training_count INTEGER NOT NULL,
+      validation_count INTEGER NOT NULL,
+      macro_f1 REAL NOT NULL,
+      baseline_macro_f1 REAL NOT NULL,
+      status TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      activated_at TEXT
+    );
+    ''');
+    await customStatement('CREATE UNIQUE INDEX IF NOT EXISTS idx_ai_fb_fingerprint ON ai_feedback_examples (task_type, feature_schema_version, input_fingerprint)');
+    await customStatement('CREATE INDEX IF NOT EXISTS idx_ai_fb_task ON ai_feedback_examples (task_type)');
+    await customStatement('CREATE INDEX IF NOT EXISTS idx_ai_fb_target ON ai_feedback_examples (target_account_code)');
+    await customStatement('CREATE INDEX IF NOT EXISTS idx_ai_fb_created ON ai_feedback_examples (created_at)');
+  }
+
   // ---- Data Reset ----
   Future<void> freshBooks() async {
+    // AI training data and models are tied to the chart of accounts that is
+    // being replaced; keeping them would let a model learn from deleted books.
+    await customUpdate('DELETE FROM ai_feedback_examples');
+    await customUpdate('DELETE FROM ai_models');
     await customUpdate('DELETE FROM journal_lines');
     await customUpdate('DELETE FROM journal_entries');
     await customUpdate('DELETE FROM accounts');
@@ -1981,6 +2031,8 @@ class AppDatabase extends GeneratedDatabase {
   }
 
   Future<void> eraseAllData() async {
+    await customUpdate('DELETE FROM ai_feedback_examples');
+    await customUpdate('DELETE FROM ai_models');
     await customUpdate('DELETE FROM journal_lines');
     await customUpdate('DELETE FROM journal_entries');
     await customUpdate('DELETE FROM accounts');

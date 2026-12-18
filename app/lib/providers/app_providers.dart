@@ -107,6 +107,7 @@ class SettingsState {
   final bool aiConsentAccepted;
   final bool aiLearnFromHistory;
   final bool aiAllowAutoPosting;
+  final bool aiTrainingEnabled;
   final String aiSensitivityLevel;
   final String aiSector;
   final String aiCustomInstructions;
@@ -142,6 +143,7 @@ class SettingsState {
     this.aiConsentAccepted = false,
     this.aiLearnFromHistory = true,
     this.aiAllowAutoPosting = false,
+    this.aiTrainingEnabled = false,
     this.aiSensitivityLevel = 'balanced',
     this.aiSector = 'general',
     this.aiCustomInstructions = '',
@@ -224,6 +226,7 @@ class SettingsState {
     bool? aiConsentAccepted,
     bool? aiLearnFromHistory,
     bool? aiAllowAutoPosting,
+    bool? aiTrainingEnabled,
     String? aiSensitivityLevel,
     String? aiSector,
     String? aiCustomInstructions,
@@ -259,6 +262,7 @@ class SettingsState {
       aiConsentAccepted: aiConsentAccepted ?? this.aiConsentAccepted,
       aiLearnFromHistory: aiLearnFromHistory ?? this.aiLearnFromHistory,
       aiAllowAutoPosting: aiAllowAutoPosting ?? this.aiAllowAutoPosting,
+      aiTrainingEnabled: aiTrainingEnabled ?? this.aiTrainingEnabled,
       aiSensitivityLevel: aiSensitivityLevel ?? this.aiSensitivityLevel,
       aiSector: aiSector ?? this.aiSector,
       aiCustomInstructions: aiCustomInstructions ?? this.aiCustomInstructions,
@@ -343,6 +347,7 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
       aiConsentAccepted: map['ai_consent_accepted'] == 'true',
       aiLearnFromHistory: map['ai_learn_history'] != 'false',
       aiAllowAutoPosting: map['ai_allow_auto_posting'] == 'true',
+      aiTrainingEnabled: map['ai_training_enabled'] == 'true',
       aiSensitivityLevel: map['ai_sensitivity'] ?? 'balanced',
       aiSector: map['ai_sector'] ?? 'general',
       aiCustomInstructions: map['ai_custom_instructions'] ?? '',
@@ -587,6 +592,15 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
     await _db.setSetting('ai_learn_history', v.toString());
     if (!mounted) return;
     state = state.copyWith(aiLearnFromHistory: v);
+  }
+
+  /// Separate, explicit approval to keep correction features and train a local
+  /// model. Defaults to false; independent from [setAiLearnFromHistory].
+  Future<void> setAiTrainingEnabled(bool v) async {
+    await _db.setSetting('ai_training_enabled', v.toString());
+    await _auditSetting('AI_TRAINING_POLICY', 'ai_training_enabled=$v');
+    if (!mounted) return;
+    state = state.copyWith(aiTrainingEnabled: v);
   }
 
   Future<void> setAiAllowAutoPosting(bool v) async {

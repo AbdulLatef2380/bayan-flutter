@@ -55,9 +55,7 @@ jobs:
           test -s android/bayan-upload-keystore.jks
           cat > android/key.properties <<EOF
           storePassword=$ANDROID_KEYSTORE_PASSWORD
-          # The upload keystore is PKCS12; Android's PKCS12 implementation
-          # requires the key password to match the store password.
-          keyPassword=$ANDROID_KEYSTORE_PASSWORD
+          keyPassword=$ANDROID_KEY_PASSWORD
           keyAlias=$ANDROID_KEY_ALIAS
           storeFile=$GITHUB_WORKSPACE/app/android/bayan-upload-keystore.jks
           EOF
@@ -76,6 +74,20 @@ jobs:
       - name: Build signed Android APK
         working-directory: app
         run: flutter build apk --release
+
+      - name: Release gate - arm64 APK size (spec 10.2 / phase 8)
+        working-directory: app
+        run: |
+          set -euo pipefail
+          flutter build apk --release --target-platform android-arm64 --split-per-abi
+          APK=$(ls build/app/outputs/flutter-apk/*arm64*release*.apk | head -1)
+          SIZE=$(stat -c %s "$APK")
+          echo "arm64 release APK: $APK = $SIZE bytes"
+          echo "arm64 release APK: $SIZE bytes" >> "$GITHUB_STEP_SUMMARY"
+          test "$SIZE" -le 104857600
+
+      - name: Release gate - static AI checks
+        run: bash tool/release_gate.sh --skip-build
 
       - name: Verify release signatures
         working-directory: app

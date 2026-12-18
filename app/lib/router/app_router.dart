@@ -26,6 +26,7 @@ import '../screens/settings_screen.dart';
 import '../screens/smart_ai_screen.dart';
 import '../screens/tools_screen.dart';
 import '../widgets/bayan_nav.dart';
+import '../widgets/double_back_exit.dart';
 
 /// The single page transition used across every route: a soft cross-fade
 /// paired with a gentle upward slide, timed quickly enough to feel instant
@@ -255,8 +256,6 @@ class _MainShell extends ConsumerStatefulWidget {
 }
 
 class _MainShellState extends ConsumerState<_MainShell> {
-  DateTime? _lastBackPress;
-
   @override
   void initState() {
     super.initState();
@@ -318,43 +317,13 @@ class _MainShellState extends ConsumerState<_MainShell> {
     return false;
   }
 
-  void _exitApp() {
-    _lastBackPress = null;
-    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    SystemNavigator.pop();
-  }
-
-  void _handleBackAttempt() {
-    final now = DateTime.now();
-    final previous = _lastBackPress;
-    if (previous != null && now.difference(previous) <= const Duration(milliseconds: 1400)) {
-      _exitApp();
-      return;
-    }
-
-    _lastBackPress = now;
+  Widget _withExitGuard(Widget child, {required bool wide}) {
     final isAr = ref.read(settingsProvider).isAr;
-    final messenger = ScaffoldMessenger.of(context);
-    messenger
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(isAr ? 'اضغط الرجوع مرة أخرى للخروج' : 'Press back again to exit'),
-          duration: const Duration(milliseconds: 1400),
-          action: SnackBarAction(
-            label: isAr ? 'خروج' : 'Exit',
-            onPressed: _exitApp,
-          ),
-        ),
-      );
-  }
-
-  Widget _withExitGuard(Widget child) {
-    return PopScope<void>(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, result) {
-        if (!didPop) _handleBackAttempt();
-      },
+    return DoubleBackExitGuard(
+      message: isAr ? 'اضغط الرجوع مرة أخرى للخروج' : 'Press back again to exit',
+      resetKey: widget.navigationShell.currentIndex,
+      bottomOffset: wide ? 32 : 88,
+      onExit: SystemNavigator.pop,
       child: child,
     );
   }
@@ -391,7 +360,7 @@ class _MainShellState extends ConsumerState<_MainShell> {
     final wide = width >= 840;
 
     if (wide) {
-      return _withExitGuard(Scaffold(
+      return _withExitGuard(wide: true, Scaffold(
         body: Row(
           children: [
             BayanSideRail(
@@ -412,7 +381,7 @@ class _MainShellState extends ConsumerState<_MainShell> {
       ));
     }
 
-    return _withExitGuard(Scaffold(
+    return _withExitGuard(wide: false, Scaffold(
       body: shell,
       bottomNavigationBar: BayanBottomBar(
         items: items,

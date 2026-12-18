@@ -4,6 +4,10 @@ import 'accounting_books.dart';
 import 'business.dart';
 import 'erp_suite.dart';
 import 'erp_engine.dart';
+import 'smart_ai_text.dart';
+import 'ai/anomaly_detector.dart';
+import 'ai/duplicate_detector.dart';
+import 'ai/forecast_evaluator.dart';
 
 class SmartInsight {
   final String titleAr;
@@ -35,6 +39,17 @@ class SmartForecastPoint {
   final double confidenceLow;
   final double confidenceHigh;
 
+  /// Month being forecast ('YYYY-MM'); empty for legacy callers.
+  final String monthIso;
+
+  /// True only when the revenue range was sized from backtest errors and its
+  /// coverage was measured (see [ForecastEvaluator]). Otherwise
+  /// [confidenceLow]/[confidenceHigh] are meaningless and must not be drawn.
+  final bool hasBand;
+
+  /// Nominal level of the range (e.g. 0.8), 0 when [hasBand] is false.
+  final double bandLevel;
+
   const SmartForecastPoint({
     required this.labelAr,
     required this.labelEn,
@@ -42,6 +57,9 @@ class SmartForecastPoint {
     required this.projectedExpenses,
     this.confidenceLow = 0,
     this.confidenceHigh = 0,
+    this.monthIso = '',
+    this.hasBand = false,
+    this.bandLevel = 0,
   });
 
   double get projectedNet => projectedRevenue - projectedExpenses;
@@ -76,6 +94,9 @@ class SmartHealthReport {
   final SectorBenchmark benchmark;
   final double marginPct;
 
+  /// Validation of the revenue/expense projection (null for legacy callers).
+  final ForecastAssessment? forecastAssessment;
+
   const SmartHealthReport({
     required this.score,
     required this.insights,
@@ -96,6 +117,7 @@ class SmartHealthReport {
       grossMarginPct: 37.8,
     ),
     this.marginPct = 0,
+    this.forecastAssessment,
   });
 }
 
@@ -115,7 +137,18 @@ class AccountSuggestion {
     required this.reasonEn,
     this.learnedFromHistory = false,
   });
+
+  /// Always false for now: [confidence] is a heuristic score used for ranking
+  /// and thresholds, not a statistically calibrated probability.
+  bool get isCalibrated => false;
+
+  /// Coarse, honest label to show users instead of a percentage.
+  String get confidenceLabel => smartConfidenceLabel(confidence);
 }
+
+/// Maps an uncalibrated score to 'high' | 'medium' | 'low'.
+String smartConfidenceLabel(double score) =>
+    score >= 0.90 ? 'high' : (score >= 0.75 ? 'medium' : 'low');
 
 class ParsedJournalDraft {
   final String date;
@@ -130,6 +163,14 @@ class ParsedJournalDraft {
   final String reasonAr;
   final String reasonEn;
 
+  /// Fields the engine could not determine reliably and the user must review,
+  /// e.g. 'amount', 'date', 'direction'.
+  final List<String> uncertainFields;
+
+  /// Explicit ISO-like currency and labelled reference found in the text.
+  final String? currency;
+  final String? reference;
+
   const ParsedJournalDraft({
     required this.date,
     required this.desc,
@@ -142,7 +183,15 @@ class ParsedJournalDraft {
     this.learnedFromHistory = false,
     required this.reasonAr,
     required this.reasonEn,
+    this.uncertainFields = const [],
+    this.currency,
+    this.reference,
   });
+
+  /// See [AccountSuggestion.confidenceLabel].
+  String get confidenceLabel => smartConfidenceLabel(confidence);
+
+  bool get needsReview => uncertainFields.isNotEmpty;
 }
 
 class SimulationResult {
@@ -171,7 +220,7 @@ class SmartProcessingTerms {
 
   static const String fullTermsAr =
       'شروط الاستخدام والإفصاح الأمني لميزة المعالجة الذكية:\n\n'
-      '1. طبيعة التقنية: هذه الميزة هي محرك معالجة ذكية محلي يعتمد على قواعد محاسبية وخوارزميات إحصائية (مثل Z-Score وتطابق الأنماط) داخل جهازك فقط، وليست نموذج ذكاء اصطناعي خارجي (LLM) ولا تتصل بأي خادم.\n'
+      '1. طبيعة التقنية: هذه الميزة هي محرك معالجة ذكية محلي يعتمد على قواعد محاسبية وخوارزميات إحصائية (مثل الإحصاء المتين MAD/IQR وتطابق الأنماط) داخل جهازك فقط، وليست نموذج ذكاء اصطناعي خارجي (LLM) ولا تتصل بأي خادم.\n'
       '2. خصوصية البيانات: تتم جميع التحليلات في الذاكرة المحلية لجهازك دون إرسال أو مشاركة أي قيود أو فواتير أو بيانات عملاء.\n'
       '3. المسؤولية المحاسبية: جميع الاقتراحات والتوقعات وتقديرات الزكاة ومؤشر الصحة المالية هي أدوات مساعدة استرشادية فقط، ويجب مراجعتها واعتمادها من المحاسب المسؤول.\n'
       '4. الصلاحيات والتحكم: يمكنك تفعيل الميزة أو إيقافها أو ضبط صلاحية الترحيل المباشر في أي وقت من الإعدادات، وتخضع جميع العمليات لصلاحيات دور المستخدم (RBAC).\n'
@@ -179,7 +228,7 @@ class SmartProcessingTerms {
 
   static const String fullTermsEn =
       'Smart Processing Terms of Use & Security Disclosure:\n\n'
-      '1. Technology Scope: This feature is a 100% local smart processing engine using deterministic accounting rules and statistical algorithms (e.g., Z-Score & pattern matching) on your device. It is NOT a cloud AI/LLM model and makes zero external network calls.\n'
+      '1. Technology Scope: This feature is a 100% local smart processing engine using deterministic accounting rules and statistical algorithms (e.g., robust MAD/IQR statistics & pattern matching) on your device. It is NOT a cloud AI/LLM model and makes zero external network calls.\n'
       '2. Data Privacy: All computations run locally in device memory; no journal entries, invoices, or customer records ever leave your device.\n'
       '3. Accounting Responsibility: Suggestions, forecasts, Zakat estimates, and health scores are advisory aids only and do not replace professional accounting review.\n'
       '4. Access Control & Governance: You can enable, disable, or restrict direct posting at any time in Settings. All actions remain strictly governed by user role permissions (RBAC).\n'
@@ -311,10 +360,67 @@ class AiUserProfile {
   }
 }
 
+/// Semantic keyword rule. A rule never names an account by a hard-coded code
+/// alone: it is resolved against the *actual* chart of accounts, by default
+/// code only when that account really is the expected kind, otherwise by name
+/// hints, and always restricted to the expected account type. When no account
+/// qualifies the rule does not fire (the engine abstains).
+class _KeywordRule {
+  final String id;
+  final String defaultCode;
+  final String defaultName;
+  final String type; // A, L, E, R, X
+  final int priority; // 4 depreciation, 3 subject, 2 generic expense, 1 counterpart, 0 settlement
+  final List<String> nameHints;
+  final List<String> excludeHints;
+  final List<String> keywords;
+
+  const _KeywordRule({
+    required this.id,
+    required this.defaultCode,
+    required this.defaultName,
+    required this.type,
+    required this.priority,
+    required this.nameHints,
+    this.excludeHints = const [],
+    required this.keywords,
+  });
+
+  bool get isSettlement => priority == 0;
+}
+
+class _RuleHit {
+  final _KeywordRule rule;
+  final Account account;
+  final String keyword;
+  const _RuleHit(this.rule, this.account, this.keyword);
+}
+
+class _HistoryHit {
+  final String code;
+  final double score;
+  final int hits;
+  const _HistoryHit(this.code, this.score, this.hits);
+}
+
 class BayanSmartAiEngine {
-  static const Map<String, List<String>> _keywordRules = {
-    '5100': ['ايجار', 'إيجار', 'اجار', 'rent', 'lease'],
-    '5110': [
+  static const _KeywordRule _ruleRent = _KeywordRule(
+    id: 'rent',
+    defaultCode: '5100',
+    defaultName: 'Rent expense',
+    type: 'X',
+    priority: 3,
+    nameHints: ['rent', 'ايجار', 'اجار'],
+    keywords: ['ايجار', 'إيجار', 'اجار', 'rent', 'lease'],
+  );
+  static const _KeywordRule _ruleSalary = _KeywordRule(
+    id: 'salary',
+    defaultCode: '5110',
+    defaultName: 'Salaries expense',
+    type: 'X',
+    priority: 3,
+    nameHints: ['salar', 'payroll', 'wage', 'رواتب', 'راتب', 'اجور'],
+    keywords: [
       'راتب',
       'رواتب',
       'مرتب',
@@ -326,14 +432,45 @@ class BayanSmartAiEngine {
       'payroll',
       'wage'
     ],
-    '5130': ['اهلاك', 'إهلاك', 'استهلاك', 'depreciation'],
-    '5150': [
+  );
+  static const _KeywordRule _ruleDepreciation = _KeywordRule(
+    id: 'depreciation',
+    defaultCode: '5130',
+    defaultName: 'Depreciation expense',
+    type: 'X',
+    priority: 4, // "depreciation of the car" is depreciation, not the asset
+    nameHints: ['depreciation', 'اهلاك', 'استهلاك'],
+    keywords: ['اهلاك', 'إهلاك', 'استهلاك', 'depreciation'],
+  );
+  static const _KeywordRule _ruleUtilities = _KeywordRule(
+    id: 'utilities',
+    defaultCode: '5120',
+    defaultName: 'Utilities expense',
+    type: 'X',
+    priority: 3,
+    nameHints: ['utilit', 'مرافق', 'كهرباء', 'خدمات عامه'],
+    keywords: [
       'كهرباء',
       'ماء',
       'مياه',
       'انترنت',
       'إنترنت',
       'اتصالات',
+      'electricity',
+      'water',
+      'internet',
+      'utility',
+      'utilities',
+    ],
+  );
+  static const _KeywordRule _ruleOtherSpecific = _KeywordRule(
+    id: 'other_specific',
+    defaultCode: '5150',
+    defaultName: 'Other expenses',
+    type: 'X',
+    priority: 3,
+    nameHints: ['other expense', 'اخرى', 'متنوع', 'عموميه', 'general'],
+    keywords: [
       'وقود',
       'بنزين',
       'صيانه',
@@ -347,17 +484,29 @@ class BayanSmartAiEngine {
       'ضيافة',
       'نظافه',
       'نظافة',
-      'مصروف',
-      'electricity',
-      'water',
-      'internet',
       'fuel',
       'maintenance',
-      'utility',
-      'expense',
       'shipping',
+      'stationery',
     ],
-    '5010': [
+  );
+  static const _KeywordRule _ruleOtherGeneric = _KeywordRule(
+    id: 'other_generic',
+    defaultCode: '5150',
+    defaultName: 'Other expenses',
+    type: 'X',
+    priority: 2,
+    nameHints: ['other expense', 'اخرى', 'متنوع', 'عموميه', 'general'],
+    keywords: ['مصروف', 'مصاريف', 'مصروفات', 'expense'],
+  );
+  static const _KeywordRule _ruleCogs = _KeywordRule(
+    id: 'cogs',
+    defaultCode: '5010',
+    defaultName: 'Cost of goods sold',
+    type: 'X',
+    priority: 3,
+    nameHints: ['cost of goods', 'cogs', 'تكلفه البضاعه', 'تكلفه المبيعات'],
+    keywords: [
       'تكلفه',
       'تكلفة',
       'بضاعه',
@@ -367,7 +516,16 @@ class BayanSmartAiEngine {
       'cogs',
       'purchase'
     ],
-    '4010': [
+  );
+  static const _KeywordRule _ruleSales = _KeywordRule(
+    id: 'sales',
+    defaultCode: '4010',
+    defaultName: 'Sales revenue',
+    type: 'R',
+    priority: 3,
+    nameHints: ['sales', 'مبيعات'],
+    excludeHints: ['return', 'مردود', 'مرتجع'],
+    keywords: [
       'مبيعات',
       'بيع',
       'فاتوره مبيعات',
@@ -376,10 +534,17 @@ class BayanSmartAiEngine {
       'إيراد',
       'تحصيل مبيعات',
       'sale',
-      'sales',
       'revenue'
     ],
-    '4100': [
+  );
+  static const _KeywordRule _ruleOtherRevenue = _KeywordRule(
+    id: 'other_revenue',
+    defaultCode: '4100',
+    defaultName: 'Other revenue',
+    type: 'R',
+    priority: 3,
+    nameHints: ['other revenue', 'service', 'ايرادات اخرى', 'خدمات', 'عمولات'],
+    keywords: [
       'عموله',
       'عمولة',
       'دخل',
@@ -390,21 +555,15 @@ class BayanSmartAiEngine {
       'service',
       'consulting'
     ],
-    '1020': [
-      'بنك',
-      'بنكك',
-      'كاشي',
-      'فوري',
-      'تحويل',
-      'ايداع',
-      'إيداع',
-      'شيك',
-      'bank',
-      'transfer',
-      'wire'
-    ],
-    '1010': ['نقد', 'نقديه', 'نقدية', 'صندوق', 'كاش', 'خزينه', 'خزينة', 'cash'],
-    '1100': [
+  );
+  static const _KeywordRule _ruleReceivable = _KeywordRule(
+    id: 'receivable',
+    defaultCode: '1100',
+    defaultName: 'Accounts receivable',
+    type: 'A',
+    priority: 1,
+    nameHints: ['receivable', 'ذمم مدينه', 'عملاء', 'العملاء'],
+    keywords: [
       'عميل',
       'ذمم مدينه',
       'ذمم مدينة',
@@ -413,9 +572,35 @@ class BayanSmartAiEngine {
       'customer',
       'receivable'
     ],
-    '2010': ['مورد', 'ذمم دائنه', 'ذمم دائنة', 'supplier', 'payable'],
-    '1200': ['مخزون', 'صنف', 'جرد', 'بضائع', 'inventory', 'stock'],
-    '1500': [
+  );
+  static const _KeywordRule _rulePayable = _KeywordRule(
+    id: 'payable',
+    defaultCode: '2010',
+    defaultName: 'Accounts payable',
+    type: 'L',
+    priority: 1,
+    nameHints: ['payable', 'ذمم دائنه', 'موردين', 'الموردين'],
+    excludeHints: ['vat', 'ضريب', 'notes', 'اوراق'],
+    keywords: ['مورد', 'ذمم دائنه', 'ذمم دائنة', 'supplier', 'payable'],
+  );
+  static const _KeywordRule _ruleInventory = _KeywordRule(
+    id: 'inventory',
+    defaultCode: '1200',
+    defaultName: 'Inventory',
+    type: 'A',
+    priority: 3,
+    nameHints: ['inventory', 'مخزون'],
+    keywords: ['مخزون', 'صنف', 'جرد', 'بضائع', 'inventory', 'stock'],
+  );
+  static const _KeywordRule _ruleEquipment = _KeywordRule(
+    id: 'equipment',
+    defaultCode: '1500',
+    defaultName: 'Equipment',
+    type: 'A',
+    priority: 3,
+    nameHints: ['equipment', 'fixed asset', 'معدات', 'اصول ثابته'],
+    excludeHints: ['accumulated', 'مجمع'],
+    keywords: [
       'اصل',
       'أصل',
       'معدات',
@@ -429,7 +614,15 @@ class BayanSmartAiEngine {
       'equipment',
       'vehicle'
     ],
-    '2300': [
+  );
+  static const _KeywordRule _ruleVat = _KeywordRule(
+    id: 'vat',
+    defaultCode: '2300',
+    defaultName: 'VAT payable',
+    type: 'L',
+    priority: 3,
+    nameHints: ['vat', 'tax', 'ضريب', 'زكاه'],
+    keywords: [
       'ضريبه',
       'ضريبة',
       'قيمه مضافه',
@@ -440,110 +633,220 @@ class BayanSmartAiEngine {
       'tax',
       'zakat'
     ],
-  };
+  );
+  static const _KeywordRule _ruleBank = _KeywordRule(
+    id: 'bank',
+    defaultCode: '1020',
+    defaultName: 'Bank',
+    type: 'A',
+    priority: 0,
+    nameHints: ['bank', 'بنك'],
+    keywords: [
+      'بنك',
+      'بنكك',
+      'كاشي',
+      'فوري',
+      'تحويل',
+      'ايداع',
+      'إيداع',
+      'شيك',
+      'bank',
+      'transfer',
+      'wire'
+    ],
+  );
+  static const _KeywordRule _ruleCash = _KeywordRule(
+    id: 'cash',
+    defaultCode: '1010',
+    defaultName: 'Cash',
+    type: 'A',
+    priority: 0,
+    nameHints: ['cash', 'نقد', 'صندوق', 'خزينه'],
+    keywords: [
+      'نقد',
+      'نقدا',
+      'نقديه',
+      'نقدية',
+      'صندوق',
+      'كاش',
+      'خزينه',
+      'خزينة',
+      'cash'
+    ],
+  );
 
-  static const List<String> _bankKeywords = [
-    'بنك',
-    'بنكك',
-    'كاشي',
-    'فوري',
-    'تحويل',
-    'ايداع',
-    'شيك',
-    'bank',
-    'transfer',
-    'wire',
+  static const List<_KeywordRule> _rules = [
+    _ruleRent,
+    _ruleSalary,
+    _ruleDepreciation,
+    _ruleUtilities,
+    _ruleOtherSpecific,
+    _ruleOtherGeneric,
+    _ruleCogs,
+    _ruleSales,
+    _ruleOtherRevenue,
+    _ruleReceivable,
+    _rulePayable,
+    _ruleInventory,
+    _ruleEquipment,
+    _ruleVat,
+    _ruleBank,
+    _ruleCash,
   ];
-  static const List<String> _cashKeywords = [
-    'نقد',
-    'نقدا',
-    'نقديه',
-    'صندوق',
-    'كاش',
-    'خزينه',
-    'cash',
-  ];
+
   static const List<String> _creditSaleKeywords = [
     'اجل',
     'آجل',
     'على الحساب',
     'credit'
   ];
+  static const List<String> _collectionVerbs = [
+    'تحصيل',
+    'استلام',
+    'قبض',
+    'استلمنا',
+    'collect',
+    'collected',
+    'received',
+    'receipt',
+  ];
+  static const List<String> _paymentVerbs = [
+    'دفع',
+    'سداد',
+    'سدد',
+    'سددنا',
+    'دفعنا',
+    'pay',
+    'paid',
+    'payment',
+  ];
+  static const List<String> _withdrawVerbs = ['سحب', 'withdraw', 'withdrawal'];
+
+  /// Version of the normalization used by this engine (see [SmartTextTools]).
+  static const int normalizationVersion = SmartTextTools.normalizationVersion;
 
   /// Strips control characters and bounds input length to prevent DoS or injection.
-  static String sanitizeInput(String raw, {int maxLen = 300}) {
-    var cleaned = raw.replaceAll(RegExp(r'[\x00-\x1F\x7F]'), ' ').trim();
-    if (cleaned.length > maxLen) cleaned = cleaned.substring(0, maxLen);
-    return cleaned.replaceAll(RegExp(r'\s+'), ' ').trim();
-  }
+  static String sanitizeInput(String raw, {int maxLen = 300}) =>
+      SmartTextTools.sanitizeInput(raw, maxLen: maxLen);
 
   /// Normalizes Arabic & English text for resilient matching and tokenization.
-  static String normalizeText(String input) {
-    final safe = sanitizeInput(input, maxLen: 500);
-    input = safe;
-    final buf = StringBuffer();
-    const arDigits = '٠١٢٣٤٥٦٧٨٩';
-    for (final rune in input.toLowerCase().runes) {
-      final ch = String.fromCharCode(rune);
-      final digitIdx = arDigits.indexOf(ch);
-      if (digitIdx >= 0) {
-        buf.write(digitIdx);
-        continue;
-      }
-      // Strip Arabic diacritics
-      if (rune >= 0x064B && rune <= 0x065F) continue;
-      if (ch == 'أ' || ch == 'إ' || ch == 'آ') {
-        buf.write('ا');
-      } else if (ch == 'ى') {
-        buf.write('ي');
-      } else if (ch == 'ة') {
-        buf.write('ه');
-      } else {
-        buf.write(ch);
-      }
-    }
-    return buf.toString().trim();
-  }
+  static String normalizeText(String input) => SmartTextTools.normalize(input);
 
-  static List<String> _tokenize(String text) {
-    final norm = normalizeText(text);
-    return norm
-        .split(RegExp(r'[^a-z0-9\u0621-\u064a]+'))
-        .where((t) => t.length >= 2)
-        .toList();
-  }
+  static List<String> _tokenize(String text) => SmartTextTools.tokenize(text);
 
   /// Extracts the primary numeric amount from natural-language text.
-  static double? extractAmount(String text) {
-    final norm = normalizeText(text).replaceAll(',', '');
-    final match = RegExp(r'(?<!\d)(\d+(?:\.\d{1,2})?)(?!\d)').firstMatch(norm);
-    if (match == null) return null;
-    final val = double.tryParse(match.group(1)!);
-    if (val == null || val.isNaN || val.isInfinite || val <= 0 || val > 1e12) {
-      return null;
+  /// Dates, labelled reference numbers and percentages are not read as money.
+  static double? extractAmount(String text) =>
+      SmartTextTools.extract(text).amount;
+
+  /// Extracts amount, currency, date and reference separately.
+  static ExtractedTransactionFields extractFields(String text) =>
+      SmartTextTools.extract(text);
+
+  // ------------------------------------------------------------ resolution
+
+  static bool _containsAnyHint(String normName, List<String> hints) {
+    for (final h in hints) {
+      final nh = normalizeText(h);
+      if (nh.isNotEmpty && normName.contains(nh)) return true;
     }
-    return val;
+    return false;
   }
 
-  /// Self-learning classifier: learns token -> account weights from posted GL entries
-  /// and combines them with domain rules.
+  /// Resolves a rule to a real account in [accounts], or null.
+  static Account? _resolveRule(_KeywordRule r, List<Account> accounts) {
+    bool excluded(String nm) =>
+        r.excludeHints.isNotEmpty && _containsAnyHint(nm, r.excludeHints);
+    for (final a in accounts) {
+      if (a.code == r.defaultCode && a.type == r.type) {
+        final nm = normalizeText(a.name);
+        if (!excluded(nm) &&
+            (nm == normalizeText(r.defaultName) ||
+                _containsAnyHint(nm, r.nameHints))) {
+          return a;
+        }
+      }
+    }
+    for (final a in accounts) {
+      if (a.type != r.type) continue;
+      final nm = normalizeText(a.name);
+      if (excluded(nm)) continue;
+      if (_containsAnyHint(nm, r.nameHints)) return a;
+    }
+    return null;
+  }
+
+  static bool _hasAnyKeyword(
+      String q, List<String> tokens, Iterable<String> keywords) {
+    for (final k in keywords) {
+      if (SmartTextTools.hasKeyword(q, tokens, normalizeText(k))) return true;
+    }
+    return false;
+  }
+
+  static String? _firstKeyword(
+      String q, List<String> tokens, Iterable<String> keywords) {
+    for (final k in keywords) {
+      if (SmartTextTools.hasKeyword(q, tokens, normalizeText(k))) return k;
+    }
+    return null;
+  }
+
+  static Set<String> _settlementCodes(List<Account> accounts) {
+    final out = <String>{};
+    final bank = _resolveRule(_ruleBank, accounts);
+    final cash = _resolveRule(_ruleCash, accounts);
+    if (bank != null) out.add(bank.code);
+    if (cash != null) out.add(cash.code);
+    return out;
+  }
+
+  /// Picks the winning rule hit. Returns null (abstain) when nothing matched or
+  /// when the best-priority hits point at different accounts (a conflict).
+  static _RuleHit? _pickRuleHit(List<_RuleHit> hits) {
+    if (hits.isEmpty) return null;
+    final maxP = hits.map((h) => h.rule.priority).reduce(math.max);
+    final top = hits.where((h) => h.rule.priority == maxP).toList();
+    final codes = top.map((h) => h.account.code).toSet();
+    if (codes.length > 1) return null;
+    return top.first;
+  }
+
+  // -------------------------------------------------------- classification
+
+  /// Suggests an account for [desc].
+  ///
+  /// Sources, in order: user custom mappings, learning from the company's own
+  /// posted entries (subject accounts only, never cash/bank counterparts), then
+  /// accounting keyword rules resolved against the real chart, then account
+  /// names. The engine abstains (returns null) when the evidence conflicts or
+  /// when the best candidate is below the profile's confidence cut-off.
+  ///
+  /// [allowedTypes] restricts the answer to account types (A, L, E, R, X) —
+  /// for example `{'X'}` when choosing an expense account.
+  ///
+  /// `confidence` is an *uncalibrated* score used only for thresholds and
+  /// ranking; show [AccountSuggestion.confidenceLabel] to users, not a percentage.
   static AccountSuggestion? suggestAccountForDescription(
     String desc,
     List<Account> accounts, {
     AccountingBooks? books,
     AiUserProfile profile = const AiUserProfile(),
+    Set<String>? allowedTypes,
   }) {
     if (!profile.isActive) return null;
     final q = normalizeText(desc);
     if (q.length < 2 || accounts.isEmpty) return null;
     final tokens = _tokenize(desc);
+    bool typeOk(Account a) =>
+        allowedTypes == null || allowedTypes.contains(a.type);
 
     // 0. User-defined custom keyword -> account mappings (highest priority)
     for (final m in profile.parsedMappings().entries) {
       final nkw = normalizeText(m.key);
       if (nkw.isNotEmpty && q.contains(nkw)) {
         final acct = accounts.where((a) => a.code == m.value).firstOrNull;
-        if (acct != null) {
+        if (acct != null && typeOk(acct)) {
           return AccountSuggestion(
             code: acct.code,
             name: acct.name,
@@ -556,90 +859,149 @@ class BayanSmartAiEngine {
       }
     }
 
-    // 1. Historical Naive-Bayes style learning from user's own posted entries
+    // 1. Learning from the user's own posted entries
     if (profile.learnFromHistory &&
         books != null &&
         books.entries.isNotEmpty &&
         tokens.isNotEmpty) {
-      final scores = <String, double>{};
-      final hits = <String, int>{};
-      for (final e in books.entries) {
-        if (e.isReversal) continue;
-        final eTokens = _tokenize(e.desc).toSet();
-        if (eTokens.isEmpty) continue;
-        var overlap = 0;
-        for (final t in tokens) {
-          if (eTokens.contains(t)) overlap++;
-        }
-        if (overlap == 0) continue;
-        final jaccard = overlap / (tokens.length + eTokens.length - overlap);
-        for (final l in e.lines) {
-          // Prefer non-cash/bank primary classification accounts first
-          final weight = (l.code == '1010' || l.code == '1020') ? 0.35 : 1.0;
-          scores[l.code] = (scores[l.code] ?? 0) + jaccard * weight;
-          hits[l.code] = (hits[l.code] ?? 0) + 1;
-        }
-      }
-      if (scores.isNotEmpty) {
-        final best =
-            scores.entries.reduce((a, b) => a.value >= b.value ? a : b);
-        if (best.value >= 0.28) {
-          final acct = accounts.where((a) => a.code == best.key).firstOrNull;
-          if (acct != null) {
-            final conf =
-                (0.78 + math.min(0.20, best.value * 0.12)).clamp(0.0, 0.98);
-            if (conf >= profile.minConfidence) {
-              final count = hits[best.key] ?? 1;
-              return AccountSuggestion(
-                code: acct.code,
-                name: acct.name,
-                confidence: conf,
-                learnedFromHistory: true,
-                reasonAr: 'تعلّم ذاتي من $count قيد سابق مشابه',
-                reasonEn: 'Learned from $count similar past entries',
-              );
-            }
-          }
-        }
-      }
-    }
-
-    // 2. Domain keyword rules (normalized)
-    for (final entry in _keywordRules.entries) {
-      for (final kw in entry.value) {
-        final nkw = normalizeText(kw);
-        if (q.contains(nkw)) {
-          final acct = accounts.where((a) => a.code == entry.key).firstOrNull;
-          if (acct != null) {
+      final best = _historicalBest(tokens, accounts, books, typeOk);
+      if (best != null) {
+        final acct = accounts.where((a) => a.code == best.code).firstOrNull;
+        if (acct != null) {
+          final conf =
+              (0.78 + math.min(0.20, best.score * 0.12)).clamp(0.0, 0.98);
+          if (conf >= profile.minConfidence) {
             return AccountSuggestion(
               code: acct.code,
               name: acct.name,
-              confidence: 0.92,
-              reasonAr: 'تطابق ذكي مع "$kw"',
-              reasonEn: 'Smart match on "$kw"',
+              confidence: conf,
+              learnedFromHistory: true,
+              reasonAr: 'تعلّم ذاتي من ${best.hits} قيد سابق مشابه',
+              reasonEn: 'Learned from ${best.hits} similar past entries',
             );
           }
         }
       }
     }
 
-    // 3. Fallback fuzzy match against account names themselves
-    for (final a in accounts) {
-      final nm = normalizeText(a.name);
-      if (nm.isNotEmpty && (q.contains(nm) || nm.contains(q))) {
+    // 2. Accounting keyword rules, resolved against the real chart
+    final contentHits = <_RuleHit>[];
+    final settlementHits = <_RuleHit>[];
+    for (final r in _rules) {
+      final kw = _firstKeyword(q, tokens, r.keywords);
+      if (kw == null) continue;
+      final acct = _resolveRule(r, accounts);
+      if (acct == null || !typeOk(acct)) continue;
+      (r.isSettlement ? settlementHits : contentHits)
+          .add(_RuleHit(r, acct, kw));
+    }
+    final hit = contentHits.isNotEmpty
+        ? _pickRuleHit(contentHits)
+        : _pickRuleHit(settlementHits);
+    if (hit != null) {
+      const conf = 0.92;
+      if (conf >= profile.minConfidence) {
         return AccountSuggestion(
-          code: a.code,
-          name: a.name,
-          confidence: 0.78,
-          reasonAr: 'تطابق مع اسم الحساب',
-          reasonEn: 'Matched account name',
+          code: hit.account.code,
+          name: hit.account.name,
+          confidence: conf,
+          reasonAr: 'تطابق مع كلمة "${hit.keyword}"',
+          reasonEn: 'Keyword match on "${hit.keyword}"',
         );
       }
+    } else if (contentHits.isNotEmpty || settlementHits.length > 1) {
+      return null; // conflicting evidence: abstain
+    }
+
+    // 3. Fallback: match against account names (whole words, unique match only)
+    final nameMatches = <Account>[];
+    for (final a in accounts) {
+      if (!typeOk(a)) continue;
+      final nm = normalizeText(a.name);
+      if (nm.length < 3) continue;
+      if (' $q '.contains(' $nm ') || (q.length >= 4 && nm.contains(q))) {
+        nameMatches.add(a);
+      }
+    }
+    if (nameMatches.length == 1 && 0.78 >= profile.minConfidence) {
+      final a = nameMatches.first;
+      return AccountSuggestion(
+        code: a.code,
+        name: a.name,
+        confidence: 0.78,
+        reasonAr: 'تطابق مع اسم الحساب',
+        reasonEn: 'Matched account name',
+      );
     }
     return null;
   }
 
-  /// Parses a natural-language sentence into a complete, balanced double-entry journal draft!
+  static bool _isSettlement(Account a, Set<String> settlementCodes) =>
+      settlementCodes.contains(a.code);
+
+  /// Learns which *subject* account (expense / revenue) the company used for
+  /// similar descriptions. Cash/bank counterpart lines are ignored, each entry
+  /// votes once per account, and the result is dropped when two accounts are
+  /// nearly tied.
+  static _HistoryHit? _historicalBest(
+    List<String> tokens,
+    List<Account> accounts,
+    AccountingBooks books,
+    bool Function(Account) typeOk,
+  ) {
+    final byCode = {for (final a in accounts) a.code: a};
+    final settlement = _settlementCodes(accounts);
+    final qSet = tokens.toSet();
+    final scores = <String, double>{};
+    final hits = <String, int>{};
+    for (final e in books.entries) {
+      if (e.isReversal) continue;
+      final eTokens = _tokenize(e.desc).toSet();
+      if (eTokens.isEmpty) continue;
+      final overlap = qSet.where(eTokens.contains).length;
+      if (overlap == 0) continue;
+      final jaccard = overlap / (qSet.length + eTokens.length - overlap);
+
+      final subject = <String>{};
+      for (final l in e.lines) {
+        final a = byCode[l.code];
+        if (a != null && (a.type == 'X' || a.type == 'R')) subject.add(a.code);
+      }
+      if (subject.isEmpty) {
+        for (final l in e.lines) {
+          final a = byCode[l.code];
+          if (a != null && !_isSettlement(a, settlement)) subject.add(a.code);
+        }
+      }
+      for (final code in subject) {
+        scores[code] = (scores[code] ?? 0) + jaccard;
+        hits[code] = (hits[code] ?? 0) + 1;
+      }
+    }
+    scores.removeWhere((code, _) {
+      final a = byCode[code];
+      return a == null || !typeOk(a);
+    });
+    if (scores.isEmpty) return null;
+    final ranked = scores.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    final best = ranked.first;
+    if (best.value < 0.28) return null;
+    if (ranked.length > 1 && ranked[1].value > best.value * 0.85) {
+      return null; // near tie: abstain
+    }
+    return _HistoryHit(best.key, best.value, hits[best.key] ?? 1);
+  }
+
+  // ------------------------------------------------------ natural language
+
+  /// Parses a natural-language sentence into a *draft* journal entry.
+  ///
+  /// The result is only a [ParsedJournalDraft]: it must be reviewed by the user
+  /// and posted through the normal validated path. Fields the engine could not
+  /// determine reliably are listed in [ParsedJournalDraft.uncertainFields].
+  /// Returns null (abstains) instead of inventing accounts that do not exist or
+  /// whose type does not fit the transaction.
   static ParsedJournalDraft? parseNaturalLanguageEntry(
     String text,
     List<Account> accounts, {
@@ -650,132 +1012,193 @@ class BayanSmartAiEngine {
     if (!profile.isActive) return null;
     final norm = normalizeText(text);
     if (norm.length < 3 || accounts.isEmpty) return null;
+    final tokens = _tokenize(text);
 
-    final amount = extractAmount(text) ?? 0.0;
-    final date = todayDate ?? DateTime.now().toIso8601String().substring(0, 10);
+    final fields = extractFields(text);
+    final uncertain = <String>[];
+    final amount = fields.amount ?? 0.0;
+    if (fields.amount == null || fields.amountAmbiguous) {
+      uncertain.add('amount');
+    }
+    String date;
+    if (fields.date != null) {
+      date = fields.date!;
+      if (fields.dateAmbiguous) uncertain.add('date');
+    } else {
+      date = todayDate ?? DateTime.now().toIso8601String().substring(0, 10);
+    }
+    final desc = sanitizeInput(text, maxLen: 200);
+    final byCode = {for (final a in accounts) a.code: a};
 
-    Account? findAcct(String code) =>
-        accounts.where((a) => a.code == code).firstOrNull;
-
-    // 1. Check if historical entries directly give us a matching (Debit, Credit) pair
+    // 1. A past entry with the same shape gives a (debit, credit) pair
     if (profile.learnFromHistory && books != null && books.entries.isNotEmpty) {
-      final tokens = _tokenize(text);
+      final qSet = tokens.toSet();
       double bestScore = 0;
       JournalEntry? bestEntry;
+      final scored = <(JournalEntry, double)>[];
       for (final e in books.entries) {
-        if (e.isReversal || e.lines.length < 2) continue;
+        if (e.isReversal || e.lines.length != 2) continue;
         final eTokens = _tokenize(e.desc).toSet();
         if (eTokens.isEmpty) continue;
-        var overlap = 0;
-        for (final t in tokens) {
-          if (eTokens.contains(t)) overlap++;
-        }
+        final overlap = qSet.where(eTokens.contains).length;
         if (overlap == 0) continue;
-        final sim = overlap / (tokens.length + eTokens.length - overlap);
+        final sim = overlap / (qSet.length + eTokens.length - overlap);
+        scored.add((e, sim));
         if (sim > bestScore) {
           bestScore = sim;
           bestEntry = e;
         }
       }
       if (bestEntry != null && bestScore >= 0.45) {
+        String pairOf(JournalEntry e) {
+          final dr = e.lines.where((l) => l.debit.toDouble() > 0).firstOrNull;
+          final cr = e.lines.where((l) => l.credit.toDouble() > 0).firstOrNull;
+          return '${dr?.code}>${cr?.code}';
+        }
+
+        final bestPair = pairOf(bestEntry);
+        final conflict = scored.any(
+            (s) => s.$2 >= bestScore - 0.05 && pairOf(s.$1) != bestPair);
         final drLine =
             bestEntry.lines.where((l) => l.debit.toDouble() > 0).firstOrNull;
         final crLine =
             bestEntry.lines.where((l) => l.credit.toDouble() > 0).firstOrNull;
-        if (drLine != null && crLine != null) {
-          final drAcct = findAcct(drLine.code);
-          final crAcct = findAcct(crLine.code);
-          if (drAcct != null && crAcct != null) {
-            final histAmt = amount > 0 ? amount : drLine.debit.toDouble();
+        if (!conflict && drLine != null && crLine != null) {
+          final drAcct = byCode[drLine.code];
+          final crAcct = byCode[crLine.code];
+          if (drAcct != null && crAcct != null && drAcct.code != crAcct.code) {
             return ParsedJournalDraft(
               date: date,
-              desc: sanitizeInput(text, maxLen: 200),
+              desc: desc,
               debitCode: drAcct.code,
               debitName: drAcct.name,
               creditCode: crAcct.code,
               creditName: crAcct.name,
-              amount: histAmt,
+              amount: amount,
               confidence:
                   (0.82 + math.min(0.16, bestScore * 0.16)).clamp(0.0, 0.98),
               learnedFromHistory: true,
               reasonAr: 'مبني على نمط قيد سابق (${bestEntry.desc})',
               reasonEn: 'Learned from past entry (${bestEntry.desc})',
+              uncertainFields: List.unmodifiable(uncertain),
+              currency: fields.currency,
+              reference: fields.reference,
             );
           }
         }
       }
     }
 
-    // 2. Semantic NLP classification for Debit + Credit sides
+    // 2. Rule-based classification of the subject account
     final primary = suggestAccountForDescription(text, accounts,
         books: books, profile: profile);
-    final isBank = _bankKeywords.any((k) => norm.contains(normalizeText(k)));
-    final isCash = _cashKeywords.any((k) => norm.contains(normalizeText(k)));
-    final isCredit =
-        _creditSaleKeywords.any((k) => norm.contains(normalizeText(k)));
+    if (primary == null) return null;
+    final pAcct = byCode[primary.code];
+    if (pAcct == null) return null;
+
+    final bank = _resolveRule(_ruleBank, accounts);
+    final cash = _resolveRule(_ruleCash, accounts);
+    final receivable = _resolveRule(_ruleReceivable, accounts);
+    final payable = _resolveRule(_rulePayable, accounts);
+    final inventory = _resolveRule(_ruleInventory, accounts);
+    final equipment = _resolveRule(_ruleEquipment, accounts);
+
+    final isBank = _hasAnyKeyword(norm, tokens, _ruleBank.keywords);
+    final isCash = _hasAnyKeyword(norm, tokens, _ruleCash.keywords);
+    final isCredit = _hasAnyKeyword(norm, tokens, _creditSaleKeywords);
     final customNorm = normalizeText(profile.customInstructions);
-    final preferBankByDefault =
-        _bankKeywords.any((k) => customNorm.contains(normalizeText(k)));
+    final preferBank =
+        _ruleBank.keywords.any((k) => customNorm.contains(normalizeText(k)));
 
-    final settlementCode = isBank
-        ? '1020'
-        : (isCash ? '1010' : (preferBankByDefault ? '1020' : '1010'));
-    final settlementAcct =
-        findAcct(settlementCode) ?? findAcct('1010') ?? accounts.first;
-
-    Account drAcct;
-    Account crAcct;
-
-    if (primary != null) {
-      final pAcct = findAcct(primary.code) ?? accounts.first;
-      if (pAcct.type == 'R') {
-        // Revenue: Debit Cash/Bank/Receivable, Credit Revenue
-        drAcct =
-            isCredit ? (findAcct('1100') ?? settlementAcct) : settlementAcct;
-        crAcct = pAcct;
-      } else if (pAcct.type == 'X' ||
-          pAcct.code == '1200' ||
-          pAcct.code == '1500') {
-        // Expense / Inventory / Fixed Asset purchase: Debit Expense/Asset, Credit Cash/Bank/Payable
-        drAcct = pAcct;
-        crAcct =
-            isCredit ? (findAcct('2010') ?? settlementAcct) : settlementAcct;
-      } else if (pAcct.code == '1020' && !isCash) {
-        // Bank deposit / transfer
-        drAcct = pAcct;
-        crAcct = findAcct('1010') ?? accounts.last;
-      } else {
-        drAcct = pAcct;
-        crAcct = settlementAcct.code == pAcct.code
-            ? (findAcct('4010') ?? accounts.last)
-            : settlementAcct;
-      }
-
-      return ParsedJournalDraft(
-        date: date,
-        desc: text.trim(),
-        debitCode: drAcct.code,
-        debitName: drAcct.name,
-        creditCode: crAcct.code,
-        creditName: crAcct.name,
-        amount: amount,
-        confidence: primary.confidence,
-        learnedFromHistory: primary.learnedFromHistory,
-        reasonAr: primary.reasonAr,
-        reasonEn: primary.reasonEn,
-      );
+    Account? settlement;
+    if (isBank && !isCash) {
+      settlement = bank;
+    } else if (isCash && !isBank) {
+      settlement = cash;
+    } else if (isBank && isCash) {
+      return null; // both named: ambiguous
+    } else {
+      settlement = preferBank ? (bank ?? cash) : (cash ?? bank);
     }
 
-    return null;
+    final hasCollection = _hasAnyKeyword(norm, tokens, _collectionVerbs);
+    final hasPayment = _hasAnyKeyword(norm, tokens, _paymentVerbs);
+    final hasWithdraw = _hasAnyKeyword(norm, tokens, _withdrawVerbs);
+
+    Account? dr;
+    Account? cr;
+
+    if (pAcct.type == 'R') {
+      dr = isCredit ? receivable : settlement;
+      cr = pAcct;
+    } else if (pAcct.type == 'X' ||
+        pAcct.code == inventory?.code ||
+        pAcct.code == equipment?.code) {
+      dr = pAcct;
+      cr = isCredit ? payable : settlement;
+    } else if (pAcct.code == receivable?.code) {
+      // Only a clear collection verb gives a direction.
+      if (!hasCollection) return null;
+      dr = settlement;
+      cr = pAcct;
+    } else if (pAcct.type == 'L') {
+      // Paying down a liability (supplier, VAT, ...).
+      if (!hasPayment) return null;
+      dr = pAcct;
+      cr = settlement;
+    } else if (bank != null && pAcct.code == bank.code && cash != null) {
+      // Cash <-> bank movement: direction is a guess, so flag it.
+      if (hasWithdraw) {
+        dr = cash;
+        cr = bank;
+      } else {
+        dr = bank;
+        cr = cash;
+      }
+      uncertain.add('direction');
+    } else {
+      return null;
+    }
+
+    if (dr == null || cr == null || dr.code == cr.code) return null;
+
+    return ParsedJournalDraft(
+      date: date,
+      desc: desc,
+      debitCode: dr.code,
+      debitName: dr.name,
+      creditCode: cr.code,
+      creditName: cr.name,
+      amount: amount,
+      confidence: primary.confidence,
+      learnedFromHistory: primary.learnedFromHistory,
+      reasonAr: primary.reasonAr,
+      reasonEn: primary.reasonEn,
+      uncertainFields: List.unmodifiable(uncertain),
+      currency: fields.currency,
+      reference: fields.reference,
+    );
   }
 
-  /// Evaluates financial health (0..100), runs Z-score anomaly detection,
-  /// concentration analysis, and generates a 3-month forecast with confidence bands.
+  /// Maps the user's sensitivity level to the robust-z threshold. The minimum
+  /// sample size is not relaxed by sensitivity (spec 8.2).
+  static AnomalyConfig _anomalyConfigFor(AiUserProfile profile) =>
+      AnomalyConfig(
+        robustZ: switch (profile.sensitivityLevel) {
+          'conservative' => 4.5,
+          'aggressive' => 2.5,
+          _ => 3.5,
+        },
+      );
+
+  /// Evaluates financial health (0..100), runs robust (MAD/IQR) anomaly detection,
+  /// concentration analysis, and a backtested 3-month revenue/expense projection (not cash flow).
   static SmartHealthReport analyzeFinancialHealth({
     required AccountingBooks books,
     List<InventoryItem> items = const [],
     List<Map<String, dynamic>> debts = const [],
     AiUserProfile profile = const AiUserProfile(),
+    DateTime? asOf,
   }) {
     final kpis = buildDashboardMetrics(books: books, invoices: const []);
     final cash = kpis.cashBalance;
@@ -1007,30 +1430,21 @@ class BayanSmartAiEngine {
       }
     }
 
-    // 4. Duplicate Detection + Statistical Z-Score Outlier Detection
-    final seenSignatures = <String, int>{};
-    var dupCount = 0;
-    final entryValues = <(JournalEntry, double)>[];
-    for (final e in books.entries) {
-      final totalDr =
-          e.lines.fold<double>(0.0, (s, l) => s + l.debit.toDouble());
-      entryValues.add((e, totalDr));
-      final sig = '${e.date}|${totalDr.toStringAsFixed(2)}';
-      seenSignatures[sig] = (seenSignatures[sig] ?? 0) + 1;
-      if (seenSignatures[sig] == 2 && !e.isReversal) {
-        dupCount++;
-      }
-    }
+    // 4. Duplicate Detection v2 + Robust Anomaly Detection v2 (both
+    // explainable; neither blocks, edits or deletes anything).
+    final dupReport = DuplicateDetector.detect(books.entries);
+    final dupCount = dupReport.groups.length;
     if (dupCount > 0) {
       score -= 6;
+      final top = dupReport.matches.first;
       insights.add(
         SmartInsight(
           titleAr: 'اشتباه في قيود مكررة ($dupCount)',
           titleEn: 'Potential Duplicate Entries ($dupCount)',
           detailAr:
-              'وُجدت قيود بنفس التاريخ والمبلغ تماماً؛ يُنصح بمراجعتها في دفتر اليومية.',
+              '${top.explainAr()} راجعها في دفتر اليومية؛ لا يُحذف شيء تلقائياً.',
           detailEn:
-              'Found entries sharing exact date & amount; review in Journal Book.',
+              '${top.explainEn()} Review in the Journal Book; nothing is removed automatically.',
           severity: 'warn',
           actionRoute: '/books/journal',
           actionLabelAr: 'مراجعة اليومية',
@@ -1039,37 +1453,30 @@ class BayanSmartAiEngine {
       );
     }
 
-    if (entryValues.length >= 4) {
-      final vals = entryValues.map((e) => e.$2).toList();
-      final mean = vals.reduce((a, b) => a + b) / vals.length;
-      final variance =
-          vals.map((v) => math.pow(v - mean, 2)).reduce((a, b) => a + b) /
-              vals.length;
-      final stdDev = math.sqrt(variance);
-      final outliers = entryValues.where((pair) {
-        if (stdDev > 0) {
-          final z = (pair.$2 - mean) / stdDev;
-          return z >= profile.zScoreThreshold;
-        }
-        return mean > 0 && pair.$2 > mean * 3.0;
-      }).toList();
-      if (outliers.isNotEmpty) {
-        final sample = outliers.first;
-        insights.add(
-          SmartInsight(
-            titleAr: 'رصد شذوذ إحصائي (${outliers.length} قيد)',
-            titleEn: 'Statistical Outlier(s) Detected (${outliers.length})',
-            detailAr:
-                'القيد #${sample.$1.id} (${sample.$1.desc}) بمبلغ ${sample.$2.toStringAsFixed(0)} يتجاوز النطاق الطبيعي (Z-Score >= 2).',
-            detailEn:
-                'Entry #${sample.$1.id} (${sample.$1.desc}) of ${sample.$2.toStringAsFixed(0)} exceeds normal Z-Score range.',
-            severity: 'warn',
-            actionRoute: '/books/journal',
-            actionLabelAr: 'فحص القيد',
-            actionLabelEn: 'Inspect',
-          ),
-        );
-      }
+    final anomalyReport = AnomalyDetector.detect(
+      books.entries,
+      config: _anomalyConfigFor(profile),
+    );
+    if (anomalyReport.flags.isNotEmpty) {
+      final top = anomalyReport.flags.first;
+      final desc = books.entries
+          .firstWhere((e) => e.id == top.entryId,
+              orElse: () => JournalEntry(
+                  id: top.entryId, date: '', desc: '', lines: const []))
+          .desc;
+      insights.add(
+        SmartInsight(
+          titleAr: 'رصد شذوذ إحصائي (${anomalyReport.flags.length} قيد)',
+          titleEn:
+              'Statistical Outlier(s) Detected (${anomalyReport.flags.length})',
+          detailAr: 'القيد #${top.entryId} ($desc): ${top.explainAr()}',
+          detailEn: 'Entry #${top.entryId} ($desc): ${top.explainEn()}',
+          severity: 'warn',
+          actionRoute: '/books/journal',
+          actionLabelAr: 'فحص القيد',
+          actionLabelEn: 'Inspect',
+        ),
+      );
     }
 
     // 5. Receivables & Low-Stock Risks
@@ -1109,51 +1516,31 @@ class BayanSmartAiEngine {
       );
     }
 
-    // 6. Real OLS Linear Regression 3-Month Forecast (requires >= 2 historical months; zero fake data)
+    // 6. Revenue/expense projection, validated by walk-forward backtesting
+    // (spec §8.4). Completed months only; needs >= 6 of them; the range is
+    // drawn only when it was sized and coverage-tested on past errors. This is
+    // NOT a cash-flow forecast.
     final series = kpis.monthlySeries;
+    final assessment = ForecastEvaluator.assessBooks(books, asOf: asOf);
     final forecast = <SmartForecastPoint>[];
-    if (series.length >= 2) {
-      final n = series.length;
-      final meanX = (n - 1) / 2.0;
-      final meanRev = series.map((s) => s.revenue).reduce((a, b) => a + b) / n;
-      final meanExp = series.map((s) => s.expenses).reduce((a, b) => a + b) / n;
-
-      var sxx = 0.0;
-      var sxyRev = 0.0;
-      var sxyExp = 0.0;
-      for (var i = 0; i < n; i++) {
-        final dx = i - meanX;
-        sxx += dx * dx;
-        sxyRev += dx * (series[i].revenue - meanRev);
-        sxyExp += dx * (series[i].expenses - meanExp);
-      }
-
-      final bRev = sxx > 0 ? (sxyRev / sxx) : 0.0;
-      final aRev = meanRev - bRev * meanX;
-      final bExp = sxx > 0 ? (sxyExp / sxx) : 0.0;
-      final aExp = meanExp - bExp * meanX;
-
-      var sseRev = 0.0;
-      for (var i = 0; i < n; i++) {
-        final pred = aRev + bRev * i;
-        sseRev += math.pow(series[i].revenue - pred, 2);
-      }
-      final seRev = n > 2 ? math.sqrt(sseRev / (n - 2)) : math.sqrt(sseRev / n);
-
-      for (var m = 1; m <= 3; m++) {
-        final xFuture = (n - 1) + m;
-        final pRev = (aRev + bRev * xFuture).clamp(0.0, double.infinity);
-        final pExp = (aExp + bExp * xFuture).clamp(0.0, double.infinity);
-        final distTerm = sxx > 0 ? (math.pow(xFuture - meanX, 2) / sxx) : 0.0;
-        final margin = 1.28 * seRev * math.sqrt(1.0 + (1.0 / n) + distTerm);
+    if (assessment.canDisplay) {
+      final r = assessment.revenue!;
+      final x = assessment.expenses!;
+      for (var m = 1; m <= assessment.config.horizon; m++) {
+        final pRev = r.forecast[m - 1];
+        final band = assessment.hasBand ? r.horizons[m - 1].band : null;
         forecast.add(
           SmartForecastPoint(
             labelAr: 'الشهر +$m',
             labelEn: 'Month +$m',
+            monthIso: assessment.forecastMonths[m - 1],
             projectedRevenue: pRev,
-            projectedExpenses: pExp,
-            confidenceLow: (pRev - margin).clamp(0.0, double.infinity),
-            confidenceHigh: pRev + margin,
+            projectedExpenses: x.forecast[m - 1],
+            hasBand: band != null,
+            bandLevel: band != null ? band.level : 0,
+            confidenceLow:
+                band != null ? math.max(0.0, pRev - band.halfWidth) : 0,
+            confidenceHigh: band != null ? pRev + band.halfWidth : 0,
           ),
         );
       }
@@ -1188,6 +1575,7 @@ class BayanSmartAiEngine {
       runwayMonths: runwayMonths,
       benchmark: benchmark,
       marginPct: marginPct,
+      forecastAssessment: assessment,
     );
   }
 
@@ -1406,15 +1794,24 @@ class BayanSmartAiEngine {
           : 'Estimated Zakat base is ${fmt(zakatBase)}, and estimated 2.5% Zakat due is ${fmt(zakatDue)}.';
     }
     if (q.contains('توقع') || q.contains('مستقبل') || q.contains('forecast')) {
+      final fa = report.forecastAssessment;
       if (report.forecast.isEmpty) {
+        final have = fa?.monthsUsed ?? 0;
+        final need = fa?.config.minMonthsTrial ?? 6;
         return isAr
-            ? 'لا تتوفر بيانات شهرية كافية بعد لحساب الانحدار الخطي (يلزم شهران على الأقل من القيود).'
-            : 'At least 2 distinct months of journal entries are required to compute a real linear regression forecast.';
+            ? 'لا يمكن إصدار توقع للإيرادات والمصروفات بعد: يلزم $need أشهر مكتملة على الأقل من القيود المرحّلة (المتوفر: $have؛ الشهر الجاري غير مكتمل فلا يُحتسب).'
+            : 'No revenue/expense projection yet: at least $need completed months of posted entries are required (available: $have; the current month is incomplete and is not counted).';
       }
       final m1 = report.forecast.first;
+      final range = m1.hasBand
+          ? (isAr
+              ? ' (نطاق ${(m1.bandLevel * 100).toStringAsFixed(0)}% تاريخي: ${fmt(m1.confidenceLow)} – ${fmt(m1.confidenceHigh)})'
+              : ' (historical ${(m1.bandLevel * 100).toStringAsFixed(0)}% range: ${fmt(m1.confidenceLow)} – ${fmt(m1.confidenceHigh)})')
+          : (isAr ? ' (بلا نطاق: التاريخ غير كافٍ لقياس موثوقيته)' : ' (no range: not enough history to measure its reliability)');
+      final note = fa == null ? '' : '\n${isAr ? fa.explainAr() : fa.explainEn()}';
       return isAr
-          ? 'توقع الشهر القادم: إيرادات تقديرية ${fmt(m1.projectedRevenue)} (النطاق: ${fmt(m1.confidenceLow)} – ${fmt(m1.confidenceHigh)}) ومصروفات ${fmt(m1.projectedExpenses)} (صافي متوقع ${fmt(m1.projectedNet)}).'
-          : 'Next month projection: Revenue ${fmt(m1.projectedRevenue)} (Range: ${fmt(m1.confidenceLow)} – ${fmt(m1.confidenceHigh)}), Expenses ${fmt(m1.projectedExpenses)} (Est. Net ${fmt(m1.projectedNet)}).';
+          ? 'توقع الإيرادات والمصروفات للشهر ${m1.monthIso}: إيرادات ${fmt(m1.projectedRevenue)}$range ومصروفات ${fmt(m1.projectedExpenses)} (صافي ${fmt(m1.projectedNet)}). هذا توقع محاسبي للقيود المرحّلة وليس توقعاً للتدفق النقدي.$note'
+          : 'Revenue/expense projection for ${m1.monthIso}: Revenue ${fmt(m1.projectedRevenue)}$range, Expenses ${fmt(m1.projectedExpenses)} (Net ${fmt(m1.projectedNet)}). This is a projection of posted entries, not a cash-flow forecast.$note';
     }
     if (q.contains('مكرر') ||
         q.contains('شذوذ') ||
@@ -1424,8 +1821,8 @@ class BayanSmartAiEngine {
       final warns = report.insights.where((i) => i.severity != 'good').toList();
       if (warns.isEmpty) {
         return isAr
-            ? 'لم يكتشف التحليل الإحصائي (Z-Score) أي قيود مكررة أو شذوذ مالي في الدفاتر حالياً.'
-            : 'Statistical (Z-Score) audit found no duplicate entries or anomalies in your books.';
+            ? 'لم يكتشف التحليل الإحصائي المتين أي قيود مكررة أو شذوذ مالي في الدفاتر حالياً (يتطلب الشذوذ 8 قيود مماثلة على الأقل للمقارنة).'
+            : 'The robust statistical audit found no duplicate entries or anomalies in your books (anomalies need at least 8 comparable entries).';
       }
       return warns
           .map((w) => isAr

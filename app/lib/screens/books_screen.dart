@@ -391,8 +391,8 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                         ),
                         label: Text(
                           isAr
-                              ? 'تعبئة ذكية: ${draft.debitCode} ← ${draft.creditCode}${draft.amount > 0 ? ' (${draft.amount.toStringAsFixed(0)})' : ''} · ${(draft.confidence * 100).round()}%'
-                              : 'AI Fill: Dr ${draft.debitCode} / Cr ${draft.creditCode}${draft.amount > 0 ? ' (${draft.amount.toStringAsFixed(0)})' : ''} · ${(draft.confidence * 100).round()}%',
+                              ? 'تعبئة ذكية: ${draft.debitCode} ← ${draft.creditCode}${draft.amount > 0 ? ' (${draft.amount.toStringAsFixed(0)})' : ''} · ${_aiConfidenceLabel(draft.confidenceLabel, true)}${draft.needsReview ? ' · راجع: ${draft.uncertainFields.join('، ')}' : ''}'
+                              : 'AI Fill: Dr ${draft.debitCode} / Cr ${draft.creditCode}${draft.amount > 0 ? ' (${draft.amount.toStringAsFixed(0)})' : ''} · ${_aiConfidenceLabel(draft.confidenceLabel, false)}${draft.needsReview ? ' · review: ${draft.uncertainFields.join(', ')}' : ''}',
                         ),
                         onPressed: () {
                           setState(() {
@@ -430,8 +430,8 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                       avatar: const Icon(Icons.auto_awesome_outlined, size: 16),
                       label: Text(
                         isAr
-                            ? 'اقتراح ذكي: ${suggestion.code} ${suggestion.name} (${(suggestion.confidence * 100).round()}%)'
-                            : 'AI Suggest: ${suggestion.code} ${suggestion.name} (${(suggestion.confidence * 100).round()}%)',
+                            ? 'اقتراح ذكي: ${suggestion.code} ${suggestion.name} (${_aiConfidenceLabel(suggestion.confidenceLabel, true)})'
+                            : 'AI Suggest: ${suggestion.code} ${suggestion.name} (${_aiConfidenceLabel(suggestion.confidenceLabel, false)})',
                       ),
                       onPressed: () {
                         setState(() {
@@ -784,16 +784,7 @@ class _JournalBookScreenState extends ConsumerState<JournalBookScreen> {
           if (books.entries.isEmpty) {
             return Center(child: Text(isAr ? 'لا توجد قيود بعد' : 'No journal entries yet'));
           }
-          final q = _query.trim().toLowerCase();
-          final filtered = q.isEmpty
-              ? books.entries
-              : books.entries.where((e) {
-                  return e.desc.toLowerCase().contains(q) ||
-                      e.date.contains(q) ||
-                      e.lines.any((l) =>
-                          l.code.contains(q) ||
-                          (books.accountByCode(l.code)?.name.toLowerCase().contains(q) ?? false));
-                }).toList();
+          final filtered = LocalSearch.searchEntries(books, _query);
 
           return Column(
             children: [
@@ -1026,12 +1017,9 @@ class _ChartOfAccountsScreenState extends ConsumerState<ChartOfAccountsScreen> {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('$e')),
         data: (books) {
-          final q = _query.trim().toLowerCase();
-          final sorted = books.sortedAccounts().where((a) {
-            if (_typeFilter != 'ALL' && a.type != _typeFilter) return false;
-            if (q.isEmpty) return true;
-            return a.code.toLowerCase().contains(q) || a.name.toLowerCase().contains(q);
-          }).toList();
+          final sorted = LocalSearch.searchAccounts(books.sortedAccounts(), _query)
+              .where((a) => _typeFilter == 'ALL' || a.type == _typeFilter)
+              .toList();
 
           return Column(
             children: [
@@ -1431,5 +1419,17 @@ class _InventoryScreenState extends ConsumerState<InventoryScreen> {
         ],
       ),
     );
+  }
+}
+
+/// Human-readable, uncalibrated confidence label (never shown as a percentage).
+String _aiConfidenceLabel(String label, bool isAr) {
+  switch (label) {
+    case 'high':
+      return isAr ? 'ثقة عالية' : 'High confidence';
+    case 'medium':
+      return isAr ? 'ثقة متوسطة' : 'Medium confidence';
+    default:
+      return isAr ? 'ثقة منخفضة' : 'Low confidence';
   }
 }

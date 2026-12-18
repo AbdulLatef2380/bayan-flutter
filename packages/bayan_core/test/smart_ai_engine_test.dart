@@ -72,7 +72,7 @@ void main() {
     });
 
     test(
-        'analyzeFinancialHealth detects duplicates, Z-score outliers, top expenses, and builds 3-month forecast',
+        'analyzeFinancialHealth detects duplicates, Z-score outliers, top expenses, and a forecast only from 6 completed months',
         () {
       final books = AccountingBooks.withDefaults();
       books.postEntry(
@@ -106,10 +106,11 @@ void main() {
               code: '1010', debit: Decimal.zero, credit: Decimal.fromInt(400)),
         ],
       );
-      // Statistical outlier
-      for (var i = 0; i < 4; i++) {
+      // Statistical outlier needs >= 8 comparable entries (spec 8.2): same
+      // account, same direction, same currency.
+      for (var i = 0; i < 8; i++) {
         books.postEntry(
-          date: '2026-12-0${6 + i}',
+          date: '2026-12-${(6 + i).toString().padLeft(2, '0')}',
           desc: 'Normal expense $i',
           lines: [
             JournalLine(
@@ -128,11 +129,11 @@ void main() {
         desc: 'Massive equipment purchase',
         lines: [
           JournalLine(
-              code: '5100',
+              code: '5150',
               debit: Decimal.fromInt(25000),
               credit: Decimal.zero),
           JournalLine(
-              code: '1020',
+              code: '1010',
               debit: Decimal.zero,
               credit: Decimal.fromInt(25000)),
         ],
@@ -156,8 +157,8 @@ void main() {
       );
 
       expect(report.score, inInclusiveRange(10, 100));
-      expect(report.forecast, isEmpty); // 1 month only -> no fake forecast
-      // Add a second month so real OLS regression produces 3 forecast points
+      expect(report.forecast, isEmpty); // 1 month only -> no forecast
+      // A second month is still far below the 6-month minimum (spec 8.4).
       books.postEntry(
         date: '2026-11-15',
         desc: 'Prior month sale',
@@ -168,10 +169,12 @@ void main() {
               code: '4010', debit: Decimal.zero, credit: Decimal.fromInt(3000)),
         ],
       );
-      final report2 =
-          BayanSmartAiEngine.analyzeFinancialHealth(books: books, items: items);
-      expect(report2.forecast.length, 3);
-      expect(report2.forecast.first.projectedRevenue, greaterThan(4000));
+      final report2 = BayanSmartAiEngine.analyzeFinancialHealth(
+          books: books, items: items, asOf: DateTime(2027, 1, 15));
+      expect(report2.forecast, isEmpty);
+      expect(report2.forecastAssessment!.status,
+          ForecastStatus.insufficientData);
+      expect(report2.forecastAssessment!.monthsUsed, 2);
       expect(report.topExpenses, isNotEmpty);
       expect(
           report.insights.any((i) => i.titleEn.contains('Duplicate')), isTrue);

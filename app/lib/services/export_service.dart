@@ -689,11 +689,14 @@ class BayanExportService {
           ],
           if (report.forecast.isNotEmpty) ...[
             pw.SizedBox(height: 14),
-            pw.Text('OLS Linear Regression Forecast:', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+            pw.Text('Revenue & Expense Projection (linear trend, not a cash-flow forecast):', style: pw.TextStyle(fontWeight: pw.FontWeight.bold)),
+            if (report.forecastAssessment != null)
+              pw.Text(report.forecastAssessment!.explainEn(), style: const pw.TextStyle(fontSize: 9)),
+            ...?report.forecastAssessment?.warningsEn().map((w) => pw.Text('  - $w', style: const pw.TextStyle(fontSize: 9))),
             pw.SizedBox(height: 4),
             ...report.forecast.map(
               (f) => pw.Text(
-                '• ${f.labelEn}: Rev ${money(f.projectedRevenue, cur: currency)} | Exp ${money(f.projectedExpenses, cur: currency)} | Net ${money(f.projectedNet, cur: currency)}',
+                '• ${f.monthIso.isEmpty ? f.labelEn : f.monthIso}: Rev ${money(f.projectedRevenue, cur: currency)} | Exp ${money(f.projectedExpenses, cur: currency)} | Net ${money(f.projectedNet, cur: currency)}',
               ),
             ),
           ],

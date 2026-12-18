@@ -8,6 +8,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../providers/app_providers.dart';
 import '../services/export_service.dart';
+import '../widgets/ai_feedback_bar.dart';
 import '../widgets/bayan_charts.dart';
 import '../widgets/bayan_ui.dart';
 import '../theme/bayan_theme.dart';
@@ -619,7 +620,7 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
                                                           : 'Computed locally (0–100) from:\n'
                                                               '• Net profit margin\n'
                                                               '• Cash runway coverage vs monthly burn\n'
-                                                              '• Cleanliness from duplicate entries & Z-score outliers\n'
+                                                              '• Cleanliness from duplicate entries & statistical outliers\n'
                                                               '• Receivables ratio & low-stock alerts.',
                                                       isAr,
                                                     ),
@@ -713,18 +714,18 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
                                 const SizedBox(height: 12),
                                 _SectionHeaderWithHelp(
                                   title: isAr
-                                      ? 'التوقع المالي للأشهر الثلاثة القادمة'
-                                      : '3-Month Financial Forecast',
+                                      ? 'توقع الإيرادات والمصروفات (3 أشهر)'
+                                      : 'Revenue & Expense Projection (3 months)',
                                   subtitle: isAr
-                                      ? 'منحنى الاتجاه الموزون للإيرادات والمصروفات مع نطاق الثقة'
-                                      : 'Weighted-trend projection with statistical confidence band',
+                                      ? 'اتجاه خطي مُختبَر رجعياً على القيود المرحّلة؛ ليس توقعاً للتدفق النقدي'
+                                      : 'Linear trend, backtested on posted entries; not a cash-flow forecast',
                                   onHelp: () => _showHelpDialog(
                                     isAr
-                                        ? 'منهجية التوقع المالي'
+                                        ? 'منهجية التوقع'
                                         : 'Forecast Methodology',
                                     isAr
-                                        ? 'يحلل المحرك السلسلة الشهرية لقيودك التاريخية لحساب المتوسط الموزون ومعدل النمو الشهري، ويرسم المنطقة المظللة كنطاق ثقة يتسع تدريجياً مع البعد الزمني.'
-                                        : 'Analyzes your monthly journal series using weighted moving average and linear trend, rendering a shaded confidence band that widens across future months.',
+                                        ? 'يُبنى التوقع من الأشهر المكتملة فقط (الشهر الجاري غير محسوب) بانحدار خطي على الإيرادات والمصروفات المرحّلة، ويلزم 6 أشهر على الأقل (12 لاختبار الموسمية). تُقاس دقته باختبار رجعي متدرّج (walk-forward) مقابل تقديرات بسيطة، ويُعرض MAE وWAPE. لا يُرسم نطاق توقع إلا إذا أمكن تحجيمه من أخطاء سابقة وقياس تغطيته فعلياً. الإيراد المرحّل ليس تحصيلاً نقدياً، لذا لا يُعد هذا توقعاً للتدفق النقدي.'
+                                        : 'Built from completed months only (the current month is excluded) with a linear regression on posted revenue and expenses; at least 6 months are required (12 to test seasonality). Accuracy is measured by walk-forward backtesting against simple benchmarks, reporting MAE and WAPE. A range is drawn only when it can be sized from past errors and its coverage has been measured. Posted revenue is not cash collected, so this is not a cash-flow forecast.',
                                     isAr,
                                   ),
                                 ),
@@ -740,8 +741,8 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
                                           Expanded(
                                             child: Text(
                                               isAr
-                                                  ? 'يلزم توفر شهرين على الأقل من القيود المرحلة لحساب الانحدار الخطي الفعلي (المتوفر حالياً: ${report.historicalSeries.length} شهر).'
-                                                  : 'At least 2 months of posted entries are needed for real linear regression (currently: ${report.historicalSeries.length} month(s)).',
+                                                  ? 'يلزم 6 أشهر مكتملة على الأقل من القيود المرحّلة لإصدار توقع (المتوفر حالياً: ${report.forecastAssessment?.monthsUsed ?? 0} شهر؛ الشهر الجاري لا يُحتسب).'
+                                                  : 'At least 6 completed months of posted entries are needed for a projection (currently: ${report.forecastAssessment?.monthsUsed ?? 0}; the current month is not counted).',
                                               style: TextStyle(
                                                   color: cs.onSurfaceVariant,
                                                   fontSize: 13),
@@ -759,6 +760,13 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
                                           points: report.forecast, isAr: isAr),
                                     ),
                                   ),
+                                  if (report.forecastAssessment != null) ...[
+                                    const SizedBox(height: 8),
+                                    _ForecastValidationCard(
+                                        assessment: report.forecastAssessment!,
+                                        isAr: isAr,
+                                        cur: settings.cur),
+                                  ],
                                   const SizedBox(height: 8),
                                   SizedBox(
                                     height: 112,
@@ -781,9 +789,7 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
                                                     MainAxisAlignment.center,
                                                 children: [
                                                   Text(
-                                                    isAr
-                                                        ? pt.labelAr
-                                                        : pt.labelEn,
+                                                    '${isAr ? pt.labelAr : pt.labelEn}${pt.monthIso.isEmpty ? '' : ' · ${pt.monthIso}'}',
                                                     style: TextStyle(
                                                         fontWeight:
                                                             FontWeight.w800,
@@ -926,18 +932,18 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
                                 const SizedBox(height: 14),
                                 _SectionHeaderWithHelp(
                                   title: isAr
-                                      ? 'التدقيق الذكي وكشف الشذوذ (Z-Score)'
+                                      ? 'التدقيق الذكي وكشف الشذوذ'
                                       : 'Smart Audit & Anomaly Detection',
                                   subtitle: isAr
                                       ? 'رصد تلقائي للتكرار والعمليات الاستثنائية ومخاطر السيولة والمخزون'
-                                      : 'Automated detection of duplicates, Z-score outliers, liquidity & stock risks',
+                                      : 'Automated detection of duplicates, outliers, liquidity & stock risks',
                                   onHelp: () => _showHelpDialog(
                                     isAr
                                         ? 'آلية كشف الشذوذ الإحصائي'
                                         : 'Statistical Anomaly Detection',
                                     isAr
-                                        ? 'يستخدم المحرك الانحراف المعياري (Z-Score) لرصد أي قيد يتجاوز النطاق المعتاد (حسب مستوى الحساسية في الإعدادات)، بالإضافة إلى فحص القيود المتطابقة في التاريخ والمبلغ.'
-                                        : 'Uses standard deviation (Z-Score) configured by your Settings sensitivity level to flag abnormal transactions and exact date/amount duplicates.',
+                                        ? 'يقارن المحرك كل قيد بقيود مماثلة (نفس الحساب والعملة والاتجاه) باستخدام الوسيط وMAD/IQR، ولا يصدر تنبيهاً بأقل من 8 قيود للمقارنة. ويبحث عن القيود المحتملة التكرار بمطابقة المبلغ والتاريخ والمرجع والحسابات والوصف، ويشرح سبب كل تنبيه. لا يُحذف ولا يُمنع أي قيد تلقائياً.'
+                                        : 'Compares each entry with similar ones (same account, currency and direction) using the median and MAD/IQR, and raises no alert with fewer than 8 comparable entries. Probable duplicates are found by matching amount, date, reference, accounts and description, and every alert explains why. Nothing is deleted or blocked automatically.',
                                     isAr,
                                   ),
                                 ),
@@ -1400,7 +1406,7 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
                                                   const SizedBox(width: 6),
                                                   Expanded(
                                                     child: Text(
-                                                      '${isAr ? parsedDraft.reasonAr : parsedDraft.reasonEn} (${(parsedDraft.confidence * 100).round()}%)',
+                                                      '${isAr ? parsedDraft.reasonAr : parsedDraft.reasonEn} (${isAr ? {'high': 'ثقة عالية', 'medium': 'ثقة متوسطة'}[parsedDraft.confidenceLabel] ?? 'ثقة منخفضة' : {'high': 'High confidence', 'medium': 'Medium confidence'}[parsedDraft.confidenceLabel] ?? 'Low confidence'})',
                                                       style: TextStyle(
                                                           fontWeight:
                                                               FontWeight.w700,
@@ -1473,6 +1479,15 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
                                                     ],
                                                   ),
                                                 ],
+                                              ),
+                                              const SizedBox(height: 8),
+                                              AiFeedbackBar(
+                                                key: ValueKey(
+                                                    '${parsedDraft.desc}|${parsedDraft.debitCode}|${parsedDraft.creditCode}'),
+                                                description: parsedDraft.desc,
+                                                debitCode: parsedDraft.debitCode,
+                                                creditCode: parsedDraft.creditCode,
+                                                isAr: isAr,
                                               ),
                                               const SizedBox(height: 12),
                                               Align(
@@ -1596,6 +1611,87 @@ class _MetricPill extends StatelessWidget {
       child: Text(
         '$label: $value',
         style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+      ),
+    );
+  }
+}
+
+
+/// Backtest summary under the projection chart: what was used, how accurate it
+/// was, and every caveat that applies (spec §8.4, phase 6).
+class _ForecastValidationCard extends StatelessWidget {
+  final ForecastAssessment assessment;
+  final bool isAr;
+  final String cur;
+  const _ForecastValidationCard(
+      {required this.assessment, required this.isAr, required this.cur});
+
+  String _grade(ForecastGrade g) => switch (g) {
+        ForecastGrade.good => isAr ? 'جيدة' : 'Good',
+        ForecastGrade.fair => isAr ? 'مقبولة' : 'Fair',
+        ForecastGrade.poor => isAr ? 'ضعيفة' : 'Poor',
+        ForecastGrade.unrated => isAr ? 'غير مقاسة بعد' : 'Not measured yet',
+      };
+
+  String _pct(double? v) => v == null ? '—' : '${(v * 100).toStringAsFixed(0)}%';
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final a = assessment;
+    if (!a.canDisplay) return const SizedBox.shrink();
+    final r = a.revenue!.h1.ols;
+    final x = a.expenses!.h1.ols;
+    final band = a.revenue!.h1.band;
+    final warnings = isAr ? a.warningsAr() : a.warningsEn();
+    final small = TextStyle(fontSize: 12, color: cs.onSurfaceVariant);
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              isAr
+                  ? 'جودة التوقع: ${_grade(a.overallGrade)}'
+                  : 'Forecast quality: ${_grade(a.overallGrade)}',
+              style: TextStyle(fontWeight: FontWeight.w800, color: cs.primary),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              isAr
+                  ? 'البيانات: ${a.monthsUsed} شهراً مكتملاً (${a.firstMonth} → ${a.lastMonth})'
+                  : 'Data: ${a.monthsUsed} completed months (${a.firstMonth} → ${a.lastMonth})',
+              style: small,
+            ),
+            if (r != null && x != null) ...[
+              Text(
+                isAr
+                    ? 'اختبار رجعي لشهر واحد (${r.count} فترات) — الإيرادات: MAE ${r.mae.toStringAsFixed(0)} $cur، WAPE ${_pct(r.wape)} | المصروفات: MAE ${x.mae.toStringAsFixed(0)} $cur، WAPE ${_pct(x.wape)}'
+                    : '1-month backtest (${r.count} folds) — Revenue: MAE ${r.mae.toStringAsFixed(0)} $cur, WAPE ${_pct(r.wape)} | Expenses: MAE ${x.mae.toStringAsFixed(0)} $cur, WAPE ${_pct(x.wape)}',
+                style: small,
+              ),
+            ],
+            if (band != null)
+              Text(
+                isAr
+                    ? 'النطاق: ${(band.level * 100).toStringAsFixed(0)}% اسمياً؛ التغطية المقاسة ${_pct(band.coverage)} على ${band.coverageTests} فترات لاحقة'
+                    : 'Range: ${(band.level * 100).toStringAsFixed(0)}% nominal; measured coverage ${_pct(band.coverage)} over ${band.coverageTests} later folds',
+                style: small,
+              ),
+            for (final w in warnings) ...[
+              const SizedBox(height: 4),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.info_outline, size: 14, color: cs.outline),
+                  const SizedBox(width: 6),
+                  Expanded(child: Text(w, style: small)),
+                ],
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }
