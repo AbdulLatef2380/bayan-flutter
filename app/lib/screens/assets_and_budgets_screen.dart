@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/app_providers.dart';
+import '../theme/bayan_theme.dart';
 
 // ============================================================================
 // Fixed Assets Register & Monthly Depreciation
@@ -198,7 +199,7 @@ class _FixedAssetsScreenState extends ConsumerState<FixedAssetsScreen> {
             TextField(
               onChanged: (v) => setState(() => _query = v),
               decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search),
+                prefixIcon: const Icon(Icons.search_outlined),
                 hintText: isAr ? 'ابحث باسم الأصل أو الكود...' : 'Search asset by name or code...',
                 isDense: true,
                 border: const OutlineInputBorder(),
@@ -263,6 +264,7 @@ class BudgetsScreen extends ConsumerWidget {
     final books = ref.watch(booksProvider).valueOrNull;
     final settings = ref.watch(settingsProvider);
     final isAr = settings.isAr;
+    final sem = BayanSemanticColors.of(context);
 
     final variances = books == null
         ? const <BudgetVariance>[]
@@ -351,7 +353,7 @@ class BudgetsScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(isAr ? 'الموازنات التقديرية والرقابة' : 'Budgets vs Actuals')),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: showAddBudgetDialog,
-        icon: const Icon(Icons.add_chart),
+        icon: const Icon(Icons.add_chart_outlined),
         label: Text(isAr ? 'موازنة جديدة' : 'New Budget'),
       ),
       body: ListView(
@@ -359,12 +361,12 @@ class BudgetsScreen extends ConsumerWidget {
         children: [
           if (overruns > 0)
             Card(
-              color: Colors.red.withOpacity(0.12),
+              color: sem.danger.withOpacity(0.12),
               child: ListTile(
-                leading: const Icon(Icons.warning_amber_rounded, color: Colors.red),
+                leading: Icon(Icons.warning_amber_outlined, color: sem.danger),
                 title: Text(
                   isAr ? 'تنبيه تجاوز الموازنة ($overruns بنود)' : 'Budget Overrun Alert ($overruns items)',
-                  style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.red),
+                  style: TextStyle(fontWeight: FontWeight.bold, color: sem.danger),
                 ),
               ),
             ),
@@ -391,13 +393,13 @@ class BudgetsScreen extends ConsumerWidget {
                             ),
                           ),
                           if (v.isOverBudget)
-                            const Icon(Icons.warning_amber_rounded, color: Colors.red, size: 20),
+                            Icon(Icons.warning_amber_outlined, color: sem.danger, size: 20),
                         ],
                       ),
                       const SizedBox(height: 6),
                       LinearProgressIndicator(
                         value: pct,
-                        color: v.isOverBudget ? Colors.red : null,
+                        color: v.isOverBudget ? sem.danger : null,
                       ),
                       const SizedBox(height: 6),
                       Text(
@@ -429,6 +431,7 @@ class RecurringEntriesScreen extends ConsumerWidget {
     final templates = ref.watch(recurringEntriesProvider);
     final settings = ref.watch(settingsProvider);
     final isAr = settings.isAr;
+    final sem = BayanSemanticColors.of(context);
     final today = DateTime.now().toIso8601String().substring(0, 10);
     final dueCount = templates.where((t) => t.isDueOn(today)).length;
 
@@ -551,7 +554,7 @@ class RecurringEntriesScreen extends ConsumerWidget {
       appBar: AppBar(title: Text(isAr ? 'القيود الدورية والمستحقات' : 'Recurring & Accruals')),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: showAddDialog,
-        icon: const Icon(Icons.repeat),
+        icon: const Icon(Icons.repeat_outlined),
         label: Text(isAr ? 'قالب دوري' : 'New Template'),
       ),
       body: ListView(
@@ -572,7 +575,7 @@ class RecurringEntriesScreen extends ConsumerWidget {
                     ),
                   );
                 },
-                icon: const Icon(Icons.play_arrow_rounded),
+                icon: const Icon(Icons.play_arrow_outlined),
                 label: Text(
                   isAr
                       ? 'ترحيل القيود المستحقة الآن ($dueCount)'
@@ -591,8 +594,8 @@ class RecurringEntriesScreen extends ConsumerWidget {
             ...templates.map((t) => Card(
                   child: ListTile(
                     leading: Icon(
-                      t.isDueOn(today) ? Icons.schedule_send : Icons.repeat,
-                      color: t.isDueOn(today) ? Colors.orange : null,
+                      t.isDueOn(today) ? Icons.schedule_send_outlined : Icons.repeat_outlined,
+                      color: t.isDueOn(today) ? sem.warning : null,
                     ),
                     title: Text('${t.title} (${t.kind} · ${t.frequency})'),
                     subtitle: Text('${isAr ? 'التشغيل القادم' : 'Next'}: ${t.nextRunDate}'),

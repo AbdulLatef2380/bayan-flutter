@@ -263,7 +263,7 @@ class _ReportProblemSheetState extends State<_ReportProblemSheet> {
                       IconButton(
                         tooltip: isAr ? 'إغلاق' : 'Close',
                         onPressed: _sending ? null : () => Navigator.of(context).pop(),
-                        icon: const Icon(Icons.close),
+                        icon: const Icon(Icons.close_outlined),
                       ),
                     ],
                   ),
@@ -290,7 +290,7 @@ class _ReportProblemSheetState extends State<_ReportProblemSheet> {
                     controller: _titleController,
                     enabled: !_sending,
                     textInputAction: TextInputAction.next,
-                    decoration: _decoration(isAr ? 'عنوان مختصر' : 'Short title', Icons.short_text),
+                    decoration: _decoration(isAr ? 'عنوان مختصر' : 'Short title', Icons.short_text_outlined),
                     validator: (value) => (value == null || value.trim().length < 3)
                         ? (isAr ? 'اكتب عنوانًا مختصرًا للمشكلة' : 'Enter a short issue title')
                         : null,
@@ -351,12 +351,12 @@ class _ReportProblemSheetState extends State<_ReportProblemSheet> {
                               IconButton(
                                 tooltip: isAr ? 'استبدال' : 'Replace',
                                 onPressed: _sending ? null : _pickScreenshot,
-                                icon: const Icon(Icons.refresh),
+                                icon: const Icon(Icons.refresh_outlined),
                               ),
                               IconButton(
                                 tooltip: isAr ? 'حذف المرفق' : 'Remove attachment',
                                 onPressed: _sending ? null : () => setState(() => _screenshot = null),
-                                icon: const Icon(Icons.close),
+                                icon: const Icon(Icons.close_outlined),
                               ),
                             ],
                           ),

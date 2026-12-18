@@ -21,11 +21,11 @@ class AppIconOption {
 }
 
 const List<AppIconOption> appIconOptions = [
-  AppIconOption('black', 'Carbon Gold', 'كربون ذهبي', Color(0xFF181B22), Icons.calculate, 'assets/icons/black.png'),
-  AppIconOption('wallet', 'Wallet', 'محفظة', Color(0xFF059669), Icons.account_balance_wallet, 'assets/icons/wallet.png'),
-  AppIconOption('alu', 'Aluminum', 'ألمنيوم', Color(0xFF64748B), Icons.grid_view, 'assets/icons/alu.png'),
-  AppIconOption('crown', 'Crown', 'التاج المالي', Color(0xFFD97706), Icons.workspace_premium, 'assets/icons/crown.png'),
-  AppIconOption('base', 'Programmer', 'مبرمج / قواعد', Color(0xFF1D4ED8), Icons.memory, 'assets/icons/base.png'),
+  AppIconOption('black', 'Carbon Gold', 'كربون ذهبي', Color(0xFF181B22), Icons.calculate_outlined, 'assets/icons/black.png'),
+  AppIconOption('wallet', 'Wallet', 'محفظة', Color(0xFF059669), Icons.account_balance_wallet_outlined, 'assets/icons/wallet.png'),
+  AppIconOption('alu', 'Aluminum', 'ألمنيوم', Color(0xFF64748B), Icons.grid_view_outlined, 'assets/icons/alu.png'),
+  AppIconOption('crown', 'Crown', 'التاج المالي', Color(0xFFD97706), Icons.workspace_premium_outlined, 'assets/icons/crown.png'),
+  AppIconOption('base', 'Programmer', 'مبرمج / قواعد', Color(0xFF1D4ED8), Icons.memory_outlined, 'assets/icons/base.png'),
 ];
 
 class AppIconService {

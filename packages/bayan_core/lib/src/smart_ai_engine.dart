@@ -73,6 +73,8 @@ class SmartHealthReport {
   final double netProfit;
   final double monthlyBurn;
   final double runwayMonths;
+  final SectorBenchmark benchmark;
+  final double marginPct;
 
   const SmartHealthReport({
     required this.score,
@@ -86,6 +88,14 @@ class SmartHealthReport {
     required this.netProfit,
     this.monthlyBurn = 0,
     this.runwayMonths = 0,
+    this.benchmark = const SectorBenchmark(
+      sector: 'general',
+      nameAr: 'عام (متوسط السوق)',
+      nameEn: 'General (Market Average)',
+      netMarginPct: 9.7,
+      grossMarginPct: 37.8,
+    ),
+    this.marginPct = 0,
   });
 }
 
@@ -164,15 +174,78 @@ class SmartProcessingTerms {
       '1. طبيعة التقنية: هذه الميزة هي محرك معالجة ذكية محلي يعتمد على قواعد محاسبية وخوارزميات إحصائية (مثل Z-Score وتطابق الأنماط) داخل جهازك فقط، وليست نموذج ذكاء اصطناعي خارجي (LLM) ولا تتصل بأي خادم.\n'
       '2. خصوصية البيانات: تتم جميع التحليلات في الذاكرة المحلية لجهازك دون إرسال أو مشاركة أي قيود أو فواتير أو بيانات عملاء.\n'
       '3. المسؤولية المحاسبية: جميع الاقتراحات والتوقعات وتقديرات الزكاة ومؤشر الصحة المالية هي أدوات مساعدة استرشادية فقط، ويجب مراجعتها واعتمادها من المحاسب المسؤول.\n'
-      '4. الصلاحيات والتحكم: يمكنك تفعيل الميزة أو إيقافها أو ضبط صلاحية الترحيل المباشر في أي وقت من الإعدادات، وتخضع جميع العمليات لصلاحيات دور المستخدم (RBAC).';
+      '4. الصلاحيات والتحكم: يمكنك تفعيل الميزة أو إيقافها أو ضبط صلاحية الترحيل المباشر في أي وقت من الإعدادات، وتخضع جميع العمليات لصلاحيات دور المستخدم (RBAC).\n'
+      '5. بيانات المقارنة القطاعية: متوسطات هامش الربح لكل قطاع مأخوذة من قاعدة بيانات علنية (NYU Stern / Damodaran Online) ومُضمّنة داخل التطبيق وقت البناء؛ تُستخدم للمقارنة الاسترشادية فقط دون أي اتصال بالإنترنت أثناء الاستخدام.';
 
   static const String fullTermsEn =
       'Smart Processing Terms of Use & Security Disclosure:\n\n'
       '1. Technology Scope: This feature is a 100% local smart processing engine using deterministic accounting rules and statistical algorithms (e.g., Z-Score & pattern matching) on your device. It is NOT a cloud AI/LLM model and makes zero external network calls.\n'
       '2. Data Privacy: All computations run locally in device memory; no journal entries, invoices, or customer records ever leave your device.\n'
       '3. Accounting Responsibility: Suggestions, forecasts, Zakat estimates, and health scores are advisory aids only and do not replace professional accounting review.\n'
-      '4. Access Control & Governance: You can enable, disable, or restrict direct posting at any time in Settings. All actions remain strictly governed by user role permissions (RBAC).';
+      '4. Access Control & Governance: You can enable, disable, or restrict direct posting at any time in Settings. All actions remain strictly governed by user role permissions (RBAC).\n'
+      '5. Sector Benchmark Data: Per-sector profit-margin averages come from a public dataset (NYU Stern / Damodaran Online), bundled into the app at build time; used only for advisory comparison, with no network access at runtime.';
 }
+
+/// Reference-only sector profitability benchmark used to calibrate the local
+/// health-score model against real-world norms, without any network access.
+class SectorBenchmark {
+  final String sector;
+  final String nameAr;
+  final String nameEn;
+  final double netMarginPct;
+  final double grossMarginPct;
+
+  const SectorBenchmark({
+    required this.sector,
+    required this.nameAr,
+    required this.nameEn,
+    required this.netMarginPct,
+    required this.grossMarginPct,
+  });
+}
+
+/// Approximate net/gross profit-margin medians per business sector, compiled
+/// from the public, periodically-updated industry-margin dataset maintained
+/// by NYU Stern School of Business (Damodaran Online —
+/// pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/margin.html).
+///
+/// The table is bundled inside the app at build time ("trained" once from an
+/// internet-hosted reference database) so the comparison always runs fully
+/// offline afterwards. It is a coarse, advisory benchmark only — not a
+/// substitute for a sector-specific professional valuation.
+const Map<String, SectorBenchmark> kSectorBenchmarks = {
+  'general': SectorBenchmark(
+    sector: 'general',
+    nameAr: 'عام (متوسط السوق)',
+    nameEn: 'General (Market Average)',
+    netMarginPct: 9.7,
+    grossMarginPct: 37.8,
+  ),
+  'retail': SectorBenchmark(
+    sector: 'retail',
+    nameAr: 'تجارة وتجزئة',
+    nameEn: 'Retail',
+    netMarginPct: 5.6,
+    grossMarginPct: 33.2,
+  ),
+  'services': SectorBenchmark(
+    sector: 'services',
+    nameAr: 'خدمات',
+    nameEn: 'Business & Consumer Services',
+    netMarginPct: 7.0,
+    grossMarginPct: 33.4,
+  ),
+  'contracting': SectorBenchmark(
+    sector: 'contracting',
+    nameAr: 'مقاولات وإنشاءات',
+    nameEn: 'Engineering & Construction',
+    netMarginPct: 5.9,
+    grossMarginPct: 15.5,
+  ),
+};
+
+SectorBenchmark _benchmarkFor(String sector) =>
+    kSectorBenchmarks[sector] ?? kSectorBenchmarks['general']!;
 
 class AiUserProfile {
   static const int maxInstructionsLen = 500;
@@ -712,10 +785,12 @@ class BayanSmartAiEngine {
 
     var score = 72;
     final insights = <SmartInsight>[];
+    final benchmark = _benchmarkFor(profile.sector);
+    final marginPct = rev > 0 ? (net / rev) * 100.0 : 0.0;
 
     // 1. Profitability check
     if (rev > 0) {
-      final margin = (net / rev) * 100.0;
+      final margin = marginPct;
       if (margin >= 20) {
         score += 14;
         insights.add(
@@ -758,6 +833,44 @@ class BayanSmartAiEngine {
                 'نسبة المصروفات مرتفعة نسبياً؛ يُنصح بمراجعة الموازنات التقديرية.',
             detailEn:
                 'Expense ratio is relatively high; consider reviewing budgets.',
+            severity: 'warn',
+            actionRoute: '/books/budgets',
+            actionLabelAr: 'الموازنات',
+            actionLabelEn: 'Budgets',
+          ),
+        );
+      }
+
+      // 1b. Sector benchmark comparison — calibrated against the bundled
+      // industry-margin reference table (see kSectorBenchmarks above).
+      final benchmarkDiff = margin - benchmark.netMarginPct;
+      if (benchmarkDiff >= 3) {
+        score += 4;
+        insights.add(
+          SmartInsight(
+            titleAr: 'أداء أعلى من متوسط قطاع ${benchmark.nameAr}',
+            titleEn: 'Outperforming the ${benchmark.nameEn} Sector Average',
+            detailAr:
+                'هامش ربحك ${margin.toStringAsFixed(1)}% مقابل متوسط القطاع '
+                '${benchmark.netMarginPct.toStringAsFixed(1)}% (بيانات مرجعية مُضمّنة).',
+            detailEn:
+                'Your margin of ${margin.toStringAsFixed(1)}% is above the '
+                '${benchmark.netMarginPct.toStringAsFixed(1)}% sector average (bundled reference data).',
+            severity: 'good',
+          ),
+        );
+      } else if (benchmarkDiff <= -3) {
+        score -= 4;
+        insights.add(
+          SmartInsight(
+            titleAr: 'أداء أقل من متوسط قطاع ${benchmark.nameAr}',
+            titleEn: 'Below the ${benchmark.nameEn} Sector Average',
+            detailAr:
+                'هامش ربحك ${margin.toStringAsFixed(1)}% أقل من متوسط القطاع '
+                '${benchmark.netMarginPct.toStringAsFixed(1)}%؛ راجع التسعير أو هيكل التكاليف.',
+            detailEn:
+                'Your margin of ${margin.toStringAsFixed(1)}% trails the '
+                '${benchmark.netMarginPct.toStringAsFixed(1)}% sector average; review pricing or costs.',
             severity: 'warn',
             actionRoute: '/books/budgets',
             actionLabelAr: 'الموازنات',
@@ -1073,6 +1186,8 @@ class BayanSmartAiEngine {
       netProfit: net,
       monthlyBurn: monthlyBurn,
       runwayMonths: runwayMonths,
+      benchmark: benchmark,
+      marginPct: marginPct,
     );
   }
 
@@ -1207,6 +1322,20 @@ class BayanSmartAiEngine {
       return isAr
           ? 'درجة الصحة المالية الحالية ${report.score}/100. لرفعها فوراً:\n$tips'
           : 'Current Health Score is ${report.score}/100. Priority actions:\n$tips';
+    }
+    if (q.contains('مقارن') ||
+        q.contains('قطاع') ||
+        q.contains('benchmark') ||
+        q.contains('industry') ||
+        q.contains('sector')) {
+      final b = report.benchmark;
+      return isAr
+          ? 'مقارنة بقطاع ${b.nameAr}: هامش ربحك ${report.marginPct.toStringAsFixed(1)}% '
+              'مقابل متوسط القطاع ${b.netMarginPct.toStringAsFixed(1)}% '
+              '(بيانات مرجعية مُضمّنة محلياً من قاعدة بيانات علنية).'
+          : 'Benchmarking vs ${b.nameEn}: your margin is ${report.marginPct.toStringAsFixed(1)}% '
+              'against a sector average of ${b.netMarginPct.toStringAsFixed(1)}% '
+              '(reference data bundled on-device from a public dataset).';
     }
     if (q.contains('سيول') ||
         q.contains('نقد') ||

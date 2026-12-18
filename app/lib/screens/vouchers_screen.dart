@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/app_providers.dart';
 import '../services/export_service.dart';
+import '../theme/bayan_theme.dart';
 import 'parties_screen.dart';
 
 class VouchersScreen extends ConsumerStatefulWidget {
@@ -92,6 +93,7 @@ class _VouchersScreenState extends ConsumerState<VouchersScreen> {
     final settings = ref.watch(settingsProvider);
     final isAr = settings.isAr;
     final theme = Theme.of(context);
+    final sem = BayanSemanticColors.of(context);
 
     final filtered = vouchers.where((v) {
       if (_filterKind == 'all') return true;
@@ -165,12 +167,12 @@ class _VouchersScreenState extends ConsumerState<VouchersScreen> {
                     segments: [
                       ButtonSegment(
                         value: 'receipt',
-                        icon: const Icon(Icons.south_west_rounded),
+                        icon: const Icon(Icons.south_west_outlined),
                         label: Text(isAr ? 'سند قبض (من عميل)' : 'Receipt Voucher'),
                       ),
                       ButtonSegment(
                         value: 'payment',
-                        icon: const Icon(Icons.north_east_rounded),
+                        icon: const Icon(Icons.north_east_outlined),
                         label: Text(isAr ? 'سند صرف (لمورد)' : 'Payment Voucher'),
                       ),
                     ],
@@ -213,7 +215,7 @@ class _VouchersScreenState extends ConsumerState<VouchersScreen> {
                       const SizedBox(width: 6),
                       IconButton.filledTonal(
                         tooltip: isAr ? 'طرف جديد' : 'New Party',
-                        icon: const Icon(Icons.person_add_alt_1),
+                        icon: const Icon(Icons.person_add_alt_1_outlined),
                         onPressed: () async {
                           final created = await showPartyFormDialog(
                             context,
@@ -332,10 +334,10 @@ class _VouchersScreenState extends ConsumerState<VouchersScreen> {
               return Card(
                 child: ListTile(
                   leading: CircleAvatar(
-                    backgroundColor: (isPay ? Colors.orange : Colors.green).withOpacity(0.16),
+                    backgroundColor: (isPay ? sem.warning : sem.success).withOpacity(0.16),
                     child: Icon(
-                      isPay ? Icons.north_east_rounded : Icons.south_west_rounded,
-                      color: isPay ? Colors.orange : Colors.green,
+                      isPay ? Icons.north_east_outlined : Icons.south_west_outlined,
+                      color: isPay ? sem.warning : sem.success,
                     ),
                   ),
                   title: Text(
@@ -353,7 +355,7 @@ class _VouchersScreenState extends ConsumerState<VouchersScreen> {
                         settings.fmtNum(money(amt, cur: settings.cur)),
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
-                          color: isPay ? Colors.orange : Colors.green,
+                          color: isPay ? sem.warning : sem.success,
                         ),
                       ),
                       IconButton(

@@ -11,6 +11,7 @@ import '../services/export_service.dart';
 import '../services/notice_ocr_service.dart';
 import '../widgets/alerts_center_sheet.dart';
 import '../widgets/bayan_ui.dart';
+import '../theme/bayan_theme.dart';
 import 'command_palette_and_help.dart';
 import 'parties_screen.dart';
 
@@ -32,14 +33,14 @@ class BusinessHubScreen extends ConsumerWidget {
     final items = [
       (
         '/business/ai',
-        Icons.auto_awesome,
+        Icons.auto_awesome_outlined,
         isAr ? 'بيان الذكي (AI)' : 'Bayan Smart AI',
         isAr ? 'صحة مالية، توقعات، كشف شذوذ ومساعد ذكي' : 'Health score, forecasts, anomalies & AI chat',
         cs.tertiary,
       ),
       (
         '/business/dashboard',
-        Icons.insights_rounded,
+        Icons.insights_outlined,
         isAr ? 'لوحة المؤشرات' : 'Executive Dashboard',
         isAr ? 'مخططات السيولة والإيرادات والعملاء' : 'Cash, revenue & top customers charts',
         cs.primary,
@@ -60,7 +61,7 @@ class BusinessHubScreen extends ConsumerWidget {
       ),
       (
         '/business/invoice',
-        Icons.receipt_long,
+        Icons.receipt_long_outlined,
         isAr ? 'الفواتير' : 'Invoices',
         isAr ? 'فواتير متعددة البنود مع ضريبة وPDF' : 'Multi-line invoices with VAT & PDF',
         cs.primary,
@@ -116,14 +117,14 @@ class BusinessHubScreen extends ConsumerWidget {
       ),
       (
         '/business/fx',
-        Icons.currency_exchange,
+        Icons.currency_exchange_outlined,
         isAr ? 'أسعار الصرف' : 'FX Rates',
         isAr ? 'عدّل الأسعار وحوّل العملات' : 'Edit rates & convert',
         cs.primary,
       ),
       (
         '/exports-hub',
-        Icons.import_export,
+        Icons.import_export_outlined,
         isAr ? 'التصدير والاستيراد' : 'Exports & Import',
         isAr ? 'CSV وExcel وZIP ونسخ احتياطي' : 'CSV, Excel, ZIP & backups',
         cs.secondary,
@@ -166,12 +167,12 @@ class BusinessHubScreen extends ConsumerWidget {
           }),
           IconButton(
             tooltip: isAr ? 'مركز المعالجة الذكية (محلي 100%)' : 'Smart Processing Hub',
-            icon: const Icon(Icons.auto_awesome),
+            icon: const Icon(Icons.auto_awesome_outlined),
             onPressed: () => context.go('/business/ai'),
           ),
           IconButton(
             tooltip: isAr ? 'الأوامر والبحث (Ctrl+K)' : 'Command Palette (Ctrl+K)',
-            icon: const Icon(Icons.search),
+            icon: const Icon(Icons.search_outlined),
             onPressed: () => showCommandPalette(context, ref),
           ),
           IconButton(
@@ -184,7 +185,7 @@ class BusinessHubScreen extends ConsumerWidget {
       floatingActionButton: FloatingActionButton.extended(
         heroTag: null,
         onPressed: () => context.go('/business/invoice'),
-        icon: const Icon(Icons.add_rounded),
+        icon: const Icon(Icons.add_outlined),
         label: Text(isAr ? 'فاتورة جديدة' : 'New invoice'),
       ),
       body: Center(
@@ -195,7 +196,7 @@ class BusinessHubScreen extends ConsumerWidget {
             children: [
               FadeSlideIn(
                 child: HeroCard(
-                  icon: Icons.storefront_rounded,
+                  icon: Icons.storefront_outlined,
                   title: isAr ? 'مركز أعمالك' : 'Your business hub',
                   subtitle: isAr
                       ? 'فواتير وذمم وإشعارات بنكية في مكان واحد'
@@ -231,12 +232,12 @@ class BusinessHubScreen extends ConsumerWidget {
                       onPressed: () => context.go('/business/pos'),
                     ),
                     ActionChip(
-                      avatar: const Icon(Icons.auto_awesome, size: 16),
+                      avatar: const Icon(Icons.auto_awesome_outlined, size: 16),
                       label: Text(isAr ? 'بيان الذكي AI' : 'Smart AI'),
                       onPressed: () => context.go('/business/ai'),
                     ),
                     ActionChip(
-                      avatar: const Icon(Icons.insights_rounded, size: 16),
+                      avatar: const Icon(Icons.insights_outlined, size: 16),
                       label: Text(isAr ? 'لوحة المؤشرات' : 'Dashboard'),
                       onPressed: () => context.go('/business/dashboard'),
                     ),
@@ -519,7 +520,7 @@ class _InvoiceScreenState extends ConsumerState<InvoiceScreen> {
               const SizedBox(width: 6),
               IconButton.filledTonal(
                 tooltip: isAr ? 'إضافة طرف جديد' : 'New Party',
-                icon: const Icon(Icons.person_add_alt_1),
+                icon: const Icon(Icons.person_add_alt_1_outlined),
                 onPressed: () async {
                   final created = await showPartyFormDialog(
                     context,
@@ -619,7 +620,7 @@ class _InvoiceScreenState extends ConsumerState<InvoiceScreen> {
                         ),
                         if (_lines.length > 1)
                           IconButton(
-                            icon: const Icon(Icons.close),
+                            icon: const Icon(Icons.close_outlined),
                             onPressed: () {
                               setState(() {
                                 final removed = _lines.removeAt(i);
@@ -638,7 +639,7 @@ class _InvoiceScreenState extends ConsumerState<InvoiceScreen> {
             onPressed: () => setState(
               () => _lines.add(_InvoiceLineCtrls(n: 'Item ${_lines.length + 1}')),
             ),
-            icon: const Icon(Icons.add),
+            icon: const Icon(Icons.add_outlined),
             label: Text(isAr ? 'إضافة بند' : 'Add Line'),
           ),
           const SizedBox(height: 10),
@@ -694,7 +695,7 @@ class _InvoiceScreenState extends ConsumerState<InvoiceScreen> {
               Expanded(
                 child: FilledButton.icon(
                   onPressed: () => saveDoc(autoPost: true),
-                  icon: const Icon(Icons.post_add, size: 18),
+                  icon: const Icon(Icons.post_add_outlined, size: 18),
                   label: Text(isAr ? 'اعتماد وترحيل تلقائي' : 'Issue & Auto-Post GL'),
                 ),
               ),
@@ -854,7 +855,7 @@ class _DebtsScreenState extends ConsumerState<DebtsScreen> {
               const SizedBox(width: 6),
               IconButton.filledTonal(
                 tooltip: isAr ? 'إضافة طرف جديد' : 'New Party',
-                icon: const Icon(Icons.person_add_alt_1),
+                icon: const Icon(Icons.person_add_alt_1_outlined),
                 onPressed: () async {
                   final created = await showPartyFormDialog(context, ref, isAr);
                   if (created != null && mounted) {
@@ -969,7 +970,7 @@ class _DebtsScreenState extends ConsumerState<DebtsScreen> {
                       );
                     }
                   },
-                  icon: const Icon(Icons.post_add, size: 18),
+                  icon: const Icon(Icons.post_add_outlined, size: 18),
                   label: Text(isAr ? 'إضافة وترحيل' : 'Add & Post'),
                 ),
               ),
@@ -1320,14 +1321,16 @@ class _BankNoticesScreenState extends ConsumerState<BankNoticesScreen> {
             (n) => Card(
               child: ListTile(
                 leading: Icon(
-                  n['direction'] == 'in' ? Icons.arrow_downward : Icons.arrow_upward,
-                  color: n['direction'] == 'in' ? Colors.green : Colors.redAccent,
+                  n['direction'] == 'in' ? Icons.arrow_downward_outlined : Icons.arrow_upward_outlined,
+                  color: n['direction'] == 'in'
+                      ? BayanSemanticColors.of(context).success
+                      : BayanSemanticColors.of(context).danger,
                 ),
                 title: Text('${n['platform']} · ${numf((n['amount'] as num).toDouble())}'),
                 subtitle: Text('${n['acct_code']} ${n['acct_name']} · ${n['date']}'),
                 trailing: IconButton(
                   tooltip: isAr ? 'ترحيل لقيد يومية' : 'Post to Journal',
-                  icon: const Icon(Icons.post_add),
+                  icon: const Icon(Icons.post_add_outlined),
                   onPressed: () => _postToJournal(n, isAr),
                 ),
               ),

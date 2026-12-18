@@ -98,6 +98,72 @@ const List<BayanThemePreset> bayansThemes = [
   ),
 ];
 
+/// Semantic status colors (success / warning / danger / info) that adapt to
+/// the active theme preset's brightness instead of hardcoding raw
+/// [Colors.green] / [Colors.red] / [Colors.orange] everywhere. Fetch with
+/// `BayanSemanticColors.of(context)` from any widget.
+class BayanSemanticColors extends ThemeExtension<BayanSemanticColors> {
+  final Color success;
+  final Color warning;
+  final Color danger;
+  final Color info;
+
+  const BayanSemanticColors({
+    required this.success,
+    required this.warning,
+    required this.danger,
+    required this.info,
+  });
+
+  static const _dark = BayanSemanticColors(
+    success: Color(0xFF34D399),
+    warning: Color(0xFFFBBF24),
+    danger: Color(0xFFF87171),
+    info: Color(0xFF60A5FA),
+  );
+
+  static const _light = BayanSemanticColors(
+    success: Color(0xFF059669),
+    warning: Color(0xFFD97706),
+    danger: Color(0xFFDC2626),
+    info: Color(0xFF2563EB),
+  );
+
+  static BayanSemanticColors of(BuildContext context) =>
+      Theme.of(context).extension<BayanSemanticColors>() ?? _dark;
+
+  /// Fallback palette for the rare case where a [Color] is needed before a
+  /// [BuildContext] is available (e.g. building plain data in a provider).
+  /// Prefer [of] whenever a context is in scope.
+  static const BayanSemanticColors fallback = _dark;
+
+  @override
+  BayanSemanticColors copyWith({
+    Color? success,
+    Color? warning,
+    Color? danger,
+    Color? info,
+  }) {
+    return BayanSemanticColors(
+      success: success ?? this.success,
+      warning: warning ?? this.warning,
+      danger: danger ?? this.danger,
+      info: info ?? this.info,
+    );
+  }
+
+  @override
+  BayanSemanticColors lerp(ThemeExtension<BayanSemanticColors>? other, double t) {
+    if (other is! BayanSemanticColors) return this;
+    return BayanSemanticColors(
+      success: Color.lerp(success, other.success, t) ?? success,
+      warning: Color.lerp(warning, other.warning, t) ?? warning,
+      danger: Color.lerp(danger, other.danger, t) ?? danger,
+      info: Color.lerp(info, other.info, t) ?? info,
+    );
+  }
+}
+
 class BayanTheme {
   static BayanThemePreset presetById(String id) {
     return bayansThemes.firstWhere(
@@ -268,6 +334,9 @@ class BayanTheme {
           fontWeight: FontWeight.w800,
         ),
       ),
+      extensions: [
+        isDark ? BayanSemanticColors._dark : BayanSemanticColors._light,
+      ],
     );
   }
 

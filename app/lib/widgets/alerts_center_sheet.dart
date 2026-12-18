@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../providers/app_providers.dart';
+import '../theme/bayan_theme.dart';
 
 class BayanAlertItem {
   final IconData icon;
@@ -21,7 +22,15 @@ class BayanAlertItem {
   });
 }
 
-List<BayanAlertItem> collectActiveAlerts(WidgetRef ref, {required bool isAr}) {
+/// Collects every currently-active alert across the app (low stock, due
+/// recurring entries, outstanding receivables, budget overruns).
+///
+/// [context] is optional because some callers only need `.length` for a
+/// badge count and don't render the items (so the exact color is moot); pass
+/// it whenever the result is actually displayed, so colors stay theme-aware
+/// instead of hardcoded.
+List<BayanAlertItem> collectActiveAlerts(WidgetRef ref, {required bool isAr, BuildContext? context}) {
+  final sem = context != null ? BayanSemanticColors.of(context) : BayanSemanticColors.fallback;
   final alerts = <BayanAlertItem>[];
   final today = DateTime.now().toIso8601String().substring(0, 10);
 
@@ -31,8 +40,8 @@ List<BayanAlertItem> collectActiveAlerts(WidgetRef ref, {required bool isAr}) {
   if (lowStock.isNotEmpty) {
     alerts.add(
       BayanAlertItem(
-        icon: Icons.warning_amber_rounded,
-        color: Colors.amber,
+        icon: Icons.warning_amber_outlined,
+        color: sem.warning,
         title: isAr
             ? 'نواقص المخزون (${lowStock.length})'
             : 'Low Stock Items (${lowStock.length})',
@@ -50,8 +59,8 @@ List<BayanAlertItem> collectActiveAlerts(WidgetRef ref, {required bool isAr}) {
   if (dueRec.isNotEmpty) {
     alerts.add(
       BayanAlertItem(
-        icon: Icons.repeat_rounded,
-        color: Colors.blue,
+        icon: Icons.repeat_outlined,
+        color: sem.info,
         title: isAr
             ? 'قيود دورية مستحقة التشغيل (${dueRec.length})'
             : 'Due Recurring Entries (${dueRec.length})',
@@ -68,7 +77,7 @@ List<BayanAlertItem> collectActiveAlerts(WidgetRef ref, {required bool isAr}) {
     alerts.add(
       BayanAlertItem(
         icon: Icons.groups_outlined,
-        color: Colors.teal,
+        color: sem.success,
         title: isAr ? 'ذمم مدينة مستحقة للتحصيل' : 'Outstanding Receivables',
         subtitle: isAr
             ? 'إجمالي المستحق لك: ${sum.receivable.toStringAsFixed(2)}'
@@ -104,7 +113,7 @@ List<BayanAlertItem> collectActiveAlerts(WidgetRef ref, {required bool isAr}) {
       alerts.add(
         BayanAlertItem(
           icon: Icons.track_changes_outlined,
-          color: Colors.redAccent,
+          color: sem.danger,
           title: isAr
               ? 'تجاوز في الموازنات ($overCount)'
               : 'Budget Overruns ($overCount)',
@@ -119,7 +128,7 @@ List<BayanAlertItem> collectActiveAlerts(WidgetRef ref, {required bool isAr}) {
 }
 
 void showAlertsCenterSheet(BuildContext context, WidgetRef ref, {required bool isAr}) {
-  final alerts = collectActiveAlerts(ref, isAr: isAr);
+  final alerts = collectActiveAlerts(ref, isAr: isAr, context: context);
   showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
@@ -159,7 +168,7 @@ void showAlertsCenterSheet(BuildContext context, WidgetRef ref, {required bool i
                     ),
                     title: Text(a.title, style: const TextStyle(fontWeight: FontWeight.w700)),
                     subtitle: Text(a.subtitle, maxLines: 2, overflow: TextOverflow.ellipsis),
-                    trailing: const Icon(Icons.chevron_right),
+                    trailing: const Icon(Icons.chevron_right_outlined),
                     onTap: () {
                       Navigator.pop(ctx);
                       context.go(a.route);

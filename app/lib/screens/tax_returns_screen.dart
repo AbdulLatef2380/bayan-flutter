@@ -172,7 +172,7 @@ class _TaxReturnsScreenState extends ConsumerState<TaxReturnsScreen> {
                           ),
                         );
                       },
-                      icon: const Icon(Icons.task_alt),
+                      icon: const Icon(Icons.task_alt_outlined),
                       label: Text(isAr ? 'اعتماد الإقرار وترحيل التسوية' : 'File Return & Post Settlement'),
                     ),
                   ],

@@ -142,7 +142,7 @@ class _PayrollScreenState extends ConsumerState<PayrollScreen> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showEmployeeDialog(),
-        icon: const Icon(Icons.person_add_alt_1),
+        icon: const Icon(Icons.person_add_alt_1_outlined),
         label: Text(isAr ? 'موظف جديد' : 'New Employee'),
       ),
       body: ListView(

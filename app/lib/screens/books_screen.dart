@@ -10,6 +10,7 @@ import '../services/export_service.dart';
 import '../widgets/alerts_center_sheet.dart';
 import '../widgets/bayan_ui.dart';
 import '../widgets/rows_result_view.dart';
+import '../theme/bayan_theme.dart';
 import 'command_palette_and_help.dart';
 
 class BooksHubScreen extends ConsumerWidget {
@@ -26,39 +27,40 @@ class BooksHubScreen extends ConsumerWidget {
     final companiesState = ref.watch(companiesProvider);
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
+    final sem = BayanSemanticColors.of(context);
 
     final items = [
       (
         '/books/journal-entry',
-        Icons.post_add,
+        Icons.post_add_outlined,
         isAr ? 'قيد يومية' : 'Journal entry',
         isAr ? 'سجّل قيداً مزدوجاً متوازناً' : 'Post a balanced double entry',
         cs.primary,
       ),
       (
         '/books/journal',
-        Icons.menu_book,
+        Icons.menu_book_outlined,
         isAr ? 'دفتر اليومية' : 'Journal book',
         isAr ? 'استعرض وعدّل القيود المرحّلة' : 'Review and manage entries',
         cs.secondary,
       ),
       (
         '/books/ledger',
-        Icons.account_balance,
+        Icons.account_balance_outlined,
         isAr ? 'الأستاذ وميزان المراجعة' : 'Ledger & trial balance',
         isAr ? 'أرصدة وحركة كل حساب' : 'Balances and movements',
         cs.primary,
       ),
       (
         '/books/coa',
-        Icons.folder_open,
+        Icons.folder_open_outlined,
         isAr ? 'دليل الحسابات' : 'Chart of accounts',
         isAr ? 'أضف الحسابات وأكوادها' : 'Manage accounts and codes',
         cs.secondary,
       ),
       (
         '/books/statements',
-        Icons.assessment,
+        Icons.assessment_outlined,
         isAr ? 'القوائم المالية' : 'Financial statements',
         isAr ? 'قائمة الدخل والمركز المالي' : 'Income statement & balance sheet',
         cs.primary,
@@ -109,7 +111,7 @@ class BooksHubScreen extends ConsumerWidget {
       ),
       (
         '/books/recurring',
-        Icons.repeat_rounded,
+        Icons.repeat_outlined,
         isAr ? 'القيود الدورية والمستحقات' : 'Recurring & Accruals',
         isAr ? 'قيود متكررة وتسويات المقدم والمستحق' : 'Auto-repeating & period accruals',
         cs.primary,
@@ -158,17 +160,17 @@ class BooksHubScreen extends ConsumerWidget {
           }),
           IconButton(
             tooltip: isAr ? 'مركز المعالجة الذكية (محلي 100%)' : 'Smart Processing Hub',
-            icon: const Icon(Icons.auto_awesome),
+            icon: const Icon(Icons.auto_awesome_outlined),
             onPressed: () => context.go('/business/ai'),
           ),
           IconButton(
             tooltip: isAr ? 'الأوامر والبحث (Ctrl+K)' : 'Command Palette (Ctrl+K)',
-            icon: const Icon(Icons.search),
+            icon: const Icon(Icons.search_outlined),
             onPressed: () => showCommandPalette(context, ref),
           ),
           IconButton(
             tooltip: isAr ? 'مركز التصدير' : 'Exports Hub',
-            icon: const Icon(Icons.import_export),
+            icon: const Icon(Icons.import_export_outlined),
             onPressed: () => context.push('/exports-hub'),
           ),
           IconButton(
@@ -181,7 +183,7 @@ class BooksHubScreen extends ConsumerWidget {
       floatingActionButton: FloatingActionButton.extended(
         heroTag: null,
         onPressed: () => context.go('/books/journal-entry'),
-        icon: const Icon(Icons.add_rounded),
+        icon: const Icon(Icons.add_outlined),
         label: Text(isAr ? 'قيد جديد' : 'New entry'),
       ),
       body: Center(
@@ -192,7 +194,7 @@ class BooksHubScreen extends ConsumerWidget {
             children: [
               FadeSlideIn(
                 child: HeroCard(
-                  icon: Icons.auto_stories_rounded,
+                  icon: Icons.auto_stories_outlined,
                   title: isAr ? 'دفاترك المحاسبية' : 'Your accounting books',
                   subtitle: isAr
                       ? 'قيد مزدوج دقيق وتقارير جاهزة في ثوانٍ'
@@ -223,16 +225,16 @@ class BooksHubScreen extends ConsumerWidget {
                 Padding(
                   padding: const EdgeInsets.only(top: 10),
                   child: Card(
-                    color: Colors.amber.withValues(alpha: 0.14),
+                    color: sem.warning.withValues(alpha: 0.14),
                     child: ListTile(
-                      leading: const Icon(Icons.warning_amber_rounded, color: Colors.amber),
+                      leading: Icon(Icons.warning_amber_outlined, color: sem.warning),
                       title: Text(
                         isAr
                             ? 'تنبيه مخزون: $lowStockCount صنف عند أو تحت الحد الأدنى'
                             : 'Stock Alert: $lowStockCount item(s) at or below minimum',
                         style: const TextStyle(fontWeight: FontWeight.w700),
                       ),
-                      trailing: const Icon(Icons.chevron_right),
+                      trailing: const Icon(Icons.chevron_right_outlined),
                       onTap: () => context.go('/books/stock'),
                     ),
                   ),
@@ -384,7 +386,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                       alignment: AlignmentDirectional.centerStart,
                       child: ActionChip(
                         avatar: Icon(
-                          draft.learnedFromHistory ? Icons.psychology : Icons.auto_awesome,
+                          draft.learnedFromHistory ? Icons.psychology_outlined : Icons.auto_awesome_outlined,
                           size: 16,
                         ),
                         label: Text(
@@ -425,7 +427,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                   child: Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: ActionChip(
-                      avatar: const Icon(Icons.auto_awesome, size: 16),
+                      avatar: const Icon(Icons.auto_awesome_outlined, size: 16),
                       label: Text(
                         isAr
                             ? 'اقتراح ذكي: ${suggestion.code} ${suggestion.name} (${(suggestion.confidence * 100).round()}%)'
@@ -520,9 +522,10 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                 final diff = (totalDr - totalCr).abs();
                 final balanced = diff < 0.005 && totalDr > 0;
                 final cs = Theme.of(context).colorScheme;
+                final sem = BayanSemanticColors.of(context);
                 return Card(
                   color: balanced
-                      ? Colors.green.withOpacity(0.10)
+                      ? sem.success.withOpacity(0.10)
                       : (diff > 0.005 ? cs.errorContainer.withOpacity(0.35) : cs.surfaceContainerHighest),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -531,7 +534,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                         Icon(
                           balanced ? Icons.check_circle_outline : Icons.balance_outlined,
                           size: 18,
-                          color: balanced ? Colors.green : cs.onSurfaceVariant,
+                          color: balanced ? sem.success : cs.onSurfaceVariant,
                         ),
                         const SizedBox(width: 8),
                         Expanded(
@@ -569,7 +572,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                     : () => setState(
                           () => _lines.add((sorted.first.code, TextEditingController(), TextEditingController())),
                         ),
-                icon: const Icon(Icons.add),
+                icon: const Icon(Icons.add_outlined),
                 label: Text(isAr ? 'إضافة سطر' : 'Add line'),
               ),
               if (_error.isNotEmpty)
@@ -638,7 +641,7 @@ class _JournalEntryScreenState extends ConsumerState<JournalEntryScreen> {
                   decoration: InputDecoration(
                     labelText: isAr ? 'ربط مرفق / صورة إيصال بالقيد (اختياري)' : 'Attach Receipt / Document (Optional)',
                     isDense: true,
-                    prefixIcon: const Icon(Icons.attach_file, size: 18),
+                    prefixIcon: const Icon(Icons.attach_file_outlined, size: 18),
                   ),
                   items: [
                     DropdownMenuItem<int?>(value: null, child: Text(isAr ? 'بدون مرفق' : 'No attachment')),
@@ -765,7 +768,7 @@ class _JournalBookScreenState extends ConsumerState<JournalBookScreen> {
             },
           ),
           IconButton(
-            icon: const Icon(Icons.share),
+            icon: const Icon(Icons.share_outlined),
             onPressed: () {
               final books = booksAsync.valueOrNull;
               if (books == null || books.entries.isEmpty) return;
@@ -798,7 +801,7 @@ class _JournalBookScreenState extends ConsumerState<JournalBookScreen> {
                 padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
                 child: TextField(
                   decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.search),
+                    prefixIcon: const Icon(Icons.search_outlined),
                     hintText: isAr ? 'بحث في القيود أو الحسابات...' : 'Search entries or accounts...',
                     isDense: true,
                   ),
@@ -840,7 +843,7 @@ class _JournalBookScreenState extends ConsumerState<JournalBookScreen> {
                         ),
                         trailing: IconButton(
                           tooltip: isAr ? 'عكس القيد (بدلاً من الحذف)' : 'Reverse Entry',
-                          icon: const Icon(Icons.undo_rounded),
+                          icon: const Icon(Icons.undo_outlined),
                           onPressed: () async {
                             final err = await ref.read(booksProvider.notifier).reverseEntry(e.id);
                             if (context.mounted) {
@@ -1017,7 +1020,7 @@ class _ChartOfAccountsScreenState extends ConsumerState<ChartOfAccountsScreen> {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _showAddAccountDialog(context, ref, isAr),
-        child: const Icon(Icons.add),
+        child: const Icon(Icons.add_outlined),
       ),
       body: booksAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
@@ -1036,7 +1039,7 @@ class _ChartOfAccountsScreenState extends ConsumerState<ChartOfAccountsScreen> {
                 padding: const EdgeInsets.fromLTRB(12, 8, 12, 4),
                 child: TextField(
                   decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.search),
+                    prefixIcon: const Icon(Icons.search_outlined),
                     hintText: isAr ? 'بحث بالرمز أو اسم الحساب...' : 'Search by code or name...',
                     isDense: true,
                   ),

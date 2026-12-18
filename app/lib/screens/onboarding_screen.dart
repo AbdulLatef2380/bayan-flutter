@@ -45,7 +45,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
     final slides = <(IconData, String, String, List<String>)>[
       (
-        Icons.calculate_rounded,
+        Icons.calculate_outlined,
         isAr ? 'حاسبة علمية وبرمجية دقيقة' : 'Scientific & Programmer Engine',
         isAr
             ? 'مفسّر تعابير آمن بدون eval، دعم 64-بت للمبرمجين، 12 فئة لتحويل الوحدات، وشريط مراجعة تفاعلي.'
@@ -55,7 +55,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             : ['Scientific', 'Programmer', 'Unit converter', 'Review tape'],
       ),
       (
-        Icons.menu_book_rounded,
+        Icons.menu_book_outlined,
         isAr ? 'دفاتر محاسبية متكاملة' : 'Complete Accounting Books',
         isAr
             ? 'قيود يومية بقوالب جاهزة، أستاذ عام، ميزان مراجعة، قوائم مالية، وتقييم مخزون مع تصدير PDF وCSV.'
@@ -65,7 +65,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             : ['Double entry', 'Trial balance', 'Statements', 'Inventory'],
       ),
       (
-        Icons.sms_rounded,
+        Icons.sms_outlined,
         isAr ? 'محلل إشعارات البنوك وترحيل البيانات' : 'Bank Notices & Legacy Import',
         isAr
             ? 'تحليل إشعارات بنكك وكاشي وفوري تلقائياً، واستيراد ملف bayan_pro.json بضغطة واحدة.'
@@ -75,7 +75,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             : ['Bankak', 'Cashi', 'Fawry', 'JSON import'],
       ),
       (
-        Icons.verified_user_rounded,
+        Icons.verified_user_outlined,
         isAr ? 'خصوصية تامة وسرعة فائقة' : 'Fully Private & Blazing Fast',
         isAr
             ? 'بياناتك محفوظة على جهازك فقط داخل SQLite، مع قفل برمز PIN، ولوحة أوامر سريعة Ctrl+K للوصول لأي شاشة فوراً.'
@@ -118,7 +118,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         const Spacer(),
                         TextButton.icon(
                           onPressed: () => ref.read(settingsProvider.notifier).toggleLang(),
-                          icon: const Icon(Icons.translate_rounded, size: 18),
+                          icon: const Icon(Icons.translate_outlined, size: 18),
                           label: Text(isAr ? 'English' : 'العربية'),
                         ),
                       ],
@@ -266,7 +266,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         if (_page > 0) ...[
                           IconButton.outlined(
                             tooltip: isAr ? 'السابق' : 'Back',
-                            icon: const Icon(Icons.arrow_back_rounded),
+                            icon: const Icon(Icons.arrow_back_outlined),
                             onPressed: () => _goTo(_page - 1),
                           ),
                           const SizedBox(width: 10),
@@ -275,7 +275,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           child: FilledButton.icon(
                             onPressed: last ? _finish : () => _goTo(_page + 1),
                             icon: Icon(
-                              last ? Icons.rocket_launch_rounded : Icons.arrow_forward_rounded,
+                              last ? Icons.rocket_launch_outlined : Icons.arrow_forward_outlined,
                             ),
                             label: Text(
                               last

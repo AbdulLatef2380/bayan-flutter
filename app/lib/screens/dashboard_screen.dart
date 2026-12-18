@@ -6,9 +6,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/app_providers.dart';
 import '../widgets/bayan_charts.dart';
+import '../widgets/bayan_ui.dart';
+import '../theme/bayan_theme.dart';
+
+/// Explanatory copy for each KPI tile, shown as a [Tooltip] on long-press/hover
+/// so the numbers are self-explanatory instead of bare figures.
+class _KpiExplainer {
+  const _KpiExplainer(this.ar, this.en);
+  final String ar;
+  final String en;
+}
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
+
+  static const String _titleAr = 'لوحة المؤشرات المالية';
+  static const String _titleEn = 'Executive Dashboard';
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -17,42 +30,39 @@ class DashboardScreen extends ConsumerWidget {
     final settings = ref.watch(settingsProvider);
     final isAr = settings.isAr;
     final theme = Theme.of(context);
+    final sem = BayanSemanticColors.of(context);
 
     if (books == null) {
       return Scaffold(
-        appBar: AppBar(title: Text(isAr ? 'لوحة المؤشرات المالية' : 'Financial Dashboard')),
+        appBar: AppBar(title: Text(isAr ? _titleAr : _titleEn)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
 
     final m = buildDashboardMetrics(books: books, invoices: invoices);
 
-    Widget kpiCard(String title, double value, Color color, IconData icon) => Card(
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Icon(icon, size: 18, color: color),
-                    const SizedBox(width: 6),
-                    Expanded(child: Text(title, style: theme.textTheme.labelMedium, overflow: TextOverflow.ellipsis)),
-                  ],
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  settings.fmtNum(money(value, cur: settings.cur)),
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: color),
-                ),
-              ],
-            ),
-          ),
-        );
+    Widget kpiTile(
+      String title,
+      double value,
+      Color color,
+      IconData icon,
+      _KpiExplainer explain,
+    ) {
+      return Tooltip(
+        message: isAr ? explain.ar : explain.en,
+        triggerMode: TooltipTriggerMode.longPress,
+        child: KpiCard(
+          label: title,
+          value: settings.fmtNum(money(value, cur: settings.cur)),
+          icon: icon,
+          color: color,
+        ),
+      );
+    }
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(isAr ? 'لوحة المؤشرات المالية' : 'Executive Dashboard'),
+        title: Text(isAr ? _titleAr : _titleEn),
       ),
       body: RefreshIndicator(
         onRefresh: () async => ref.invalidate(booksProvider),
@@ -63,15 +73,50 @@ class DashboardScreen extends ConsumerWidget {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             crossAxisCount: MediaQuery.sizeOf(context).width >= 700 ? 4 : 2,
-            childAspectRatio: 1.8,
+            childAspectRatio: 1.5,
             mainAxisSpacing: 8,
             crossAxisSpacing: 8,
             children: [
-              kpiCard(isAr ? 'السيولة النقدية' : 'Cash & Bank', m.cashBalance, Colors.green, Icons.account_balance_wallet),
-              kpiCard(isAr ? 'الإيرادات' : 'Revenue', m.totalRevenue, theme.colorScheme.primary, Icons.trending_up),
-              kpiCard(isAr ? 'المصروفات' : 'Expenses', m.totalExpenses, Colors.orange, Icons.trending_down),
-              kpiCard(isAr ? 'صافي الربح' : 'Net Profit', m.netProfit,
-                  m.netProfit >= 0 ? Colors.teal : Colors.red, Icons.pie_chart_outline),
+              kpiTile(
+                isAr ? 'السيولة النقدية' : 'Cash & Bank',
+                m.cashBalance,
+                sem.success,
+                Icons.account_balance_wallet_outlined,
+                const _KpiExplainer(
+                  'إجمالي ما تملكه الآن في الصندوق والحسابات البنكية.',
+                  'Everything you currently hold in cash and bank accounts.',
+                ),
+              ),
+              kpiTile(
+                isAr ? 'الإيرادات' : 'Revenue',
+                m.totalRevenue,
+                theme.colorScheme.primary,
+                Icons.trending_up_outlined,
+                const _KpiExplainer(
+                  'إجمالي المبيعات والإيرادات المرحّلة في الدفاتر.',
+                  'Total sales & revenue posted to the books.',
+                ),
+              ),
+              kpiTile(
+                isAr ? 'المصروفات' : 'Expenses',
+                m.totalExpenses,
+                sem.warning,
+                Icons.trending_down_outlined,
+                const _KpiExplainer(
+                  'إجمالي المصروفات والتكاليف المرحّلة في الدفاتر.',
+                  'Total expenses & costs posted to the books.',
+                ),
+              ),
+              kpiTile(
+                isAr ? 'صافي الربح' : 'Net Profit',
+                m.netProfit,
+                m.netProfit >= 0 ? sem.success : sem.danger,
+                Icons.pie_chart_outline,
+                const _KpiExplainer(
+                  'الإيرادات ناقص المصروفات لنفس الفترة (الربح أو الخسارة).',
+                  'Revenue minus expenses for the same period (profit or loss).',
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 14),
@@ -81,9 +126,21 @@ class DashboardScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    isAr ? 'الإيرادات مقابل المصروفات (شهرياً)' : 'Monthly Revenue vs Expenses',
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          isAr ? 'الإيرادات مقابل المصروفات (شهرياً)' : 'Monthly Revenue vs Expenses',
+                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                        ),
+                      ),
+                      Tooltip(
+                        message: isAr
+                            ? 'يقارن إجمالي الإيرادات والمصروفات المرحّلة لكل شهر لإظهار اتجاه الأداء.'
+                            : 'Compares posted revenue vs expenses per month to surface the performance trend.',
+                        child: Icon(Icons.info_outlined, size: 18, color: theme.hintColor),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 12),
                   if (m.monthlySeries.isEmpty)
@@ -93,7 +150,7 @@ class DashboardScreen extends ConsumerWidget {
                         child: Text(isAr ? 'لا توجد بيانات شهرية بعد.' : 'No monthly data yet.'),
                       ),
                     )
-                  else
+                  else ...[
                     SizedBox(
                       height: 180,
                       child: CustomPaint(
@@ -101,11 +158,20 @@ class DashboardScreen extends ConsumerWidget {
                         painter: _RevExpChartPainter(
                           series: m.monthlySeries,
                           revColor: theme.colorScheme.primary,
-                          expColor: Colors.orange,
-                          labelColor: theme.textTheme.bodySmall?.color ?? Colors.grey,
+                          expColor: sem.warning,
+                          labelColor: theme.textTheme.bodySmall?.color ?? theme.hintColor,
                         ),
                       ),
                     ),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 16,
+                      children: [
+                        _ChartLegendItem(color: theme.colorScheme.primary, label: isAr ? 'الإيرادات' : 'Revenue'),
+                        _ChartLegendItem(color: sem.warning, label: isAr ? 'المصروفات' : 'Expenses'),
+                      ],
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -153,7 +219,7 @@ class DashboardScreen extends ConsumerWidget {
                         DonutSlice(
                           label: isAr ? 'المصروفات' : 'Expenses',
                           value: m.totalExpenses,
-                          color: Colors.orange,
+                          color: sem.warning,
                         ),
                       ],
                     ),
@@ -204,6 +270,30 @@ class DashboardScreen extends ConsumerWidget {
         ],
       ),
       ),
+    );
+  }
+}
+
+/// Small colored-dot + label pair used under a chart to explain which
+/// series each color represents.
+class _ChartLegendItem extends StatelessWidget {
+  const _ChartLegendItem({required this.color, required this.label});
+  final Color color;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 10,
+          height: 10,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: 6),
+        Text(label, style: Theme.of(context).textTheme.labelSmall),
+      ],
     );
   }
 }

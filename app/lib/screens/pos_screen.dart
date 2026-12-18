@@ -314,7 +314,7 @@ class _PosScreenState extends ConsumerState<PosScreen> {
                   child: TextField(
                     controller: _searchCtrl,
                     decoration: InputDecoration(
-                      prefixIcon: const Icon(Icons.qr_code_scanner),
+                      prefixIcon: const Icon(Icons.qr_code_scanner_outlined),
                       hintText: isAr ? 'امسح الباركود (SKU) أو ابحث عن صنف...' : 'Scan barcode (SKU) or search item...',
                       isDense: true,
                       suffixIcon: Row(
@@ -323,7 +323,7 @@ class _PosScreenState extends ConsumerState<PosScreen> {
                           if (_searchCtrl.text.isNotEmpty)
                             IconButton(
                               tooltip: isAr ? 'مسح' : 'Clear',
-                              icon: const Icon(Icons.clear, size: 18),
+                              icon: const Icon(Icons.clear_outlined, size: 18),
                               onPressed: () {
                                 _searchCtrl.clear();
                                 setState(() {});
@@ -530,7 +530,7 @@ class _PosScreenState extends ConsumerState<PosScreen> {
                     onPressed: _cartQty.isEmpty || _busy
                         ? null
                         : () => _checkout(items, customers, settings, printReceipt: false),
-                    icon: const Icon(Icons.check, size: 18),
+                    icon: const Icon(Icons.check_outlined, size: 18),
                     label: Text(isAr ? 'بيع' : 'Sell'),
                   ),
                   const SizedBox(width: 8),
@@ -714,7 +714,7 @@ class _PosBarcodeScannerSheetState extends State<_PosBarcodeScannerSheet>
                       color: colors.primary.withOpacity(0.14),
                       borderRadius: BorderRadius.circular(14),
                     ),
-                    child: Icon(Icons.qr_code_scanner, color: colors.primary),
+                    child: Icon(Icons.qr_code_scanner_outlined, color: colors.primary),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -736,7 +736,7 @@ class _PosBarcodeScannerSheetState extends State<_PosBarcodeScannerSheet>
                   ),
                   IconButton(
                     tooltip: isAr ? 'إغلاق' : 'Close',
-                    icon: const Icon(Icons.close),
+                    icon: const Icon(Icons.close_outlined),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ],
@@ -779,7 +779,7 @@ class _PosBarcodeScannerSheetState extends State<_PosBarcodeScannerSheet>
                               const SizedBox(height: 14),
                               OutlinedButton.icon(
                                 onPressed: _starting ? null : _startCamera,
-                                icon: const Icon(Icons.refresh),
+                                icon: const Icon(Icons.refresh_outlined),
                                 label: Text(isAr ? 'إعادة المحاولة' : 'Retry'),
                               ),
                             ],
@@ -855,7 +855,7 @@ class _PosBarcodeScannerSheetState extends State<_PosBarcodeScannerSheet>
                         await _controller.toggleTorch();
                         if (mounted) setState(() => _torchOn = !_torchOn);
                       },
-                      icon: Icon(_torchOn ? Icons.flash_on : Icons.flash_off),
+                      icon: Icon(_torchOn ? Icons.flash_on_outlined : Icons.flash_off_outlined),
                       label: Text(isAr ? 'الفلاش' : 'Torch'),
                     ),
                   ),
@@ -889,7 +889,7 @@ class _PosBarcodeScannerSheetState extends State<_PosBarcodeScannerSheet>
         children: [
           Row(
             children: [
-              const Icon(Icons.history, color: Colors.white70, size: 18),
+              const Icon(Icons.history_outlined, color: Colors.white70, size: 18),
               const SizedBox(width: 7),
               Expanded(
                 child: Text(
@@ -926,7 +926,7 @@ class _PosBarcodeScannerSheetState extends State<_PosBarcodeScannerSheet>
                     padding: const EdgeInsets.symmetric(vertical: 2),
                     child: Row(
                       children: [
-                        const Icon(Icons.qr_code_2, color: Colors.white60, size: 16),
+                        const Icon(Icons.qr_code_2_outlined, color: Colors.white60, size: 16),
                         const SizedBox(width: 7),
                         Expanded(
                           child: Text(

@@ -45,12 +45,12 @@ class ToolSpec {
 }
 
 const List<ToolSpec> allToolSpecs = [
-  ToolSpec('VAT', 'VAT Calculator', 'ضريبة القيمة المضافة', Icons.percent, [
+  ToolSpec('VAT', 'VAT Calculator', 'ضريبة القيمة المضافة', Icons.percent_outlined, [
     ToolFieldSpec('amount', 'Amount', 'المبلغ'),
     ToolFieldSpec('rate', 'VAT %', 'نسبة الضريبة %', defaultVal: '15'),
     ToolFieldSpec('mode', 'Mode', 'الوضع', type: 'ch', options: ['Add VAT', 'Remove VAT']),
   ]),
-  ToolSpec('EQ', 'Accounting Equation', 'المعادلة المحاسبية', Icons.balance, [
+  ToolSpec('EQ', 'Accounting Equation', 'المعادلة المحاسبية', Icons.balance_outlined, [
     ToolFieldSpec('a', 'Assets', 'الأصول'),
     ToolFieldSpec('l', 'Liabilities', 'الالتزامات'),
     ToolFieldSpec('e', 'Equity', 'حقوق الملكية'),
@@ -69,7 +69,7 @@ const List<ToolSpec> allToolSpecs = [
     ToolFieldSpec('ni', 'Net income', 'صافي الربح'),
     ToolFieldSpec('ta', 'Total assets', 'إجمالي الأصول'),
   ]),
-  ToolSpec('DEP', 'Depreciation', 'الإهلاك', Icons.trending_down, [
+  ToolSpec('DEP', 'Depreciation', 'الإهلاك', Icons.trending_down_outlined, [
     ToolFieldSpec('cost', 'Asset cost', 'تكلفة الأصل'),
     ToolFieldSpec('salv', 'Salvage value', 'القيمة التخريدية', defaultVal: '0'),
     ToolFieldSpec('life', 'Useful life (years)', 'العمر الإنتاجي (سنوات)', defaultVal: '5'),
@@ -77,14 +77,14 @@ const List<ToolSpec> allToolSpecs = [
     ToolFieldSpec('units', 'Units per year (optional)', 'وحدات كل سنة', type: 'txt'),
     ToolFieldSpec('total', 'Total capacity (optional)', 'إجمالي الطاقة'),
   ]),
-  ToolSpec('BEP', 'Break-Even Point', 'نقطة التعادل', Icons.show_chart, [
+  ToolSpec('BEP', 'Break-Even Point', 'نقطة التعادل', Icons.show_chart_outlined, [
     ToolFieldSpec('fixed', 'Fixed costs', 'التكاليف الثابتة'),
     ToolFieldSpec('price', 'Selling price / unit', 'سعر بيع الوحدة'),
     ToolFieldSpec('var', 'Variable cost / unit', 'التكلفة المتغيرة / وحدة'),
     ToolFieldSpec('target', 'Target profit (optional)', 'الربح المستهدف'),
     ToolFieldSpec('exp', 'Expected units (optional)', 'الوحدات المتوقعة'),
   ]),
-  ToolSpec('MARGIN', 'Margin & Markup', 'الهامش والربحية', Icons.attach_money, [
+  ToolSpec('MARGIN', 'Margin & Markup', 'الهامش والربحية', Icons.attach_money_outlined, [
     ToolFieldSpec('cost', 'Cost', 'التكلفة'),
     ToolFieldSpec('price', 'Selling price', 'سعر البيع'),
     ToolFieldSpec('target', 'Target margin % (optional)', 'الهامش المستهدف %'),
@@ -94,7 +94,7 @@ const List<ToolSpec> allToolSpecs = [
     ToolFieldSpec('d1', 'First discount %', 'الخصم الأول %'),
     ToolFieldSpec('d2', 'Second discount % (optional)', 'الخصم الثاني %'),
   ]),
-  ToolSpec('PCT', 'Percent Change', 'نسبة التغير', Icons.compare_arrows, [
+  ToolSpec('PCT', 'Percent Change', 'نسبة التغير', Icons.compare_arrows_outlined, [
     ToolFieldSpec('old', 'Old value', 'القيمة القديمة'),
     ToolFieldSpec('new', 'New value', 'القيمة الجديدة'),
   ]),
@@ -103,7 +103,7 @@ const List<ToolSpec> allToolSpecs = [
     ToolFieldSpec('rate', 'Annual rate %', 'المعدل السنوي %'),
     ToolFieldSpec('y', 'Years', 'السنوات'),
   ]),
-  ToolSpec('CI', 'Compound Interest', 'الفائدة المركبة', Icons.stacked_line_chart, [
+  ToolSpec('CI', 'Compound Interest', 'الفائدة المركبة', Icons.stacked_line_chart_outlined, [
     ToolFieldSpec('p', 'Principal', 'المبلغ الأساسي'),
     ToolFieldSpec('rate', 'Annual rate %', 'المعدل السنوي %'),
     ToolFieldSpec('y', 'Years', 'السنوات'),
@@ -115,7 +115,7 @@ const List<ToolSpec> allToolSpecs = [
     ToolFieldSpec('y', 'Years', 'السنوات'),
     ToolFieldSpec('sched', 'Schedule', 'الجدول', type: 'ch', options: ['Yearly', 'Monthly']),
   ]),
-  ToolSpec('TVM', 'Time Value of Money', 'القيمة الزمنية للنقود', Icons.schedule, [
+  ToolSpec('TVM', 'Time Value of Money', 'القيمة الزمنية للنقود', Icons.schedule_outlined, [
     ToolFieldSpec('a', 'Lump sum', 'المبلغ'),
     ToolFieldSpec('rate', 'Rate %', 'المعدل %'),
     ToolFieldSpec('n', 'Periods', 'الفترات'),
@@ -148,7 +148,7 @@ const List<ToolSpec> allToolSpecs = [
     ToolFieldSpec('oded', 'Other deductions', 'خصومات أخرى', defaultVal: '0'),
     ToolFieldSpec('yrs', 'Service years (optional)', 'سنوات الخدمة'),
   ]),
-  ToolSpec('AGING', 'Receivables Aging', 'أعمار الذمم', Icons.date_range, [
+  ToolSpec('AGING', 'Receivables Aging', 'أعمار الذمم', Icons.date_range_outlined, [
     ToolFieldSpec('b1', '0-30 days', '0-30 يوم', defaultVal: '0'),
     ToolFieldSpec('b2', '31-60 days', '31-60 يوم', defaultVal: '0'),
     ToolFieldSpec('b3', '61-90 days', '61-90 يوم', defaultVal: '0'),
@@ -158,7 +158,7 @@ const List<ToolSpec> allToolSpecs = [
     ToolFieldSpec('p3', '61-90 provision % (default 15)', 'نسبة مخصص 61-90 %'),
     ToolFieldSpec('p4', '90+ provision % (default 50)', 'نسبة مخصص +90 %'),
   ]),
-  ToolSpec('BANK', 'Bank Reconciliation', 'تسوية البنك', Icons.account_balance, [
+  ToolSpec('BANK', 'Bank Reconciliation', 'تسوية البنك', Icons.account_balance_outlined, [
     ToolFieldSpec('bank', 'Bank statement balance', 'رصيد كشف البنك'),
     ToolFieldSpec('dep_tr', 'Deposits in transit', 'إيداعات بالطريق', defaultVal: '0'),
     ToolFieldSpec('out_chk', 'Outstanding checks', 'شيكات لم تصرف', defaultVal: '0'),
@@ -173,11 +173,11 @@ const List<ToolSpec> allToolSpecs = [
     ToolFieldSpec('cl', 'Current liabilities', 'الالتزامات المتداولة', defaultVal: '0'),
     ToolFieldSpec('burn', 'Monthly burn (optional)', 'الحرق الشهري'),
   ]),
-  ToolSpec('WORDS', 'Tafqeet (Words)', 'التفقيط (أرقام لكلمات)', Icons.translate, [
+  ToolSpec('WORDS', 'Tafqeet (Words)', 'التفقيط (أرقام لكلمات)', Icons.translate_outlined, [
     ToolFieldSpec('num', 'Number', 'الرقم'),
     ToolFieldSpec('cur_w', 'Currency', 'العملة', type: 'ch', options: ['NONE', 'SAR', 'SDG', 'EGP', 'USD', 'EUR', 'AED', 'KWD', 'QAR', 'GBP']),
   ]),
-  ToolSpec('ROUND', 'Rounding Helper', 'مساعد التقريب', Icons.exposure, [
+  ToolSpec('ROUND', 'Rounding Helper', 'مساعد التقريب', Icons.exposure_outlined, [
     ToolFieldSpec('num', 'Number', 'الرقم'),
   ]),
 ];
@@ -250,7 +250,7 @@ class _ToolsHubScreenState extends ConsumerState<ToolsHubScreen> {
         actions: [
           IconButton(
             tooltip: isAr ? 'الأوامر والبحث (Ctrl+K)' : 'Command Palette (Ctrl+K)',
-            icon: const Icon(Icons.manage_search_rounded),
+            icon: const Icon(Icons.manage_search_outlined),
             onPressed: () => showCommandPalette(context, ref),
           ),
           IconButton(
@@ -270,7 +270,7 @@ class _ToolsHubScreenState extends ConsumerState<ToolsHubScreen> {
                 child: TextField(
                   textInputAction: TextInputAction.search,
                   decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.search_rounded),
+                    prefixIcon: const Icon(Icons.search_outlined),
                     hintText: isAr ? 'ابحث عن أداة...' : 'Search tools...',
                     isDense: true,
                   ),
@@ -298,7 +298,7 @@ class _ToolsHubScreenState extends ConsumerState<ToolsHubScreen> {
               Expanded(
                 child: filtered.isEmpty
                     ? EmptyState(
-                        icon: Icons.search_off_rounded,
+                        icon: Icons.search_off_outlined,
                         title: isAr ? 'لا توجد أداة بهذا الاسم' : 'No tool found',
                         message: isAr
                             ? 'جرّب كلمة أخرى أو اختر تصنيفاً مختلفاً.'
@@ -441,7 +441,7 @@ class _ToolRunnerScreenState extends ConsumerState<ToolRunnerScreen> {
             ),
             IconButton(
               tooltip: 'CSV',
-              icon: const Icon(Icons.share),
+              icon: const Icon(Icons.share_outlined),
               onPressed: () {
                 Share.share(
                   BayanExportService.rowsToCsv(_rows!),

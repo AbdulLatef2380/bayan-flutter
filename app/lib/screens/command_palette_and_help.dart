@@ -7,6 +7,97 @@ import '../providers/app_providers.dart';
 import '../widgets/bayan_ui.dart';
 import 'tools_screen.dart';
 
+/// Normalizes text for forgiving, language-aware search matching:
+/// lowercases Latin text, strips Arabic diacritics (tashkeel) and the
+/// tatweel elongation character, and folds the common Arabic letter
+/// variants (different hamza carriers, taa marbuta, alef maksura) onto a
+/// single canonical form so e.g. "فاتوره" matches "فاتورة" and "اصناف"
+/// matches "أصناف" regardless of how the user typed it.
+String _normalizeSearchText(String input) {
+  final buffer = StringBuffer();
+  for (final rune in input.toLowerCase().runes) {
+    // Arabic combining diacritics (tashkeel) + tatweel: drop entirely.
+    if ((rune >= 0x064B && rune <= 0x0652) ||
+        rune == 0x0670 ||
+        rune == 0x0640) {
+      continue;
+    }
+    int folded = rune;
+    switch (rune) {
+      case 0x0623: // أ
+      case 0x0625: // إ
+      case 0x0622: // آ
+      case 0x0671: // ٱ
+        folded = 0x0627; // ا
+        break;
+      case 0x0629: // ة
+        folded = 0x0647; // ه
+        break;
+      case 0x0649: // ى
+        folded = 0x064A; // ي
+        break;
+    }
+    buffer.writeCharCode(folded);
+  }
+  return buffer.toString().trim();
+}
+
+/// Splits [text] into spans so every occurrence of a normalized query
+/// [tokens] is rendered with [match] style and the rest with [base] —
+/// a lightweight "why did this show up" highlight for search results.
+///
+/// Match offsets are found in [_normalizeSearchText]'s output and applied
+/// directly to [text]'s own indices. That is safe here because the only
+/// length-changing step of normalization (stripping tashkeel/tatweel) never
+/// fires on the static, already-plain titles/subtitles this is called with;
+/// everything else it does (case folding, hamza/taa-marbuta/alef-maksura
+/// folding) maps one code point to exactly one code point.
+List<InlineSpan> _highlightSpans(
+  String text,
+  List<String> tokens, {
+  required TextStyle base,
+  required TextStyle match,
+}) {
+  if (tokens.isEmpty) return [TextSpan(text: text, style: base)];
+  final normalized = _normalizeSearchText(text);
+
+  final ranges = <(int, int)>[];
+  for (final tok in tokens) {
+    if (tok.isEmpty) continue;
+    var start = 0;
+    while (true) {
+      final idx = normalized.indexOf(tok, start);
+      if (idx < 0) break;
+      ranges.add((idx, idx + tok.length));
+      start = idx + tok.length;
+    }
+  }
+  if (ranges.isEmpty) return [TextSpan(text: text, style: base)];
+
+  ranges.sort((a, b) => a.$1.compareTo(b.$1));
+  final merged = <(int, int)>[];
+  for (final r in ranges) {
+    if (merged.isNotEmpty && r.$1 <= merged.last.$2) {
+      final last = merged.removeLast();
+      merged.add((last.$1, r.$2 > last.$2 ? r.$2 : last.$2));
+    } else {
+      merged.add(r);
+    }
+  }
+
+  final spans = <InlineSpan>[];
+  var cursor = 0;
+  for (final r in merged) {
+    final s = r.$1.clamp(0, text.length);
+    final e = r.$2.clamp(0, text.length);
+    if (s > cursor) spans.add(TextSpan(text: text.substring(cursor, s), style: base));
+    if (e > s) spans.add(TextSpan(text: text.substring(s, e), style: match));
+    cursor = e > cursor ? e : cursor;
+  }
+  if (cursor < text.length) spans.add(TextSpan(text: text.substring(cursor), style: base));
+  return spans;
+}
+
 /// Group ids used by the command palette filter chips.
 const String _gCalc = 'calc';
 const String _gBooks = 'books';
@@ -37,35 +128,35 @@ class _PaletteAction {
 }
 
 const List<_PaletteAction> _coreActions = [
-  _PaletteAction('Scientific Calculator', 'الحاسبة العلمية', 'Expressions, trig, programmer, units', 'التعابير والدوال والمبرمج والوحدات', Icons.calculate, '/calc', _gCalc),
-  _PaletteAction('Review Tape', 'شريط المراجعة', 'Accounting tape with running total', 'شريط جمع محاسبي وملاحظات', Icons.receipt_long, '/calc/tape', _gCalc),
-  _PaletteAction('Journal Entry', 'قيد يومية جديد', 'Balanced double-entry posting', 'تسجيل قيد مزدوج متوازن', Icons.post_add, '/books/journal-entry', _gBooks),
-  _PaletteAction('Journal Book', 'دفتر اليومية', 'Review & manage posted entries', 'استعراض وإدارة القيود المرحلة', Icons.menu_book, '/books/journal', _gBooks),
-  _PaletteAction('General Ledger', 'دفتر الأستاذ وميزان المراجعة', 'Account balances & movements', 'أرصدة وحركة الحسابات', Icons.account_balance, '/books/ledger', _gBooks),
-  _PaletteAction('Chart of Accounts', 'دليل الحسابات', 'Manage accounts & codes', 'إدارة الحسابات والأكواد', Icons.account_tree, '/books/coa', _gBooks),
-  _PaletteAction('Financial Statements', 'القوائم المالية', 'Income Statement & Balance Sheet', 'قائمة الدخل والمركز المالي', Icons.assessment, '/books/statements', _gBooks),
+  _PaletteAction('Scientific Calculator', 'الحاسبة العلمية', 'Expressions, trig, programmer, units', 'التعابير والدوال والمبرمج والوحدات', Icons.calculate_outlined, '/calc', _gCalc),
+  _PaletteAction('Review Tape', 'شريط المراجعة', 'Accounting tape with running total', 'شريط جمع محاسبي وملاحظات', Icons.receipt_long_outlined, '/calc/tape', _gCalc),
+  _PaletteAction('Journal Entry', 'قيد يومية جديد', 'Balanced double-entry posting', 'تسجيل قيد مزدوج متوازن', Icons.post_add_outlined, '/books/journal-entry', _gBooks),
+  _PaletteAction('Journal Book', 'دفتر اليومية', 'Review & manage posted entries', 'استعراض وإدارة القيود المرحلة', Icons.menu_book_outlined, '/books/journal', _gBooks),
+  _PaletteAction('General Ledger', 'دفتر الأستاذ وميزان المراجعة', 'Account balances & movements', 'أرصدة وحركة الحسابات', Icons.account_balance_outlined, '/books/ledger', _gBooks),
+  _PaletteAction('Chart of Accounts', 'دليل الحسابات', 'Manage accounts & codes', 'إدارة الحسابات والأكواد', Icons.account_tree_outlined, '/books/coa', _gBooks),
+  _PaletteAction('Financial Statements', 'القوائم المالية', 'Income Statement & Balance Sheet', 'قائمة الدخل والمركز المالي', Icons.assessment_outlined, '/books/statements', _gBooks),
   _PaletteAction('Perpetual Inventory', 'إدارة المخزون الفعلي', 'Items, stocktake, COGS & low-stock alerts', 'الأصناف والجرد وتنبيهات الحد الأدنى', Icons.warehouse_outlined, '/books/stock', _gBooks),
-  _PaletteAction('Inventory Valuation', 'تقييم المخزون', 'FIFO, LIFO, Weighted Avg', 'الوارد أولاً والأخير والمتوسط', Icons.inventory_2, '/books/inventory', _gBooks),
+  _PaletteAction('Inventory Valuation', 'تقييم المخزون', 'FIFO, LIFO, Weighted Avg', 'الوارد أولاً والأخير والمتوسط', Icons.inventory_2_outlined, '/books/inventory', _gBooks),
   _PaletteAction('Fiscal Periods & Closing', 'الفترات المالية والإقفال', 'Close periods & rollover opening balances', 'إقفال الفترات وترحيل الأرصدة', Icons.lock_clock_outlined, '/books/periods', _gBooks),
   _PaletteAction('Audit Log & User Roles', 'سجل التدقيق والصلاحيات', 'RBAC roles & immutable audit trail', 'الأدوار وسجل التعديلات', Icons.verified_user_outlined, '/books/audit', _gBooks),
   _PaletteAction('Fixed Assets & Depreciation', 'الأصول الثابتة والإهلاك', 'Asset register & monthly depreciation', 'سجل الأصول وإهلاك شهري تلقائي', Icons.precision_manufacturing_outlined, '/books/assets', _gBooks),
   _PaletteAction('Budgets vs Actuals', 'الموازنات والرقابة', 'Planned vs actual with alerts', 'مقارنة المخطط بالفعلي', Icons.track_changes_outlined, '/books/budgets', _gBooks),
-  _PaletteAction('Recurring & Accruals', 'القيود الدورية والمستحقات', 'Auto-repeating & period accruals', 'قيود متكررة ومقدمات ومستحقات', Icons.repeat_rounded, '/books/recurring', _gBooks),
+  _PaletteAction('Recurring & Accruals', 'القيود الدورية والمستحقات', 'Auto-repeating & period accruals', 'قيود متكررة ومقدمات ومستحقات', Icons.repeat_outlined, '/books/recurring', _gBooks),
   _PaletteAction('Quick POS & Barcode', 'نقطة البيع السريعة (POS)', 'Barcode sales & 80mm thermal receipt', 'بيع سريع بالباركود وطباعة حرارية', Icons.point_of_sale_outlined, '/business/pos', _gBiz),
-  _PaletteAction('Invoices & Documents', 'الفواتير والمستندات', 'Sales, purchases, returns & auto GL posting', 'مبيعات ومشتريات ومرتجعات وترحيل تلقائي', Icons.receipt, '/business/invoice', _gBiz),
+  _PaletteAction('Invoices & Documents', 'الفواتير والمستندات', 'Sales, purchases, returns & auto GL posting', 'مبيعات ومشتريات ومرتجعات وترحيل تلقائي', Icons.receipt_outlined, '/business/invoice', _gBiz),
   _PaletteAction('Receipt & Payment Vouchers', 'سندات القبض والصرف', 'GL-linked vouchers & party settlement', 'سندات قبض وصرف مربوطة بالأستاذ', Icons.payments_outlined, '/business/vouchers', _gBiz),
   _PaletteAction('Customers & Suppliers', 'العملاء والموردون', 'Statements, aging & GL reconciliation', 'بطاقات الأطراف وكشوف الحساب والأعمار', Icons.groups_outlined, '/business/parties', _gBiz),
-  _PaletteAction('Debts & Balances', 'الذمم والديون', 'Receivables & payables tracker', 'متابعة الديون لك وعليك', Icons.handshake, '/business/debts', _gBiz),
-  _PaletteAction('Bankak / Cashi Analyzer', 'محلل إشعارات بنكك وكاشي', 'Parse SMS & post to journal', 'تحليل الإشعارات وترحيلها للدفتر', Icons.sms, '/business/bank-notices', _gBiz),
+  _PaletteAction('Debts & Balances', 'الذمم والديون', 'Receivables & payables tracker', 'متابعة الديون لك وعليك', Icons.handshake_outlined, '/business/debts', _gBiz),
+  _PaletteAction('Bankak / Cashi Analyzer', 'محلل إشعارات بنكك وكاشي', 'Parse SMS & post to journal', 'تحليل الإشعارات وترحيلها للدفتر', Icons.sms_outlined, '/business/bank-notices', _gBiz),
   _PaletteAction('Bank Reconciliation', 'المطابقة البنكية', 'Match bank statement vs GL 1020', 'مطابقة كشف البنك مع الأستاذ', Icons.account_balance_wallet_outlined, '/business/bank-reconcile', _gBiz),
   _PaletteAction('VAT Returns & Zakat', 'الإقرارات الضريبية والزكاة', 'Periodic VAT return & 2.5% Zakat', 'تجميع الضرائب والزكاة', Icons.receipt_long_outlined, '/business/tax-returns', _gBiz),
   _PaletteAction('Payroll & Advances', 'الرواتب والسلف', 'Salaries, advances & GL posting', 'مسير المرتبات والاستقطاعات', Icons.badge_outlined, '/business/payroll', _gBiz),
-  _PaletteAction('Bayan Smart AI', 'بيان الذكي (AI)', 'Health score, forecasts & AI assistant', 'الصحة المالية والتوقعات وكشف الشذوذ', Icons.auto_awesome, '/business/ai', _gBiz),
-  _PaletteAction('Executive Dashboard', 'لوحة المؤشرات المالية', 'Cash, revenue & top customers charts', 'مخططات السيولة والإيرادات والعملاء', Icons.insights_rounded, '/business/dashboard', _gBiz),
-  _PaletteAction('Receipt Scanner', 'ماسح الفواتير بالكاميرا', 'Capture & archive receipt photos', 'تصوير وحفظ الإيصالات والفواتير', Icons.camera_alt, '/business/receipts', _gBiz),
-  _PaletteAction('Currency Converter', 'أسعار الصرف والعملات', 'Edit FX rates & convert', 'تعديل أسعار الصرف والتحويل', Icons.currency_exchange, '/business/fx', _gBiz),
-  _PaletteAction('Exports & Import Hub', 'مركز التصدير والاستيراد', 'CSV, Excel, ZIP, Templates', 'تصدير شامل واستيراد ملفات', Icons.import_export, '/exports-hub', _gSys),
-  _PaletteAction('Settings', 'الإعدادات', 'Themes, security, backup, language', 'المظهر والأمان والنسخ الاحتياطي', Icons.settings, '/settings', _gSys),
+  _PaletteAction('Bayan Smart AI', 'بيان الذكي (AI)', 'Health score, forecasts & AI assistant', 'الصحة المالية والتوقعات وكشف الشذوذ', Icons.auto_awesome_outlined, '/business/ai', _gBiz),
+  _PaletteAction('Executive Dashboard', 'لوحة المؤشرات المالية', 'Cash, revenue & top customers charts', 'مخططات السيولة والإيرادات والعملاء', Icons.insights_outlined, '/business/dashboard', _gBiz),
+  _PaletteAction('Receipt Scanner', 'ماسح الفواتير بالكاميرا', 'Capture & archive receipt photos', 'تصوير وحفظ الإيصالات والفواتير', Icons.camera_alt_outlined, '/business/receipts', _gBiz),
+  _PaletteAction('Currency Converter', 'أسعار الصرف والعملات', 'Edit FX rates & convert', 'تعديل أسعار الصرف والتحويل', Icons.currency_exchange_outlined, '/business/fx', _gBiz),
+  _PaletteAction('Exports & Import Hub', 'مركز التصدير والاستيراد', 'CSV, Excel, ZIP, Templates', 'تصدير شامل واستيراد ملفات', Icons.import_export_outlined, '/exports-hub', _gSys),
+  _PaletteAction('Settings', 'الإعدادات', 'Themes, security, backup, language', 'المظهر والأمان والنسخ الاحتياطي', Icons.settings_outlined, '/settings', _gSys),
 ];
 
 /// Routes that live outside the tab shell and should be pushed on top.
@@ -98,7 +189,7 @@ void showCommandPalette(BuildContext context, WidgetRef ref) {
       'تبديل اللغة (عربي / English)',
       'Toggle between Arabic and English',
       'التبديل بين العربية والإنجليزية فوراً',
-      Icons.translate_rounded,
+      Icons.translate_outlined,
       '',
       _gSys,
       run: () {
@@ -120,7 +211,7 @@ void showCommandPalette(BuildContext context, WidgetRef ref) {
       'دليل الاستخدام السريع',
       'Live examples to try right now',
       'أمثلة حية للتجربة فوراً',
-      Icons.lightbulb_outline_rounded,
+      Icons.lightbulb_outlined,
       '',
       _gSys,
       run: () => showHelpSheet(context, ref),
@@ -163,33 +254,50 @@ class _PaletteSheetState extends State<_PaletteSheet> {
   bool _closing = false;
   ScrollController? _scroll;
 
+  /// Tokens of the current query, normalized for Arabic/English matching.
+  /// Every token must appear somewhere in an item's combined searchable text
+  /// for that item to match — order- and spelling-variant tolerant (e.g.
+  /// "قيد يومية" and "يومية قيد" both find Journal Entry, and "فاتوره"
+  /// still finds "فاتورة").
+  List<String> get _queryTokens => _normalizeSearchText(_query)
+      .split(RegExp(r'\s+'))
+      .where((t) => t.isNotEmpty)
+      .toList();
+
   List<_PaletteAction> _filtered() {
-    final q = _query.trim().toLowerCase();
-    final base = widget.items.where((it) {
-      if (_group != 'all' && it.group != _group) return false;
-      if (q.isEmpty) return true;
-      return it.titleEn.toLowerCase().contains(q) ||
-          it.titleAr.toLowerCase().contains(q) ||
-          it.subtitleEn.toLowerCase().contains(q) ||
-          it.subtitleAr.toLowerCase().contains(q);
+    final tokens = _queryTokens;
+    final groupFiltered = widget.items.where((it) => _group == 'all' || it.group == _group).toList();
+    if (tokens.isEmpty) return groupFiltered;
+
+    final activeTitle = <_PaletteAction, String>{};
+    final haystack = <_PaletteAction, String>{};
+    for (final it in groupFiltered) {
+      activeTitle[it] = _normalizeSearchText(widget.isAr ? it.titleAr : it.titleEn);
+      haystack[it] = _normalizeSearchText(
+        '${it.titleEn} ${it.titleAr} ${it.subtitleEn} ${it.subtitleAr}',
+      );
+    }
+
+    final matched = groupFiltered.where((it) {
+      final hay = haystack[it]!;
+      return tokens.every(hay.contains);
     }).toList();
 
-    if (q.isNotEmpty) {
-      int score(_PaletteAction a) {
-        final t = (widget.isAr ? a.titleAr : a.titleEn).toLowerCase();
-        if (t.startsWith(q)) return 0;
-        if (t.contains(q)) return 1;
-        return 2;
-      }
-
-      // List.sort is not stable, so tie-break on the original position.
-      final order = {for (int i = 0; i < base.length; i++) base[i]: i};
-      base.sort((a, b) {
-        final c = score(a).compareTo(score(b));
-        return c != 0 ? c : order[a]!.compareTo(order[b]!);
-      });
+    int score(_PaletteAction a) {
+      final title = activeTitle[a]!;
+      final fullQuery = tokens.join(' ');
+      if (title.startsWith(fullQuery)) return 0;
+      if (tokens.every(title.contains)) return 1;
+      return 2;
     }
-    return base;
+
+    // List.sort is not stable, so tie-break on the original position.
+    final order = {for (int i = 0; i < matched.length; i++) matched[i]: i};
+    matched.sort((a, b) {
+      final c = score(a).compareTo(score(b));
+      return c != 0 ? c : order[a]!.compareTo(order[b]!);
+    });
+    return matched;
   }
 
   void _open(_PaletteAction it) {
@@ -282,7 +390,7 @@ class _PaletteSheetState extends State<_PaletteSheet> {
                   autofocus: true,
                   textInputAction: TextInputAction.go,
                   decoration: InputDecoration(
-                    prefixIcon: const Icon(Icons.search_rounded),
+                    prefixIcon: const Icon(Icons.search_outlined),
                     hintText: isAr
                         ? 'ابحث عن أداة أو شاشة أو أمر...'
                         : 'Search tools, screens & commands...',
@@ -348,7 +456,7 @@ class _PaletteSheetState extends State<_PaletteSheet> {
             Expanded(
               child: list.isEmpty
                   ? EmptyState(
-                      icon: Icons.search_off_rounded,
+                      icon: Icons.search_off_outlined,
                       title: isAr ? 'لا نتائج مطابقة' : 'No matches',
                       message: isAr
                           ? 'جرّب كلمة أخرى أو غيّر التصنيف'
@@ -401,23 +509,43 @@ class _PaletteSheetState extends State<_PaletteSheet> {
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
-                                      Text(
-                                        isAr ? it.titleAr : it.titleEn,
+                                      Text.rich(
+                                        TextSpan(
+                                          children: _highlightSpans(
+                                            isAr ? it.titleAr : it.titleEn,
+                                            _queryTokens,
+                                            base: const TextStyle(
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: 14.5,
+                                            ),
+                                            match: TextStyle(
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: 14.5,
+                                              color: cs.primary,
+                                            ),
+                                          ),
+                                        ),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.w700,
-                                          fontSize: 14.5,
-                                        ),
                                       ),
-                                      Text(
-                                        isAr ? it.subtitleAr : it.subtitleEn,
+                                      Text.rich(
+                                        TextSpan(
+                                          children: _highlightSpans(
+                                            isAr ? it.subtitleAr : it.subtitleEn,
+                                            _queryTokens,
+                                            base: TextStyle(
+                                              fontSize: 12,
+                                              color: theme.hintColor,
+                                            ),
+                                            match: TextStyle(
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w700,
+                                              color: cs.primary,
+                                            ),
+                                          ),
+                                        ),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          color: theme.hintColor,
-                                        ),
                                       ),
                                     ],
                                   ),
@@ -425,7 +553,7 @@ class _PaletteSheetState extends State<_PaletteSheet> {
                                 const SizedBox(width: 8),
                                 active
                                     ? Icon(
-                                        Icons.keyboard_return_rounded,
+                                        Icons.keyboard_return_outlined,
                                         size: 18,
                                         color: cs.primary,
                                       )

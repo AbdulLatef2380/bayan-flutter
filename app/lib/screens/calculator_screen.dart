@@ -148,7 +148,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                   padding: const EdgeInsets.fromLTRB(20, 0, 12, 6),
                   child: Row(
                     children: [
-                      Icon(Icons.history_rounded, color: theme.colorScheme.primary),
+                      Icon(Icons.history_outlined, color: theme.colorScheme.primary),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
@@ -173,7 +173,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                 Expanded(
                   child: hist.isEmpty
                       ? EmptyState(
-                          icon: Icons.history_toggle_off_rounded,
+                          icon: Icons.history_toggle_off_outlined,
                           title: isAr ? 'لا يوجد سجل بعد' : 'No history yet',
                           message: isAr
                               ? 'ستظهر هنا عملياتك الحسابية لتعيد استخدامها بلمسة.'
@@ -258,7 +258,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
             const SizedBox(width: 8),
             PillButton(
               label: isAr ? 'المحاسبة' : 'Accounting',
-              icon: Icons.swap_horiz,
+              icon: Icons.swap_horiz_outlined,
               onTap: () => context.go('/books'),
             ),
           ],
@@ -266,12 +266,12 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
         actions: [
           IconButton(
             tooltip: isAr ? 'الأوامر والبحث (Ctrl+K)' : 'Command Palette (Ctrl+K)',
-            icon: const Icon(Icons.search),
+            icon: const Icon(Icons.search_outlined),
             onPressed: () => showCommandPalette(context, ref),
           ),
           IconButton(
             tooltip: isAr ? 'السجل' : 'History',
-            icon: const Icon(Icons.history),
+            icon: const Icon(Icons.history_outlined),
             onPressed: () => _showHistorySheet(context, isAr),
           ),
           IconButton(
@@ -302,17 +302,17 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                       segments: [
                         ButtonSegment(
                           value: 'scientific',
-                          icon: const Icon(Icons.functions, size: 16),
+                          icon: const Icon(Icons.functions_outlined, size: 16),
                           label: Text(isAr ? 'علمي' : 'Scientific', overflow: TextOverflow.ellipsis),
                         ),
                         ButtonSegment(
                           value: 'programmer',
-                          icon: const Icon(Icons.memory, size: 16),
+                          icon: const Icon(Icons.memory_outlined, size: 16),
                           label: Text(isAr ? 'مبرمج' : 'Prog', overflow: TextOverflow.ellipsis),
                         ),
                         ButtonSegment(
                           value: 'converter',
-                          icon: const Icon(Icons.straighten, size: 16),
+                          icon: const Icon(Icons.straighten_outlined, size: 16),
                           label: Text(isAr ? 'محول' : 'Convert', overflow: TextOverflow.ellipsis),
                         ),
                       ],
@@ -386,7 +386,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                     ),
                     IconButton(
                       tooltip: isAr ? 'نسخ' : 'Copy',
-                      icon: Icon(Icons.copy_rounded, size: 20, color: cs.onPrimary),
+                      icon: Icon(Icons.copy_outlined, size: 20, color: cs.onPrimary),
                       onPressed: () {
                         Clipboard.setData(ClipboardData(text: rawResult));
                         showBayanSnack(context, isAr ? 'تم النسخ' : 'Copied');
@@ -431,7 +431,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
           decoration: InputDecoration(
             labelText: isAr ? 'القيمة' : 'Value',
             suffixIcon: IconButton(
-              icon: const Icon(Icons.clear),
+              icon: const Icon(Icons.clear_outlined),
               onPressed: () {
                 _convCtrl.clear();
                 _runConvert();
@@ -462,7 +462,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 6),
               child: IconButton.filledTonal(
                 tooltip: isAr ? 'تبديل' : 'Swap',
-                icon: const Icon(Icons.swap_horiz),
+                icon: const Icon(Icons.swap_horiz_outlined),
                 onPressed: () {
                   HapticFeedback.selectionClick();
                   setState(() {
@@ -755,7 +755,7 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                             showBayanSnack(
                               context,
                               isAr ? 'أُضيف إلى شريط المراجعة' : 'Added to Review Tape',
-                              icon: Icons.receipt_long_rounded,
+                              icon: Icons.receipt_long_outlined,
                               duration: const Duration(seconds: 1),
                             );
                           },
@@ -795,13 +795,13 @@ class _CalculatorScreenState extends ConsumerState<CalculatorScreen> {
                         showBayanSnack(
                           context,
                           isAr ? 'تم النسخ: ${calc.result}' : 'Copied: ${calc.result}',
-                          icon: Icons.copy_rounded,
+                          icon: Icons.copy_outlined,
                           duration: const Duration(seconds: 1),
                         );
                       },
                       child: Padding(
                         padding: const EdgeInsets.all(4),
-                        child: Icon(Icons.copy_rounded, size: 17, color: theme.hintColor),
+                        child: Icon(Icons.copy_outlined, size: 17, color: theme.hintColor),
                       ),
                     ),
                 ],
@@ -1017,7 +1017,7 @@ class _TapeScreenState extends ConsumerState<TapeScreen> {
                 const SizedBox(width: 8),
                 FilledButton.icon(
                   onPressed: () => _add(settings),
-                  icon: const Icon(Icons.add_rounded),
+                  icon: const Icon(Icons.add_outlined),
                   label: Text(isAr ? 'إضافة' : 'Add'),
                 ),
               ],
@@ -1127,7 +1127,7 @@ class _TapeScreenState extends ConsumerState<TapeScreen> {
                   ),
                   IconButton(
                     tooltip: isAr ? 'نسخ الإجمالي' : 'Copy total',
-                    icon: Icon(Icons.copy_rounded, color: cs.onPrimary),
+                    icon: Icon(Icons.copy_outlined, color: cs.onPrimary),
                     onPressed: () {
                       Clipboard.setData(ClipboardData(text: totalText));
                       showBayanSnack(context, isAr ? 'تم نسخ الإجمالي' : 'Total copied');

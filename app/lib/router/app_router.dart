@@ -27,13 +27,40 @@ import '../screens/smart_ai_screen.dart';
 import '../screens/tools_screen.dart';
 import '../widgets/bayan_nav.dart';
 
+/// The single page transition used across every route: a soft cross-fade
+/// paired with a gentle upward slide, timed quickly enough to feel instant
+/// on tap. Routing through one shared builder keeps navigation feeling like
+/// one deliberately designed product rather than each screen picking up
+/// whatever default the platform happens to supply.
+CustomTransitionPage<void> _bayanPage(GoRouterState state, Widget child) {
+  return CustomTransitionPage<void>(
+    key: state.pageKey,
+    child: child,
+    transitionDuration: const Duration(milliseconds: 260),
+    reverseTransitionDuration: const Duration(milliseconds: 200),
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      final curved = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic);
+      return FadeTransition(
+        opacity: curved,
+        child: SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0, 0.035),
+            end: Offset.zero,
+          ).animate(curved),
+          child: child,
+        ),
+      );
+    },
+  );
+}
+
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: '/calc',
     routes: [
       GoRoute(
         path: '/onboarding',
-        builder: (context, state) => const OnboardingScreen(),
+        pageBuilder: (context, state) => _bayanPage(state, const OnboardingScreen()),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
@@ -44,11 +71,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/calc',
-                builder: (context, state) => const CalculatorScreen(),
+                pageBuilder: (context, state) => _bayanPage(state, const CalculatorScreen()),
                 routes: [
                   GoRoute(
                     path: 'tape',
-                    builder: (context, state) => const TapeScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const TapeScreen()),
                   ),
                 ],
               ),
@@ -58,55 +85,55 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/books',
-                builder: (context, state) => const BooksHubScreen(),
+                pageBuilder: (context, state) => _bayanPage(state, const BooksHubScreen()),
                 routes: [
                   GoRoute(
                     path: 'journal-entry',
-                    builder: (context, state) => const JournalEntryScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const JournalEntryScreen()),
                   ),
                   GoRoute(
                     path: 'journal',
-                    builder: (context, state) => const JournalBookScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const JournalBookScreen()),
                   ),
                   GoRoute(
                     path: 'ledger',
-                    builder: (context, state) => const LedgerScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const LedgerScreen()),
                   ),
                   GoRoute(
                     path: 'coa',
-                    builder: (context, state) => const ChartOfAccountsScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const ChartOfAccountsScreen()),
                   ),
                   GoRoute(
                     path: 'statements',
-                    builder: (context, state) => const FinancialStatementsScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const FinancialStatementsScreen()),
                   ),
                   GoRoute(
                     path: 'stock',
-                    builder: (context, state) => const InventoryManagerScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const InventoryManagerScreen()),
                   ),
                   GoRoute(
                     path: 'periods',
-                    builder: (context, state) => const FiscalPeriodsScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const FiscalPeriodsScreen()),
                   ),
                   GoRoute(
                     path: 'audit',
-                    builder: (context, state) => const AuditAndUsersScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const AuditAndUsersScreen()),
                   ),
                   GoRoute(
                     path: 'assets',
-                    builder: (context, state) => const FixedAssetsScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const FixedAssetsScreen()),
                   ),
                   GoRoute(
                     path: 'budgets',
-                    builder: (context, state) => const BudgetsScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const BudgetsScreen()),
                   ),
                   GoRoute(
                     path: 'recurring',
-                    builder: (context, state) => const RecurringEntriesScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const RecurringEntriesScreen()),
                   ),
                   GoRoute(
                     path: 'inventory',
-                    builder: (context, state) => const InventoryScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const InventoryScreen()),
                   ),
                 ],
               ),
@@ -116,12 +143,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/tools',
-                builder: (context, state) => const ToolsHubScreen(),
+                pageBuilder: (context, state) => _bayanPage(state, const ToolsHubScreen()),
                 routes: [
                   GoRoute(
                     path: ':toolKey',
-                    builder: (context, state) => ToolRunnerScreen(
-                      toolKey: state.pathParameters['toolKey']!,
+                    pageBuilder: (context, state) => _bayanPage(
+                      state,
+                      ToolRunnerScreen(
+                        toolKey: state.pathParameters['toolKey']!,
+                      ),
                     ),
                   ),
                 ],
@@ -132,64 +162,67 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/business',
-                builder: (context, state) => const BusinessHubScreen(),
+                pageBuilder: (context, state) => _bayanPage(state, const BusinessHubScreen()),
                 routes: [
                   GoRoute(
                     path: 'invoice',
-                    builder: (context, state) => const InvoiceScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const InvoiceScreen()),
                   ),
                   GoRoute(
                     path: 'pos',
-                    builder: (context, state) => const PosScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const PosScreen()),
                   ),
                   GoRoute(
                     path: 'vouchers',
-                    builder: (context, state) => const VouchersScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const VouchersScreen()),
                   ),
                   GoRoute(
                     path: 'bank-reconcile',
-                    builder: (context, state) => const BankReconciliationScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const BankReconciliationScreen()),
                   ),
                   GoRoute(
                     path: 'tax-returns',
-                    builder: (context, state) => const TaxReturnsScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const TaxReturnsScreen()),
                   ),
                   GoRoute(
                     path: 'payroll',
-                    builder: (context, state) => const PayrollScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const PayrollScreen()),
                   ),
                   GoRoute(
                     path: 'dashboard',
-                    builder: (context, state) => const DashboardScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const DashboardScreen()),
                   ),
                   GoRoute(
                     path: 'ai',
-                    builder: (context, state) => const SmartAiScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const SmartAiScreen()),
                   ),
                   GoRoute(
                     path: 'debts',
-                    builder: (context, state) => const DebtsScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const DebtsScreen()),
                   ),
                   GoRoute(
                     path: 'bank-notices',
-                    builder: (context, state) => const BankNoticesScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const BankNoticesScreen()),
                   ),
                   GoRoute(
                     path: 'fx',
-                    builder: (context, state) => const FxRatesScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const FxRatesScreen()),
                   ),
                   GoRoute(
                     path: 'receipts',
-                    builder: (context, state) => const ReceiptScannerScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const ReceiptScannerScreen()),
                   ),
                   GoRoute(
                     path: 'parties',
-                    builder: (context, state) => const PartiesScreen(),
+                    pageBuilder: (context, state) => _bayanPage(state, const PartiesScreen()),
                     routes: [
                       GoRoute(
                         path: ':partyId',
-                        builder: (context, state) => PartyDetailScreen(
-                          partyId: int.tryParse(state.pathParameters['partyId'] ?? '') ?? 0,
+                        pageBuilder: (context, state) => _bayanPage(
+                          state,
+                          PartyDetailScreen(
+                            partyId: int.tryParse(state.pathParameters['partyId'] ?? '') ?? 0,
+                          ),
                         ),
                       ),
                     ],
@@ -202,11 +235,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/exports-hub',
-        builder: (context, state) => const ExportsHubScreen(),
+        pageBuilder: (context, state) => _bayanPage(state, const ExportsHubScreen()),
       ),
       GoRoute(
         path: '/settings',
-        builder: (context, state) => const SettingsScreen(),
+        pageBuilder: (context, state) => _bayanPage(state, const SettingsScreen()),
       ),
     ],
   );
@@ -334,22 +367,22 @@ class _MainShellState extends ConsumerState<_MainShell> {
     final items = <BayanNavItem>[
       BayanNavItem(
         icon: Icons.calculate_outlined,
-        selectedIcon: Icons.calculate,
+        selectedIcon: Icons.calculate_outlined,
         label: isAr ? 'الحاسبة' : 'Calculator',
       ),
       BayanNavItem(
         icon: Icons.menu_book_outlined,
-        selectedIcon: Icons.menu_book,
+        selectedIcon: Icons.menu_book_outlined,
         label: isAr ? 'الدفاتر' : 'Books',
       ),
       BayanNavItem(
         icon: Icons.grid_view_outlined,
-        selectedIcon: Icons.grid_view_rounded,
+        selectedIcon: Icons.grid_view_outlined,
         label: isAr ? 'الأدوات' : 'Tools',
       ),
       BayanNavItem(
         icon: Icons.business_center_outlined,
-        selectedIcon: Icons.business_center,
+        selectedIcon: Icons.business_center_outlined,
         label: isAr ? 'الأعمال' : 'Business',
       ),
     ];

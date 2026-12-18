@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/app_providers.dart';
 import '../services/export_service.dart';
+import '../theme/bayan_theme.dart';
 
 class BankReconciliationScreen extends ConsumerStatefulWidget {
   const BankReconciliationScreen({super.key});
@@ -77,6 +78,7 @@ class _BankReconciliationScreenState extends ConsumerState<BankReconciliationScr
     final books = ref.watch(booksProvider).valueOrNull;
     final settings = ref.watch(settingsProvider);
     final isAr = settings.isAr;
+    final sem = BayanSemanticColors.of(context);
 
     final recon = books == null
         ? null
@@ -147,7 +149,7 @@ class _BankReconciliationScreenState extends ConsumerState<BankReconciliationScr
                           settings.fmtNum(money(recon.difference, cur: settings.cur)),
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
-                            color: recon.difference.abs() < 0.01 ? Colors.green : Colors.red,
+                            color: recon.difference.abs() < 0.01 ? sem.success : sem.danger,
                           ),
                         ),
                       ],
@@ -242,7 +244,7 @@ class _BankReconciliationScreenState extends ConsumerState<BankReconciliationScr
               const SizedBox(height: 12),
               Text(
                 isAr ? 'حركات بكشف البنك غير مسجلة بالأستاذ' : 'Unmatched Bank Statement Lines',
-                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.orange),
+                style: TextStyle(fontWeight: FontWeight.bold, color: sem.warning),
               ),
               ...recon.unmatchedBankLines.map((l) => Card(
                     child: ListTile(
@@ -268,7 +270,7 @@ class _BankReconciliationScreenState extends ConsumerState<BankReconciliationScr
               const SizedBox(height: 12),
               Text(
                 isAr ? 'قيود بالأستاذ غير ظاهرة بكشف البنك' : 'Unmatched GL Bank Entries',
-                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.blue),
+                style: TextStyle(fontWeight: FontWeight.bold, color: sem.info),
               ),
               ...recon.unmatchedGlMovements.map((g) => Card(
                     child: ListTile(
@@ -281,11 +283,11 @@ class _BankReconciliationScreenState extends ConsumerState<BankReconciliationScr
               const SizedBox(height: 12),
               Text(
                 isAr ? 'الحركات المطابقة (${recon.matched.length})' : 'Matched Items (${recon.matched.length})',
-                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.green),
+                style: TextStyle(fontWeight: FontWeight.bold, color: sem.success),
               ),
               ...recon.matched.map((pair) => Card(
                     child: ListTile(
-                      leading: const Icon(Icons.check_circle, color: Colors.green),
+                      leading: Icon(Icons.check_circle_outlined, color: sem.success),
                       title: Text('${pair.bankLine.description} ↔ GL#${pair.glMove.entryId}'),
                       subtitle: Text('${pair.bankLine.stmtDate} · ${pair.bankLine.amount}'),
                     ),

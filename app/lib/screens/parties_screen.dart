@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../providers/app_providers.dart';
 import '../services/export_service.dart';
+import '../theme/bayan_theme.dart';
 
 Future<Party?> showPartyFormDialog(
   BuildContext context,
@@ -179,6 +180,7 @@ class _PartiesScreenState extends ConsumerState<PartiesScreen> {
     final settings = ref.watch(settingsProvider);
     final isAr = settings.isAr;
     final theme = Theme.of(context);
+    final sem = BayanSemanticColors.of(context);
 
     final recon = books == null
         ? null
@@ -203,7 +205,7 @@ class _PartiesScreenState extends ConsumerState<PartiesScreen> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => showPartyFormDialog(context, ref, isAr),
-        icon: const Icon(Icons.person_add_alt_1),
+        icon: const Icon(Icons.person_add_alt_1_outlined),
         label: Text(isAr ? 'طرف جديد' : 'New Party'),
       ),
       body: Column(
@@ -232,7 +234,7 @@ class _PartiesScreenState extends ConsumerState<PartiesScreen> {
                               ),
                               style: TextStyle(
                                 fontSize: 11.5,
-                                color: recon.arDiff == Decimal.zero ? Colors.green : Colors.orange,
+                                color: recon.arDiff == Decimal.zero ? sem.success : sem.warning,
                               ),
                             ),
                           ),
@@ -249,7 +251,7 @@ class _PartiesScreenState extends ConsumerState<PartiesScreen> {
                               ),
                               style: TextStyle(
                                 fontSize: 11.5,
-                                color: recon.apDiff == Decimal.zero ? Colors.green : Colors.orange,
+                                color: recon.apDiff == Decimal.zero ? sem.success : sem.warning,
                               ),
                             ),
                           ),
@@ -264,7 +266,7 @@ class _PartiesScreenState extends ConsumerState<PartiesScreen> {
             padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
             child: TextField(
               decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search),
+                prefixIcon: const Icon(Icons.search_outlined),
                 hintText: isAr ? 'بحث بالاسم أو الهاتف...' : 'Search by name or phone...',
                 isDense: true,
               ),

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/app_providers.dart';
 import '../services/export_service.dart';
+import '../theme/bayan_theme.dart';
 
 class InventoryManagerScreen extends ConsumerStatefulWidget {
   const InventoryManagerScreen({super.key});
@@ -232,44 +233,47 @@ class _InventoryManagerScreenState extends ConsumerState<InventoryManagerScreen>
       builder: (ctx) => DraggableScrollableSheet(
         expand: false,
         initialChildSize: 0.6,
-        builder: (_, sc) => Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                '${isAr ? 'حركة الصنف' : 'Stock Card'}: ${item.name}',
-                style: Theme.of(ctx).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 8),
-              Expanded(
-                child: moves.isEmpty
-                    ? Center(child: Text(isAr ? 'لا توجد حركات مسجلة.' : 'No movements recorded.'))
-                    : ListView.builder(
-                        controller: sc,
-                        itemCount: moves.length,
-                        itemBuilder: (_, i) {
-                          final m = moves[i];
-                          final isPlus = ((m['qty_delta'] as num?) ?? 0).toDouble() >= 0;
-                          return ListTile(
-                            dense: true,
-                            leading: Icon(
-                              isPlus ? Icons.add_circle_outline : Icons.remove_circle_outline,
-                              color: isPlus ? Colors.green : Colors.orange,
-                            ),
-                            title: Text('${(m['doc_type'] ?? '').toString()} · ${isPlus ? '+' : ''}${((m['qty_delta'] as num?) ?? 0).toDouble()} ${item.unit}'),
-                            subtitle: Text('${(m['created_at'] ?? '').toString()} · ${(m['note'] ?? '').toString()}'),
-                            trailing: Text(
-                              settings.fmtNum(money(((m['total_cost'] as num?) ?? 0).toDouble(), cur: settings.cur)),
-                              style: const TextStyle(fontWeight: FontWeight.w600),
-                            ),
-                          );
-                        },
-                      ),
-              ),
-            ],
-          ),
-        ),
+        builder: (_, sc) {
+          final sem = BayanSemanticColors.of(ctx);
+          return Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${isAr ? 'حركة الصنف' : 'Stock Card'}: ${item.name}',
+                  style: Theme.of(ctx).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 8),
+                Expanded(
+                  child: moves.isEmpty
+                      ? Center(child: Text(isAr ? 'لا توجد حركات مسجلة.' : 'No movements recorded.'))
+                      : ListView.builder(
+                          controller: sc,
+                          itemCount: moves.length,
+                          itemBuilder: (_, i) {
+                            final m = moves[i];
+                            final isPlus = ((m['qty_delta'] as num?) ?? 0).toDouble() >= 0;
+                            return ListTile(
+                              dense: true,
+                              leading: Icon(
+                                isPlus ? Icons.add_circle_outline : Icons.remove_circle_outline,
+                                color: isPlus ? sem.success : sem.warning,
+                              ),
+                              title: Text('${(m['doc_type'] ?? '').toString()} · ${isPlus ? '+' : ''}${((m['qty_delta'] as num?) ?? 0).toDouble()} ${item.unit}'),
+                              subtitle: Text('${(m['created_at'] ?? '').toString()} · ${(m['note'] ?? '').toString()}'),
+                              trailing: Text(
+                                settings.fmtNum(money(((m['total_cost'] as num?) ?? 0).toDouble(), cur: settings.cur)),
+                                style: const TextStyle(fontWeight: FontWeight.w600),
+                              ),
+                            );
+                          },
+                        ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }
@@ -280,6 +284,7 @@ class _InventoryManagerScreenState extends ConsumerState<InventoryManagerScreen>
     final settings = ref.watch(settingsProvider);
     final isAr = settings.isAr;
     final theme = Theme.of(context);
+    final sem = BayanSemanticColors.of(context);
 
     final lowCount = items.where((it) => it.isLowStock).length;
     final totalValue = items.fold<double>(0.0, (s, it) => s + (it.qtyOnHand * it.costPrice));
@@ -385,7 +390,7 @@ class _InventoryManagerScreenState extends ConsumerState<InventoryManagerScreen>
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 16,
-                            color: lowCount > 0 ? Colors.red : Colors.green,
+                            color: lowCount > 0 ? sem.danger : sem.success,
                           ),
                         ),
                       ],
@@ -402,7 +407,7 @@ class _InventoryManagerScreenState extends ConsumerState<InventoryManagerScreen>
                 Expanded(
                   child: TextField(
                     decoration: InputDecoration(
-                      prefixIcon: const Icon(Icons.search),
+                      prefixIcon: const Icon(Icons.search_outlined),
                       hintText: isAr ? 'بحث بالاسم أو الكود...' : 'Search item or SKU...',
                       isDense: true,
                     ),
@@ -435,11 +440,11 @@ class _InventoryManagerScreenState extends ConsumerState<InventoryManagerScreen>
                       return Card(
                         child: ListTile(
                           leading: CircleAvatar(
-                            backgroundColor: (it.isLowStock ? Colors.red : theme.colorScheme.primary)
+                            backgroundColor: (it.isLowStock ? sem.danger : theme.colorScheme.primary)
                                 .withOpacity(0.15),
                             child: Icon(
-                              it.isLowStock ? Icons.warning_amber_rounded : Icons.inventory_2_outlined,
-                              color: it.isLowStock ? Colors.red : theme.colorScheme.primary,
+                              it.isLowStock ? Icons.warning_amber_outlined : Icons.inventory_2_outlined,
+                              color: it.isLowStock ? sem.danger : theme.colorScheme.primary,
                             ),
                           ),
                           title: Text(

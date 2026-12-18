@@ -66,9 +66,9 @@ class SettingsScreen extends ConsumerWidget {
     _SettingsCategory('companyProfile', Icons.business_outlined, 'بيانات المنشأة', 'Company Profile'),
     _SettingsCategory('mainCompanies', Icons.domain_outlined, 'الشركات الرئيسية', 'Main Companies'),
     _SettingsCategory('securityTerms', Icons.gavel_outlined, 'الأمان وشروط الاستخدام', 'Security & Terms'),
-    _SettingsCategory('smart', Icons.auto_awesome, 'المعالجة الذكية المحلية', 'Local Smart Processing'),
+    _SettingsCategory('smart', Icons.auto_awesome_outlined, 'المعالجة الذكية المحلية', 'Local Smart Processing'),
     _SettingsCategory('backup', Icons.backup_outlined, 'النسخ الاحتياطي والترحيل', 'Backup & Migration'),
-    _SettingsCategory('reset', Icons.restart_alt, 'إعادة التعيين', 'Reset Data'),
+    _SettingsCategory('reset', Icons.restart_alt_outlined, 'إعادة التعيين', 'Reset Data'),
   ];
 
   @override
@@ -106,7 +106,7 @@ class SettingsScreen extends ConsumerWidget {
                     leading: const Icon(Icons.apartment_outlined),
                     title: Text(isAr ? 'الشركة النشطة' : 'Active company'),
                     subtitle: Text(activeSubtitle),
-                    trailing: const Icon(Icons.chevron_right),
+                    trailing: const Icon(Icons.chevron_right_outlined),
                     onTap: () => _openCategory(context, 'companies'),
                   ),
                 ),
@@ -494,7 +494,7 @@ class SettingsScreen extends ConsumerWidget {
     final notifier = ref.read(settingsProvider.notifier);
     return [
           ListTile(
-            leading: Icon(settings.pinEnabled ? Icons.lock : Icons.lock_open),
+            leading: Icon(settings.pinEnabled ? Icons.lock_outlined : Icons.lock_open_outlined),
             title: Text(isAr ? 'قفل التطبيق برمز PIN' : 'App PIN Lock'),
             subtitle: Text(
               settings.pinEnabled
@@ -506,13 +506,13 @@ class SettingsScreen extends ConsumerWidget {
           ),
           if (settings.pinEnabled)
             ListTile(
-              leading: const Icon(Icons.phone_locked),
+              leading: const Icon(Icons.phone_locked_outlined),
               title: Text(isAr ? 'قفل التطبيق الآن' : 'Lock App Now'),
               onTap: () => notifier.lockApp(),
             ),
           if (settings.pinEnabled)
             SwitchListTile(
-              secondary: const Icon(Icons.fingerprint),
+              secondary: const Icon(Icons.fingerprint_outlined),
               title: Text(
                   isAr ? 'فتح القفل بالبصمة / Face ID' : 'Biometric Unlock'),
               subtitle: Text(isAr
@@ -532,7 +532,7 @@ class SettingsScreen extends ConsumerWidget {
             subtitle: Text(isAr
                 ? 'أرسل وصفًا للمشكلة أو اقتراحًا للتحسين'
                 : 'Send an issue description or improvement suggestion'),
-            trailing: const Icon(Icons.chevron_right),
+            trailing: const Icon(Icons.chevron_right_outlined),
             onTap: () async {
               final submitted = await showReportProblemSheet(context, isAr: isAr);
               if (submitted == true && context.mounted) {
@@ -595,7 +595,7 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ),
           SwitchListTile(
-            secondary: const Icon(Icons.auto_awesome),
+            secondary: const Icon(Icons.auto_awesome_outlined),
             title: Text(isAr
                 ? 'تفعيل المعالجة الذكية المحلية'
                 : 'Enable Local Smart Processing'),
@@ -768,7 +768,7 @@ class SettingsScreen extends ConsumerWidget {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.tune),
+              leading: const Icon(Icons.tune_outlined),
               title: Text(isAr
                   ? 'تفضيلات وتعليمات العمل للمعالجة الذكية'
                   : 'Custom Processing Preferences'),
@@ -875,7 +875,7 @@ class SettingsScreen extends ConsumerWidget {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.restart_alt),
+              leading: const Icon(Icons.restart_alt_outlined),
               title: Text(isAr
                   ? 'إعادة ضبط تخصيصات المعالجة الذكية'
                   : 'Reset Smart Processing Customizations'),
@@ -900,20 +900,20 @@ class SettingsScreen extends ConsumerWidget {
     final companiesState = ref.watch(companiesProvider);
     return [
           ListTile(
-            leading: const Icon(Icons.folder_open),
+            leading: const Icon(Icons.folder_open_outlined),
             title: Text(isAr
                 ? 'استيراد ملف bayan_pro.json من الجهاز'
                 : 'Pick bayan_pro.json file'),
             onTap: () => _pickAndImport(context, ref, isAr),
           ),
           ListTile(
-            leading: const Icon(Icons.paste),
+            leading: const Icon(Icons.paste_outlined),
             title:
                 Text(isAr ? 'لصق نص bayan_pro.json' : 'Paste bayan_pro.json'),
             onTap: () => _showImportDialog(context, ref, isAr),
           ),
           ListTile(
-            leading: const Icon(Icons.share),
+            leading: const Icon(Icons.share_outlined),
             title: Text(isAr
                 ? 'مشاركة / تصدير نسخة احتياطية JSON'
                 : 'Share / Export JSON Backup'),
@@ -935,7 +935,7 @@ class SettingsScreen extends ConsumerWidget {
             },
           ),
           ListTile(
-            leading: const Icon(Icons.import_export),
+            leading: const Icon(Icons.import_export_outlined),
             title: Text(isAr
                 ? 'مركز التصدير والاستيراد (Excel / ZIP)'
                 : 'Exports & Import Hub (Excel / ZIP)'),
@@ -1026,14 +1026,15 @@ class SettingsScreen extends ConsumerWidget {
   }
 
   List<Widget> _buildReset(BuildContext context, WidgetRef ref, SettingsState settings, bool isAr) {
+    final sem = BayanSemanticColors.of(context);
     return [
       ListTile(
-        leading: const Icon(Icons.restart_alt, color: Colors.orange),
+        leading: Icon(Icons.restart_alt_outlined, color: sem.warning),
         title: Text(isAr ? 'بدء دفاتر جديدة (تصفير القيود)' : 'Start Fresh Books (Clear Entries)'),
         onTap: () => _confirmReset(context, ref, isAr, fullErase: false),
       ),
       ListTile(
-        leading: const Icon(Icons.delete_forever_outlined, color: Colors.red),
+        leading: Icon(Icons.delete_forever_outlined, color: sem.danger),
         title: Text(isAr ? 'مسح كافة البيانات (ضبط المصنع)' : 'Erase All Data (Factory Reset)'),
         onTap: () => _confirmReset(context, ref, isAr, fullErase: true),
       ),
@@ -1089,13 +1090,13 @@ class SettingsScreen extends ConsumerWidget {
   List<Widget> _buildSecurityTerms(BuildContext context, WidgetRef ref, SettingsState settings, bool isAr) {
     return [
     ListTile(
-      leading: Icon(settings.pinEnabled ? Icons.lock : Icons.lock_open),
+      leading: Icon(settings.pinEnabled ? Icons.lock_outlined : Icons.lock_open_outlined),
       title: Text(isAr ? 'قفل التطبيق برمز PIN' : 'App PIN Lock'),
       subtitle: Text(settings.pinEnabled ? (isAr ? 'مفعّل' : 'Enabled') : (isAr ? 'معطّل' : 'Disabled')),
       onTap: () => _showPinDialog(context, ref, settings.pinEnabled, isAr),
     ),
-    if (settings.pinEnabled) ListTile(leading: const Icon(Icons.phone_locked), title: Text(isAr ? 'قفل التطبيق الآن' : 'Lock App Now'), onTap: () => ref.read(settingsProvider.notifier).lockApp()),
-    if (settings.pinEnabled) SwitchListTile(secondary: const Icon(Icons.fingerprint), title: Text(isAr ? 'فتح القفل بالبصمة / Face ID' : 'Biometric Unlock'), value: settings.biometricEnabled, onChanged: (v) => _changeBiometricSetting(context, ref, v)),
+    if (settings.pinEnabled) ListTile(leading: const Icon(Icons.phone_locked_outlined), title: Text(isAr ? 'قفل التطبيق الآن' : 'Lock App Now'), onTap: () => ref.read(settingsProvider.notifier).lockApp()),
+    if (settings.pinEnabled) SwitchListTile(secondary: const Icon(Icons.fingerprint_outlined), title: Text(isAr ? 'فتح القفل بالبصمة / Face ID' : 'Biometric Unlock'), value: settings.biometricEnabled, onChanged: (v) => _changeBiometricSetting(context, ref, v)),
     ListTile(leading: const Icon(Icons.gavel_outlined), title: Text(isAr ? 'شروط الاستخدام والخصوصية' : 'Terms of Use & Privacy'), onTap: () => showTermsDialog(context, isAr)),
     ];
   }
@@ -1174,7 +1175,7 @@ class SettingsScreen extends ConsumerWidget {
                 if (ref.read(settingsProvider).companyLogoPath.isNotEmpty)
                   IconButton(
                     tooltip: isAr ? 'إزالة الشعار' : 'Clear Logo',
-                    icon: const Icon(Icons.clear),
+                    icon: const Icon(Icons.clear_outlined),
                     onPressed: () =>
                         ref.read(settingsProvider.notifier).setCompanyLogo(''),
                   ),
@@ -1736,7 +1737,7 @@ class _CategoryCard extends StatelessWidget {
       CircleAvatar(child: Icon(category.icon)),
       const SizedBox(width: 14),
       Expanded(child: Text(isAr ? category.titleAr : category.titleEn, style: const TextStyle(fontWeight: FontWeight.w600))),
-      const Icon(Icons.chevron_right),
+      const Icon(Icons.chevron_right_outlined),
     ]))),
   );
 }

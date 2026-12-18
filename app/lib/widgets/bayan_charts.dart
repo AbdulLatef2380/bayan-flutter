@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:bayan_core/bayan_core.dart';
 import 'package:flutter/material.dart';
 
+import '../theme/bayan_theme.dart';
+
 class DonutSlice {
   final String label;
   final double value;
@@ -151,7 +153,8 @@ class ForecastLineChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final labelColor = Theme.of(context).textTheme.bodySmall?.color ?? Colors.grey;
+    final sem = BayanSemanticColors.of(context);
+    final labelColor = Theme.of(context).textTheme.bodySmall?.color ?? cs.onSurfaceVariant;
     if (points.isEmpty) return const SizedBox.shrink();
 
     return Column(
@@ -161,7 +164,7 @@ class ForecastLineChart extends StatelessWidget {
           spacing: 14,
           children: [
             _LegendDot(color: cs.primary, label: isAr ? 'الإيرادات المتوقعة' : 'Projected Revenue'),
-            _LegendDot(color: Colors.orange, label: isAr ? 'المصروفات المتوقعة' : 'Projected Expenses'),
+            _LegendDot(color: sem.warning, label: isAr ? 'المصروفات المتوقعة' : 'Projected Expenses'),
             _LegendDot(color: cs.primary.withOpacity(0.25), label: isAr ? 'نطاق الثقة' : 'Confidence Band'),
           ],
         ),
@@ -174,7 +177,7 @@ class ForecastLineChart extends StatelessWidget {
               points: points,
               isAr: isAr,
               revColor: cs.primary,
-              expColor: Colors.orange,
+              expColor: sem.warning,
               labelColor: labelColor,
             ),
           ),
@@ -291,7 +294,11 @@ class _ForecastChartPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _ForecastChartPainter old) =>
-      old.points != points || old.isAr != isAr;
+      old.points != points ||
+      old.isAr != isAr ||
+      old.revColor != revColor ||
+      old.expColor != expColor ||
+      old.labelColor != labelColor;
 }
 
 /// Monthly Net Profit Area/Line Trend Chart.
@@ -302,13 +309,20 @@ class NetProfitTrendChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final labelColor = Theme.of(context).textTheme.bodySmall?.color ?? Colors.grey;
+    final cs = Theme.of(context).colorScheme;
+    final sem = BayanSemanticColors.of(context);
+    final labelColor = Theme.of(context).textTheme.bodySmall?.color ?? cs.onSurfaceVariant;
     if (series.isEmpty) return const SizedBox.shrink();
     return SizedBox(
       height: 150,
       child: CustomPaint(
         size: const Size(double.infinity, 150),
-        painter: _NetProfitTrendPainter(series: series, labelColor: labelColor),
+        painter: _NetProfitTrendPainter(
+          series: series,
+          labelColor: labelColor,
+          positiveColor: sem.success,
+          negativeColor: sem.danger,
+        ),
       ),
     );
   }
@@ -317,8 +331,15 @@ class NetProfitTrendChart extends StatelessWidget {
 class _NetProfitTrendPainter extends CustomPainter {
   final List<MonthlyRevExp> series;
   final Color labelColor;
+  final Color positiveColor;
+  final Color negativeColor;
 
-  _NetProfitTrendPainter({required this.series, required this.labelColor});
+  _NetProfitTrendPainter({
+    required this.series,
+    required this.labelColor,
+    required this.positiveColor,
+    required this.negativeColor,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -367,7 +388,7 @@ class _NetProfitTrendPainter extends CustomPainter {
     areaPath.close();
 
     final lastNet = nets.last;
-    final accent = lastNet >= 0 ? Colors.teal : Colors.red;
+    final accent = lastNet >= 0 ? positiveColor : negativeColor;
     canvas.drawPath(areaPath, Paint()..color = accent.withOpacity(0.16));
     canvas.drawPath(
       linePath,
@@ -380,7 +401,7 @@ class _NetProfitTrendPainter extends CustomPainter {
     for (var i = 0; i < nets.length; i++) {
       final x = xAt(i);
       final y = yAt(nets[i]);
-      canvas.drawCircle(Offset(x, y), 3.8, Paint()..color = nets[i] >= 0 ? Colors.teal : Colors.red);
+      canvas.drawCircle(Offset(x, y), 3.8, Paint()..color = nets[i] >= 0 ? positiveColor : negativeColor);
 
       final lbl = series[i].month.length >= 7 ? series[i].month.substring(5) : series[i].month;
       final tp = TextPainter(
@@ -392,7 +413,11 @@ class _NetProfitTrendPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _NetProfitTrendPainter old) => old.series != series;
+  bool shouldRepaint(covariant _NetProfitTrendPainter old) =>
+      old.series != series ||
+      old.labelColor != labelColor ||
+      old.positiveColor != positiveColor ||
+      old.negativeColor != negativeColor;
 }
 
 class _LegendDot extends StatelessWidget {

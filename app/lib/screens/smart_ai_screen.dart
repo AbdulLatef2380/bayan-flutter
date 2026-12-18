@@ -10,6 +10,7 @@ import '../providers/app_providers.dart';
 import '../services/export_service.dart';
 import '../widgets/bayan_charts.dart';
 import '../widgets/bayan_ui.dart';
+import '../theme/bayan_theme.dart';
 
 class _AiChatMessage {
   final bool isUser;
@@ -185,6 +186,7 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
     final items = ref.watch(inventoryItemsProvider);
     final debts = ref.watch(debtsProvider);
     final cs = Theme.of(context).colorScheme;
+    final sem = BayanSemanticColors.of(context);
 
     if (!settings.aiProfile.isActive) {
       return Scaffold(
@@ -193,7 +195,7 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
           actions: [
             IconButton(
               tooltip: isAr ? 'الإعدادات والتخصيص' : 'Settings',
-              icon: const Icon(Icons.tune),
+              icon: const Icon(Icons.tune_outlined),
               onPressed: () => context.push('/settings'),
             ),
           ],
@@ -258,7 +260,7 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
                         const SizedBox(height: 8),
                         OutlinedButton.icon(
                           onPressed: () => context.push('/settings'),
-                          icon: const Icon(Icons.tune),
+                          icon: const Icon(Icons.tune_outlined),
                           label: Text(isAr
                               ? 'فتح إعدادات التخصيص'
                               : 'Open Customization Settings'),
@@ -280,7 +282,7 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
         appBar: AppBar(
           title: Row(
             children: [
-              Icon(Icons.auto_awesome, color: cs.primary, size: 22),
+              Icon(Icons.auto_awesome_outlined, color: cs.primary, size: 22),
               const SizedBox(width: 8),
               Flexible(
                 child: Text(
@@ -363,7 +365,7 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
             ),
             IconButton(
               tooltip: isAr ? 'تخصيص المعالجة الذكية' : 'Customize Processing',
-              icon: const Icon(Icons.tune),
+              icon: const Icon(Icons.tune_outlined),
               onPressed: () => context.push('/settings'),
             ),
           ],
@@ -407,8 +409,8 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
               collectReceivablesAmount: _simCollectAmt,
             );
             final scoreColor = report.score >= 75
-                ? Colors.green
-                : (report.score >= 50 ? Colors.orange : cs.error);
+                ? sem.success
+                : (report.score >= 50 ? sem.warning : cs.error);
             final scoreLabel = report.score >= 75
                 ? (isAr ? 'أداء ممتاز' : 'Strong')
                 : (report.score >= 50
@@ -692,6 +694,19 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
                                           value:
                                               '${report.expenseTotal.toStringAsFixed(0)} ${settings.cur}',
                                         ),
+                                      if (report.revenueTotal > 0)
+                                        Tooltip(
+                                          message: isAr
+                                              ? 'متوسط هامش الربح لقطاع ${report.benchmark.nameAr} (بيانات مرجعية مُضمّنة محلياً)'
+                                              : 'Average margin for the ${report.benchmark.nameEn} sector (bundled offline reference data)',
+                                          child: _MetricPill(
+                                            label: isAr
+                                                ? 'متوسط القطاع'
+                                                : 'Sector Avg.',
+                                            value:
+                                                '${report.benchmark.netMarginPct.toStringAsFixed(1)}%',
+                                          ),
+                                        ),
                                     ],
                                   ),
                                 ],
@@ -719,7 +734,7 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
                                       padding: const EdgeInsets.all(16),
                                       child: Row(
                                         children: [
-                                          Icon(Icons.timeline,
+                                          Icon(Icons.timeline_outlined,
                                               color: cs.outline),
                                           const SizedBox(width: 12),
                                           Expanded(
@@ -788,7 +803,7 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
                                                           FontWeight.w700,
                                                       color:
                                                           pt.projectedNet >= 0
-                                                              ? Colors.green
+                                                              ? sem.success
                                                               : cs.error,
                                                     ),
                                                   ),
@@ -930,13 +945,13 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
                                   final icon = ins.severity == 'alert'
                                       ? Icons.error_outline
                                       : (ins.severity == 'warn'
-                                          ? Icons.warning_amber_rounded
-                                          : Icons.auto_awesome);
+                                          ? Icons.warning_amber_outlined
+                                          : Icons.auto_awesome_outlined);
                                   final color = ins.severity == 'alert'
                                       ? cs.error
                                       : (ins.severity == 'warn'
-                                          ? Colors.orange
-                                          : Colors.green);
+                                          ? sem.warning
+                                          : sem.success);
                                   return Card(
                                     margin: const EdgeInsets.only(bottom: 8),
                                     child: ListTile(
@@ -1001,7 +1016,7 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
                                 children: quickPrompts
                                     .map(
                                       (p) => ActionChip(
-                                        avatar: const Icon(Icons.auto_awesome,
+                                        avatar: const Icon(Icons.auto_awesome_outlined,
                                             size: 16),
                                         label: Text(p),
                                         onPressed: () => _ask(
@@ -1102,7 +1117,7 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
                                                                 ? 'نسخ الرد'
                                                                 : 'Copy',
                                                             icon: const Icon(
-                                                                Icons.copy,
+                                                                Icons.copy_outlined,
                                                                 size: 14),
                                                             onPressed: () {
                                                               Clipboard.setData(
@@ -1167,7 +1182,7 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
                                       items: items,
                                       debts: debts,
                                     ),
-                                    icon: const Icon(Icons.send_rounded),
+                                    icon: const Icon(Icons.send_outlined),
                                     label: Text(isAr ? 'اسأل' : 'Ask'),
                                   ),
                                 ],
@@ -1274,7 +1289,7 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
                                               _simExpPct = 0;
                                               _simCollectAmt = 0;
                                             }),
-                                            icon: const Icon(Icons.restart_alt,
+                                            icon: const Icon(Icons.restart_alt_outlined,
                                                 size: 18),
                                             label: Text(
                                                 isAr ? 'إعادة ضبط' : 'Reset'),
@@ -1348,7 +1363,7 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
                                         onChanged: (_) => setState(() {}),
                                         decoration: InputDecoration(
                                           prefixIcon:
-                                              const Icon(Icons.auto_awesome),
+                                              const Icon(Icons.auto_awesome_outlined),
                                           hintText: isAr
                                               ? 'مثال: دفع إيجار المحل ١٥٠٠٠ عبر بنكك'
                                               : 'e.g., Paid shop rent 1500 via bank',
@@ -1377,8 +1392,8 @@ class _SmartAiScreenState extends ConsumerState<SmartAiScreen> {
                                                   Icon(
                                                     parsedDraft
                                                             .learnedFromHistory
-                                                        ? Icons.psychology
-                                                        : Icons.auto_awesome,
+                                                        ? Icons.psychology_outlined
+                                                        : Icons.auto_awesome_outlined,
                                                     size: 18,
                                                     color: cs.primary,
                                                   ),
@@ -1532,6 +1547,7 @@ class _SectionHeaderWithHelp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final isAr = Localizations.localeOf(context).languageCode == 'ar';
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Row(
@@ -1552,8 +1568,8 @@ class _SectionHeaderWithHelp extends StatelessWidget {
           ),
           IconButton(
             visualDensity: VisualDensity.compact,
-            tooltip: 'Info',
-            icon: Icon(Icons.info_outline, size: 19, color: cs.primary),
+            tooltip: isAr ? 'شرح' : 'Explain',
+            icon: Icon(Icons.info_outlined, size: 19, color: cs.primary),
             onPressed: onHelp,
           ),
         ],

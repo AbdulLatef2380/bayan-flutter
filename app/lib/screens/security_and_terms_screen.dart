@@ -194,7 +194,7 @@ class _PinLockScreenState extends ConsumerState<PinLockScreen> with WidgetsBindi
                       width: double.infinity,
                       child: OutlinedButton.icon(
                         onPressed: _authInProgress ? null : () => _tryBiometric(),
-                        icon: const Icon(Icons.fingerprint),
+                        icon: const Icon(Icons.fingerprint_outlined),
                         label: Text(isAr ? 'الفتح بالبصمة / Face ID' : 'Unlock with Biometrics'),
                       ),
                     ),

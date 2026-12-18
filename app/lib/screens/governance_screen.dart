@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../providers/app_providers.dart';
 import '../services/export_service.dart';
+import '../theme/bayan_theme.dart';
 
 class FiscalPeriodsScreen extends ConsumerWidget {
   const FiscalPeriodsScreen({super.key});
@@ -16,6 +17,7 @@ class FiscalPeriodsScreen extends ConsumerWidget {
     final settings = ref.watch(settingsProvider);
     final isAr = settings.isAr;
     final canClose = RolePermissions.canClosePeriod(activeUser.role);
+    final sem = BayanSemanticColors.of(context);
 
     Future<void> showCreateDialog() async {
       final year = DateTime.now().year;
@@ -74,7 +76,7 @@ class FiscalPeriodsScreen extends ConsumerWidget {
       floatingActionButton: canClose
           ? FloatingActionButton.extended(
               onPressed: showCreateDialog,
-              icon: const Icon(Icons.date_range),
+              icon: const Icon(Icons.date_range_outlined),
               label: Text(isAr ? 'فترة جديدة' : 'New Period'),
             )
           : null,
@@ -83,7 +85,7 @@ class FiscalPeriodsScreen extends ConsumerWidget {
         children: [
           if (!canClose)
             Card(
-              color: Colors.orange.withOpacity(0.12),
+              color: sem.warning.withOpacity(0.12),
               child: Padding(
                 padding: const EdgeInsets.all(12),
                 child: Text(
@@ -116,7 +118,7 @@ class FiscalPeriodsScreen extends ConsumerWidget {
                         children: [
                           Icon(
                             p.isClosed ? Icons.lock_outline : Icons.lock_open_outlined,
-                            color: p.isClosed ? Colors.red : Colors.green,
+                            color: p.isClosed ? sem.danger : sem.success,
                           ),
                           const SizedBox(width: 8),
                           Expanded(
@@ -160,7 +162,7 @@ class FiscalPeriodsScreen extends ConsumerWidget {
                                   ),
                                 );
                               },
-                              icon: const Icon(Icons.lock_clock, size: 18),
+                              icon: const Icon(Icons.lock_clock_outlined, size: 18),
                               label: Text(isAr ? 'إقفال الفترة وترحيل الأرباح' : 'Close Period & Post Closing'),
                             ),
                           ],
@@ -409,7 +411,7 @@ class _AuditAndUsersScreenState extends ConsumerState<AuditAndUsersScreen> {
                               const SizedBox(height: 8),
                               OutlinedButton.icon(
                                 onPressed: showAddUserDialog,
-                                icon: const Icon(Icons.person_add_alt_1, size: 18),
+                                icon: const Icon(Icons.person_add_alt_1_outlined, size: 18),
                                 label: Text(isAr ? 'إضافة محاسب أو مدقق' : 'Add Accountant / Auditor'),
                               ),
                             ],
@@ -426,7 +428,7 @@ class _AuditAndUsersScreenState extends ConsumerState<AuditAndUsersScreen> {
                     TextField(
                       onChanged: (v) => setState(() => _auditQuery = v),
                       decoration: InputDecoration(
-                        prefixIcon: const Icon(Icons.search),
+                        prefixIcon: const Icon(Icons.search_outlined),
                         hintText: isAr ? 'ابحث في سجل التدقيق (مستخدم، إجراء، تفاصيل)...' : 'Search audit log...',
                         isDense: true,
                         border: const OutlineInputBorder(),

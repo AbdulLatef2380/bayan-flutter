@@ -176,7 +176,7 @@ class BayanSideRail extends StatelessWidget {
               gradient: BayanGradients.hero(cs),
               borderRadius: BorderRadius.circular(14),
             ),
-            child: Icon(Icons.calculate_rounded, color: cs.onPrimary),
+            child: Icon(Icons.calculate_outlined, color: cs.onPrimary),
           ),
           if (extended) ...[
             const SizedBox(width: 10),
@@ -196,7 +196,7 @@ class BayanSideRail extends StatelessWidget {
         children: [
           IconButton(
             tooltip: '$searchLabel (Ctrl+K)',
-            icon: const Icon(Icons.search_rounded),
+            icon: const Icon(Icons.search_outlined),
             onPressed: onSearch,
           ),
           IconButton(

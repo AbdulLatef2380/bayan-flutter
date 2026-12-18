@@ -304,7 +304,7 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
                       Expanded(
                         child: FilledButton.icon(
                           onPressed: _busy ? null : () => _exportQrPdf(isAr),
-                          icon: const Icon(Icons.qr_code_2),
+                          icon: const Icon(Icons.qr_code_2_outlined),
                           label: Text(isAr ? 'تصدير QR Code' : 'Export QR PDF'),
                         ),
                       ),
@@ -372,7 +372,7 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
                       Expanded(
                         child: FilledButton.icon(
                           onPressed: _busy ? null : () => _importTabular(isAr),
-                          icon: const Icon(Icons.upload_file),
+                          icon: const Icon(Icons.upload_file_outlined),
                           label: Text(isAr
                               ? 'اختيار ملف واستيراد'
                               : 'Pick File & Import'),
@@ -417,11 +417,11 @@ class _ExportsHubScreenState extends ConsumerState<ExportsHubScreen> {
                 child: ListTile(
                   leading: Icon(
                     name.endsWith('.zip')
-                        ? Icons.folder_zip
+                        ? Icons.folder_zip_outlined
                         : name.endsWith('.xlsx')
-                            ? Icons.table_view
+                            ? Icons.table_view_outlined
                             : name.endsWith('.pdf')
-                                ? Icons.picture_as_pdf
+                                ? Icons.picture_as_pdf_outlined
                                 : Icons.description_outlined,
                   ),
                   title:

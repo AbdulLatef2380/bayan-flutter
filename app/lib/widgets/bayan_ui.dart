@@ -383,7 +383,7 @@ class FeatureTile extends StatelessWidget {
                 ),
                 const Spacer(),
                 Icon(
-                  Icons.arrow_forward_rounded,
+                  Icons.arrow_forward_outlined,
                   size: 18,
                   color: theme.hintColor,
                 ),
@@ -636,7 +636,7 @@ class PillButton extends StatelessWidget {
 void showBayanSnack(
   BuildContext context,
   String message, {
-  IconData icon = Icons.check_circle_rounded,
+  IconData icon = Icons.check_circle_outlined,
   Duration duration = const Duration(milliseconds: 1500),
 }) {
   final messenger = ScaffoldMessenger.of(context);
